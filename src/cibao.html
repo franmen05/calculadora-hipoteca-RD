@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Asociación Cibao — Simulación Amortización con Abonos al Capital</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+:root{
+  --bg:#0d0f12;--sf:#141720;--sf2:#1c2030;
+  --br:rgba(255,255,255,0.08);--br2:rgba(255,255,255,0.15);
+  --tx:#f0f2f5;--mu:#7a8399;
+  --gn:#22d397;--gd:rgba(34,211,151,0.12);
+  --rd:#f05c5c;--rd2:rgba(240,92,92,0.12);
+  --am:#f5a623;--ad:rgba(245,166,35,0.13);
+  --bl:#5b9cf6;--bd:rgba(91,156,246,0.12);
+  --teal:#38c9c9;--td:rgba(56,201,201,0.12);
+  --cibao:#004F9F;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Syne',sans-serif;background:var(--bg);color:var(--tx);padding:2rem 1.5rem 4rem;}
+.page{max-width:1100px;margin:0 auto;}
+
+/* Header */
+.hdr{margin-bottom:2rem;display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:1rem;}
+.hdr-l .tag{font-family:'IBM Plex Mono',monospace;font-size:10px;color:#4a9eff;letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px;}
+.hdr-l h1{font-size:clamp(20px,3.5vw,32px);font-weight:700;letter-spacing:-.02em;line-height:1.15;}
+.hdr-l h1 span{color:var(--gn);}
+.hdr-l p{margin-top:6px;font-size:13px;color:var(--mu);}
+.badge{background:var(--td);border:1px solid rgba(56,201,201,.3);border-radius:10px;padding:12px 18px;text-align:right;}
+.badge .bl2{font-family:'IBM Plex Mono',monospace;font-size:9px;color:var(--mu);text-transform:uppercase;letter-spacing:.1em;}
+.badge .bv{font-size:20px;font-weight:700;color:var(--teal);margin-top:2px;}
+.badge .bs{font-size:11px;color:var(--mu);margin-top:2px;}
+
+/* Alerta Cibao */
+.alerta-cibao{background:var(--ad);border:1px solid rgba(245,166,35,.35);border-radius:10px;padding:12px 16px;margin-bottom:1.25rem;font-size:12px;color:var(--am);line-height:1.7;font-family:'IBM Plex Mono',monospace;}
+.alerta-cibao strong{color:rgba(245,166,35,.9);}
+
+/* Selector de tasa */
+.tasa-selector{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:1.25rem;}
+@media(max-width:640px){.tasa-selector{grid-template-columns:1fr 1fr;}}
+.tasa-btn{border-radius:10px;padding:12px 14px;cursor:pointer;transition:all .2s;border:1.5px solid var(--br2);background:var(--sf);text-align:left;}
+.tasa-btn .tb-rate{font-size:17px;font-weight:700;color:var(--tx);}
+.tasa-btn .tb-label{font-family:'IBM Plex Mono',monospace;font-size:9px;text-transform:uppercase;letter-spacing:.1em;color:var(--mu);margin-top:3px;}
+.tasa-btn .tb-cuota{font-size:11px;color:var(--mu);margin-top:4px;}
+.tasa-btn.active{border-color:var(--teal);background:var(--td);}
+.tasa-btn.active .tb-rate{color:var(--teal);}
+.tasa-btn.active .tb-label{color:rgba(56,201,201,.7);}
+
+/* Section label */
+.slbl{font-family:'IBM Plex Mono',monospace;font-size:9px;color:var(--mu);text-transform:uppercase;letter-spacing:.14em;margin-bottom:10px;display:flex;align-items:center;gap:10px;}
+.slbl::after{content:'';flex:1;height:1px;background:var(--br2);}
+
+/* Panels */
+.panel{background:var(--sf);border:1px solid var(--br2);border-radius:12px;padding:1.25rem 1.5rem;margin-bottom:1rem;}
+.pg{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:14px;}
+.ctrl{display:flex;flex-direction:column;gap:6px;}
+.ctrl label{font-family:'IBM Plex Mono',monospace;font-size:9.5px;color:var(--mu);text-transform:uppercase;letter-spacing:.1em;}
+.ctrl input,.ctrl select{background:var(--sf2);border:1px solid var(--br2);border-radius:8px;color:var(--tx);font-family:'Syne',sans-serif;font-size:14px;font-weight:500;padding:9px 12px;outline:none;transition:border-color .2s;-webkit-appearance:none;}
+.ctrl input:focus,.ctrl select:focus{border-color:var(--teal);}
+.ctrl select option{background:#1c2030;}
+.cn{font-size:10px;margin-top:3px;line-height:1.4;color:var(--mu);}
+.cn.r{color:var(--rd);}
+.cn.g{color:var(--gn);}
+
+/* Años individuales */
+.anos5{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;}
+@media(max-width:600px){.anos5{grid-template-columns:1fr 1fr;}}
+.ac2{border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;}
+.ac2.y1{background:rgba(34,211,151,0.07);border:1px solid rgba(34,211,151,.25);}
+.ac2.y2{background:rgba(91,156,246,0.07);border:1px solid rgba(91,156,246,.25);}
+.ac2.y3{background:rgba(245,166,35,0.07);border:1px solid rgba(245,166,35,.25);}
+.ac2.y4{background:rgba(240,92,92,0.07);border:1px solid rgba(240,92,92,.25);}
+.ac2.y5{background:rgba(56,201,201,0.07);border:1px solid rgba(56,201,201,.25);}
+.ac2 .yl{font-family:'IBM Plex Mono',monospace;font-size:9px;text-transform:uppercase;letter-spacing:.1em;}
+.ac2.y1 .yl{color:var(--gn);}.ac2.y2 .yl{color:var(--bl);}.ac2.y3 .yl{color:var(--am);}
+.ac2.y4 .yl{color:var(--rd);}.ac2.y5 .yl{color:var(--teal);}
+.ac2 input{background:var(--sf2);border:1px solid var(--br2);border-radius:8px;color:var(--tx);font-family:'Syne',sans-serif;font-size:14px;font-weight:500;padding:8px 12px;outline:none;width:100%;}
+.ac2.y1 input:focus{border-color:var(--gn);}.ac2.y2 input:focus{border-color:var(--bl);}
+.ac2.y3 input:focus{border-color:var(--am);}.ac2.y4 input:focus{border-color:var(--rd);}
+.ac2.y5 input:focus{border-color:var(--teal);}
+.rt{font-size:10px;font-family:'IBM Plex Mono',monospace;color:var(--gn);}
+
+/* Savings */
+.sb{background:var(--gd);border:1px solid rgba(34,211,151,.3);border-radius:12px;padding:1.25rem 1.5rem;margin-bottom:1.5rem;display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between;}
+.si .sl{font-family:'IBM Plex Mono',monospace;font-size:9px;text-transform:uppercase;letter-spacing:.1em;color:rgba(34,211,151,.7);}
+.si .sv{font-size:21px;font-weight:700;color:var(--gn);}
+.si .ss{font-size:11px;color:rgba(34,211,151,.7);}
+
+/* Penalidad box */
+.pen-box{background:var(--rd2);border:1px solid rgba(240,92,92,.3);border-radius:12px;padding:1rem 1.5rem;margin-bottom:1.5rem;display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between;}
+.pen-box .si .sl{color:rgba(240,92,92,.7);}
+.pen-box .si .sv{color:var(--rd);font-size:18px;}
+.pen-box .si .ss{color:rgba(240,92,92,.7);}
+
+/* KPIs */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:1.5rem;}
+.kpi{background:var(--sf);border:1px solid var(--br);border-radius:10px;padding:14px 16px;}
+.kpi .kl{font-family:'IBM Plex Mono',monospace;font-size:9px;text-transform:uppercase;letter-spacing:.1em;color:var(--mu);margin-bottom:5px;}
+.kpi .kv{font-size:17px;font-weight:700;}
+.g{color:var(--gn);}.a{color:var(--am);}.b{color:var(--bl);}.r{color:var(--rd);}.t{color:var(--teal);}
+.kpi .kd{font-size:10px;color:var(--mu);margin-top:3px;}
+
+/* Abono cards resumen */
+.abrow{display:flex;gap:10px;margin-bottom:1.5rem;flex-wrap:wrap;}
+.abc{flex:1;min-width:140px;background:var(--sf);border:1px solid var(--br2);border-radius:10px;padding:12px 14px;}
+.abc.on{border-color:rgba(56,201,201,.4);background:var(--td);}
+.abc .al{font-family:'IBM Plex Mono',monospace;font-size:9px;text-transform:uppercase;letter-spacing:.1em;color:var(--mu);margin-bottom:5px;}
+.abc.on .al{color:rgba(56,201,201,.7);}
+.abc .av{font-size:15px;font-weight:600;color:var(--tx);}
+.abc.on .av{color:var(--teal);}
+.abc .as{font-size:10px;color:var(--mu);margin-top:3px;line-height:1.4;}
+
+/* Charts */
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:1.5rem;}
+@media(max-width:660px){.cg{grid-template-columns:1fr;}}
+.cb,.cf{background:var(--sf);border:1px solid var(--br);border-radius:12px;padding:1.25rem;}
+.cf{margin-bottom:1.5rem;}
+.cb h3,.cf h3{font-family:'IBM Plex Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--mu);margin-bottom:14px;}
+
+/* Table */
+.tw{overflow-x:auto;border-radius:12px;border:1px solid var(--br);margin-bottom:1.5rem;}
+table{width:100%;border-collapse:collapse;font-size:12px;min-width:760px;}
+thead th{background:var(--sf2);font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.09em;text-transform:uppercase;color:var(--mu);text-align:right;padding:10px 14px;border-bottom:1px solid var(--br);font-weight:500;white-space:nowrap;}
+thead th:first-child{text-align:left;}
+tbody tr{border-bottom:1px solid var(--br);transition:background .12s;}
+tbody tr:last-child{border-bottom:none;}
+tbody tr:hover{background:var(--sf2);}
+tbody tr.rodd{background:rgba(56,201,201,0.03);}
+tbody tr.reven{background:rgba(91,156,246,0.03);}
+tbody td{padding:10px 14px;text-align:right;color:var(--tx);}
+tbody td:first-child{text-align:left;font-weight:600;}
+.pill{display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:9px;padding:2px 8px;border-radius:99px;}
+.pt{background:var(--td);color:var(--teal);border:1px solid rgba(56,201,201,.3);}
+.pr{background:var(--rd2);color:var(--rd);border:1px solid rgba(240,92,92,.3);}
+
+.nota{font-size:11px;color:var(--mu);line-height:1.7;font-family:'IBM Plex Mono',monospace;border-top:1px solid var(--br);padding-top:1rem;}
+.nota strong{color:rgba(255,255,255,.5);}
+</style>
+</head>
+<body>
+<div class="page">
+
+<div class="hdr">
+  <div class="hdr-l">
+    <div class="tag">// Asociación Cibao · Simulación hipotecaria · Abril 2026</div>
+    <h1>Amortización con <span>abonos al capital</span></h1>
+    <p>Recálculo automático en cada abono · Penalidad estimada · Abonos alternados RD$200k/RD$300k todos los años</p>
+  </div>
+  <div class="badge">
+    <div class="bl2">Cuota mensual inicial</div>
+    <div class="bv" id="ch">—</div>
+    <div class="bs">Capital + Intereses (sin seguro)</div>
+  </div>
+</div>
+
+<div class="alerta-cibao">
+  ⚠️ <strong>Diferencias clave vs Scotiabank:</strong>
+  Cibao <strong>recalcula la cuota automáticamente en CADA abono</strong> (siempre, no solo primeros años).
+  Sin embargo, <strong>cobra penalidad por abono a capital</strong> (estimada ~2% sobre el monto abonado — confirmar en sucursal).
+  Tasa <strong>variable con revisión semestral</strong> — la cuota puede subir o bajar cada 6 meses según el mercado.
+  Permite hasta <strong>2 abonos por año</strong> (modalidad Cuota Flexible: anual o semestral).
+</div>
+
+<!-- Selector de tasa -->
+<div class="slbl">Selecciona la tasa</div>
+<div class="tasa-selector" id="tasa-selector"></div>
+
+<!-- Datos del préstamo -->
+<div class="slbl">Datos del préstamo</div>
+<div class="panel" style="margin-bottom:1.25rem;">
+  <div class="pg">
+    <div class="ctrl"><label>Monto préstamo (RD$)</label><input type="number" id="m" value="4100000" step="50000" oninput="sim()"/></div>
+    <div class="ctrl"><label>Plazo original</label>
+      <select id="p" onchange="sim()">
+        <option value="20">20 años</option><option value="25" selected>25 años</option><option value="30">30 años</option><option value="40">40 años</option>
+      </select>
+    </div>
+    <div class="ctrl"><label>Penalidad por abono (%)</label><input type="number" id="pen" value="2" step="0.5" min="0" max="10" oninput="sim()"/><div class="cn r">Estimado — confirmar en Cibao</div></div>
+    <div class="ctrl"><label>Seguro mensual (RD$)</label><input type="number" id="sg" value="4500" step="100" oninput="sim()"/><div class="cn">Estimado — confirmar con Cibao</div></div>
+  </div>
+</div>
+
+<!-- Años 1-5 individuales -->
+<div class="slbl">Abonos años 1 – 5 (recálculo automático en cada uno)</div>
+<div class="panel" style="margin-bottom:1.25rem;">
+  <div class="anos5">
+    <div class="ac2 y1"><div class="yl">Año 1 — impar</div><input type="number" id="a1" value="200000" step="50000" oninput="sim()"/><div class="rt">↓ Recalcula cuota</div></div>
+    <div class="ac2 y2"><div class="yl">Año 2 — par</div><input type="number" id="a2" value="300000" step="50000" oninput="sim()"/><div class="rt" style="color:var(--bl)">↓ Recalcula cuota</div></div>
+    <div class="ac2 y3"><div class="yl">Año 3 — impar</div><input type="number" id="a3" value="200000" step="50000" oninput="sim()"/><div class="rt" style="color:var(--am)">↓ Recalcula cuota</div></div>
+    <div class="ac2 y4"><div class="yl">Año 4 — par</div><input type="number" id="a4" value="300000" step="50000" oninput="sim()"/><div class="rt" style="color:var(--rd)">↓ Recalcula cuota</div></div>
+    <div class="ac2 y5"><div class="yl">Año 5 — impar</div><input type="number" id="a5" value="200000" step="50000" oninput="sim()"/><div class="rt" style="color:var(--teal)">↓ Recalcula cuota</div></div>
+  </div>
+</div>
+
+<!-- Años 6+ patrón -->
+<div class="slbl">Abonos año 6 en adelante (patrón impar / par)</div>
+<div class="panel" style="margin-bottom:1.5rem;">
+  <div class="pg">
+    <div class="ctrl"><label>Años impares (7,9,11…)</label><input type="number" id="ao" value="200000" step="50000" oninput="sim()"/><div class="cn">↓ Recalcula cuota en cada abono</div></div>
+    <div class="ctrl"><label>Años pares (6,8,10…)</label><input type="number" id="ap" value="300000" step="50000" oninput="sim()"/><div class="cn">↓ Recalcula cuota en cada abono</div></div>
+  </div>
+</div>
+
+<div class="sb" id="sb"></div>
+<div class="pen-box" id="pb"></div>
+<div class="kpis" id="kp"></div>
+<div class="abrow" id="ar"></div>
+
+<div class="cg">
+  <div class="cb"><h3>Saldo pendiente por año</h3><div style="position:relative;height:240px"><canvas id="cS" role="img" aria-label="Saldo pendiente con y sin abonos"></canvas></div></div>
+  <div class="cb"><h3>Composición del pago anual</h3><div style="position:relative;height:240px"><canvas id="cC" role="img" aria-label="Capital intereses abonos y penalidades"></canvas></div></div>
+</div>
+<div class="cf"><h3>Intereses acumulados: con abonos vs sin abonos</h3><div style="position:relative;height:200px"><canvas id="cI" role="img" aria-label="Intereses acumulados comparacion"></canvas></div></div>
+
+<div class="tw">
+  <table>
+    <thead><tr>
+      <th>Año</th><th>Cuota mensual</th><th>Capital (año)</th><th>Intereses (año)</th><th>Abono extraordinario</th><th>Penalidad abono</th><th>Saldo al cierre</th><th>% restante</th>
+    </tr></thead>
+    <tbody id="tb"></tbody>
+  </table>
+</div>
+<div class="nota" id="nt"></div>
+</div>
+
+<script>
+let CS=null,CC=null,CI=null;
+const F=n=>'RD$'+Math.round(Math.max(0,n)).toLocaleString('es-DO');
+const N=n=>Math.round(Math.max(0,n)).toLocaleString('es-DO');
+const cuotaFn=(S,n,tm)=>n<=0||S<=0.5?S:S*(tm*Math.pow(1+tm,n))/(Math.pow(1+tm,n)-1);
+
+const TASAS=[
+  {tasa:11.75,label:'Fija 1 año',  color:'var(--gn)'},
+  {tasa:12.25,label:'Fija 3 años', color:'var(--bl)'},
+  {tasa:13.15,label:'Fija 5 años', color:'var(--am)'},
+  {tasa:14.25,label:'Fija 15 años',color:'var(--teal)'},
+];
+let tasaActiva=0;
+
+// Render selector
+function renderSelector(){
+  const P0=+document.getElementById('m')?.value||4100000;
+  const pA=+document.getElementById('p')?.value||25;
+  const pM=pA*12;
+  document.getElementById('tasa-selector').innerHTML=TASAS.map((t,i)=>{
+    const tm=t.tasa/100/12;
+    const c=Math.round(cuotaFn(P0,pM,tm));
+    return `<div class="tasa-btn${i===tasaActiva?' active':''}" onclick="setTasa(${i})">
+      <div class="tb-rate">${t.tasa}%</div>
+      <div class="tb-label">${t.label}</div>
+      <div class="tb-cuota">Cuota inicial: ${F(c)}</div>
+    </div>`;
+  }).join('');
+}
+
+function setTasa(i){tasaActiva=i;renderSelector();sim();}
+
+function sim(){
+  renderSelector();
+  const P0   = +document.getElementById('m').value   || 4100000;
+  const pA   = +document.getElementById('p').value   || 25;
+  const penP = (+document.getElementById('pen').value||2)/100;
+  const SEG  = +document.getElementById('sg').value  || 4500;
+  const A1   = +document.getElementById('a1').value  || 200000;
+  const A2   = +document.getElementById('a2').value  || 300000;
+  const A3   = +document.getElementById('a3').value  || 200000;
+  const A4   = +document.getElementById('a4').value  || 300000;
+  const A5   = +document.getElementById('a5').value  || 200000;
+  const AO   = +document.getElementById('ao').value  || 200000;
+  const AP   = +document.getElementById('ap').value  || 300000;
+
+  const tasa = TASAS[tasaActiva];
+  const tm   = tasa.tasa/100/12;
+  const pM   = pA*12;
+
+  function abonoAno(a){
+    if(a===1)return A1;if(a===2)return A2;if(a===3)return A3;if(a===4)return A4;if(a===5)return A5;
+    return a%2===1?AO:AP;
+  }
+
+  let saldo=P0,mr=pM,cuota=cuotaFn(P0,pM,tm);
+  let totI=0,totCP=0,totAb=0,totPen=0;
+  const tab=[];
+
+  document.getElementById('ch').textContent=F(cuota+SEG);
+
+  for(let a=1;a<=pA+15&&saldo>0.5;a++){
+    let iA=0,kA=0;const cE=cuota;
+    for(let m=0;m<12&&saldo>0.5;m++){
+      mr--;
+      const iM=saldo*tm,kM=Math.min(cuota-iM,saldo);
+      iA+=iM;kA+=kM;totI+=iM;totCP+=Math.min(cuota,saldo+iM);
+      saldo-=kM;if(saldo<0.01)saldo=0;
+    }
+    const abBruto=saldo>0.5?Math.min(abonoAno(a),saldo):0;
+    const pen=abBruto*penP;
+    saldo-=abBruto;totAb+=abBruto;totPen+=pen;
+    if(saldo<0.01)saldo=0;
+    // Cibao SIEMPRE recalcula
+    let nC=cuota;
+    if(abBruto>0&&saldo>0.5)nC=cuotaFn(saldo,mr,tm);
+    tab.push({a,cE,nC,iA,kA,ab:abBruto,pen,saldo:Math.max(0,saldo)});
+    if(saldo<=0.5){saldo=0;break;}
+    cuota=nC;
+  }
+
+  const anosR=tab.length;
+
+  // Sin abonos
+  let s2=P0,totIS=0;
+  const cSin=cuotaFn(P0,pM,tm),sS=[P0],iSA=[];
+  for(let a=0;a<pA;a++){let iA=0;for(let m=0;m<12&&s2>0.5;m++){const i2=s2*tm;iA+=i2;s2-=(cSin-i2);}totIS+=iA;iSA.push(iA);sS.push(Math.max(0,s2));}
+  const tPS=cSin*pM,tPC=totCP+totAb+totPen,ahI=totIS-totI;
+  const cIni=cuotaFn(P0,pM,tm);
+  const cA1=tab[0]?.nC||cIni,cA2=tab[1]?.nC||cIni,cA5=tab[4]?.nC||cIni;
+
+  // Savings
+  document.getElementById('sb').innerHTML=`
+    <div class="si"><div class="sl">Ahorro total en intereses</div><div class="sv">${F(ahI)}</div><div class="ss">vs. pagar ${pA} años sin abonos</div></div>
+    <div class="si"><div class="sl">Intereses que pagarás</div><div class="sv">${F(totI)}</div><div class="ss">vs. ${F(totIS)} sin abonos</div></div>
+    <div class="si"><div class="sl">Terminas en</div><div class="sv">${anosR} años (~${new Date().getFullYear()+anosR})</div><div class="ss">Ahorras ${pA-anosR} años de pagos</div></div>
+    <div class="si"><div class="sl">Total pagado (con penalidades)</div><div class="sv">${F(tPC)}</div><div class="ss">vs. ${F(tPS)} sin abonos</div></div>`;
+
+  // Penalidad box
+  document.getElementById('pb').innerHTML=`
+    <div class="si"><div class="sl">Total penalidades pagadas</div><div class="sv" style="color:var(--rd)">${F(totPen)}</div><div class="ss">~${(penP*100).toFixed(1)}% × cada abono</div></div>
+    <div class="si"><div class="sl">Total abonos al capital</div><div class="sv" style="color:var(--rd)">${F(totAb)}</div><div class="ss">Todos los años (${F(A1+A2+A3+A4+A5)} primeros 5)</div></div>
+    <div class="si"><div class="sl">Costo neto de abonar</div><div class="sv" style="color:var(--rd)">${F(totAb+totPen)}</div><div class="ss">Capital + penalidades acumuladas</div></div>
+    <div class="si"><div class="sl">Ahorro neto real</div><div class="sv">${F(ahI-totPen)}</div><div class="ss">Intereses ahorrados − penalidades</div></div>`;
+
+  // KPIs
+  document.getElementById('kp').innerHTML=`
+    <div class="kpi"><div class="kl">Cuota inicial (sin seguro)</div><div class="kv a">${F(cIni)}</div><div class="kd">${F(cIni+SEG)} con seguro est.</div></div>
+    <div class="kpi"><div class="kl">Cuota tras abono año 1</div><div class="kv t">${F(cA1)}</div><div class="kd">${F(cA1+SEG)} c/seguro · recalc.</div></div>
+    <div class="kpi"><div class="kl">Cuota tras abono año 2</div><div class="kv b">${F(cA2)}</div><div class="kd">${F(cA2+SEG)} c/seguro · recalc.</div></div>
+    <div class="kpi"><div class="kl">Cuota tras abono año 5</div><div class="kv g">${F(cA5)}</div><div class="kd">${F(cA5+SEG)} c/seguro · recalc.</div></div>
+    <div class="kpi"><div class="kl">Penalidades totales</div><div class="kv r">${F(totPen)}</div><div class="kd">${(penP*100).toFixed(1)}% por abono</div></div>
+    <div class="kpi"><div class="kl">Plazo final</div><div class="kv g">${anosR} años</div><div class="kd">${pA-anosR} años menos · ~${new Date().getFullYear()+anosR}</div></div>`;
+
+  // Abono cards primeros 5 + resto
+  document.getElementById('ar').innerHTML=
+    tab.slice(0,5).map(r=>{
+      const cls=['y1','y2','y3','y4','y5'][r.a-1]||'y1';
+      const clsColors={y1:'var(--gn)',y2:'var(--bl)',y3:'var(--am)',y4:'var(--rd)',y5:'var(--teal)'};
+      const col=clsColors[cls];
+      return `<div class="abc on" style="border-color:${col}33;background:${col}11">
+        <div class="al" style="color:${col}99">Año ${r.a}</div>
+        <div class="av" style="color:${col}">${F(r.ab)}</div>
+        <div class="as">${F(r.saldo+r.ab)} → ${F(r.saldo)}</div>
+        <div class="as" style="color:var(--rd)">Penalidad: ${F(r.pen)}</div>
+        <div class="as" style="color:var(--teal)">↓ Cuota: ${F(r.nC+SEG)}</div>
+      </div>`;
+    }).join('')+
+    `<div class="abc on"><div class="al">Año 6+ · impar/par</div><div class="av">${F(AO)} / ${F(AP)}</div><div class="as">Siempre recalcula cuota<br>+ penalidad ${(penP*100).toFixed(1)}% cada abono</div></div>`;
+
+  // Tabla
+  document.getElementById('tb').innerHTML=tab.map(r=>{
+    const pR=r.saldo>0?(r.saldo/P0*100).toFixed(1)+'%':'0%';
+    const eA=r.ab>0;
+    const rowC=r.a%2===1?'rodd':'reven';
+    const tg=eA?` <span class="pill pt">abono+recalc</span>`
+              :r.saldo<1?` <span class="pill pt">último</span>`:'';
+    return `<tr class="${rowC}">
+      <td>Año ${r.a}${tg}</td>
+      <td>${N(r.cE)}<br><span style="font-size:10px;color:var(--mu)">${F(r.cE+SEG)} c/seg</span></td>
+      <td>${N(r.kA)}</td>
+      <td>${N(r.iA)}</td>
+      <td style="color:${eA?'var(--teal)':'var(--mu)'}">${eA?N(r.ab):'—'}</td>
+      <td style="color:${eA?'var(--rd)':'var(--mu)'}">${eA?N(r.pen):'—'}</td>
+      <td style="font-weight:600">${r.saldo<1?'<span style="color:var(--gn)">✓ Cancelado</span>':N(r.saldo)}</td>
+      <td style="color:var(--mu)">${pR}</td>
+    </tr>`;
+  }).join('');
+
+  // Charts
+  const C={g:'#22d397',a:'#f5a623',r:'#f05c5c',b:'#5b9cf6',mu:'#7a8399',t:'#38c9c9'};
+  const anos=tab.map(r=>'Año '+r.a);
+  const sCon=tab.map(r=>Math.round(r.saldo));
+  const sSin=tab.map((_,i)=>Math.round(sS[Math.min(i+1,sS.length-1)]));
+  const iCon=tab.map(r=>Math.round(r.iA)),kCon=tab.map(r=>Math.round(r.kA));
+  const abArr=tab.map(r=>Math.round(r.ab)),penArr=tab.map(r=>Math.round(r.pen));
+  let ic=0,is=0;const iCA=[],iSA2=[];
+  tab.forEach((r,i)=>{ic+=r.iA;is+=(iSA[i]||0);iCA.push(Math.round(ic));iSA2.push(Math.round(is));});
+
+  const bOpts=cb=>({responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},
+    scales:{x:{ticks:{color:C.mu,font:{size:10}},grid:{color:'rgba(255,255,255,0.04)'}},
+            y:{ticks:{color:C.mu,font:{size:10},callback:cb},grid:{color:'rgba(255,255,255,0.04)'}}}});
+
+  if(CS)CS.destroy();
+  CS=new Chart(document.getElementById('cS'),{type:'line',data:{labels:anos,datasets:[
+    {label:'Con abonos',data:sCon,borderColor:C.t,backgroundColor:'rgba(56,201,201,0.08)',borderWidth:2.5,fill:true,tension:0.3,pointRadius:4,pointBackgroundColor:C.t},
+    {label:'Sin abonos',data:sSin,borderColor:C.mu,backgroundColor:'rgba(122,131,153,0.04)',borderWidth:1.5,borderDash:[5,4],fill:true,tension:0.3,pointRadius:2}
+  ]},options:bOpts(v=>'RD$'+(v/1e6).toFixed(1)+'M')});
+
+  if(CC)CC.destroy();
+  CC=new Chart(document.getElementById('cC'),{type:'bar',data:{labels:anos,datasets:[
+    {label:'Capital cuota',data:kCon,backgroundColor:C.b,borderRadius:3},
+    {label:'Intereses',    data:iCon,backgroundColor:C.r,borderRadius:3},
+    {label:'Abono extra',  data:abArr,backgroundColor:C.t,borderRadius:3},
+    {label:'Penalidad',    data:penArr,backgroundColor:C.a,borderRadius:3}
+  ]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},
+    scales:{x:{stacked:true,ticks:{color:C.mu,font:{size:10}},grid:{color:'rgba(255,255,255,0.04)'}},
+            y:{stacked:true,ticks:{color:C.mu,font:{size:10},callback:v=>'RD$'+(v/1000).toFixed(0)+'k'},grid:{color:'rgba(255,255,255,0.04)'}}}
+  }});
+
+  if(CI)CI.destroy();
+  CI=new Chart(document.getElementById('cI'),{type:'line',data:{labels:anos,datasets:[
+    {label:'Con abonos',data:iCA, borderColor:C.t,backgroundColor:'rgba(56,201,201,0.08)',borderWidth:2.5,fill:true,tension:0.3,pointRadius:2},
+    {label:'Sin abonos',data:iSA2,borderColor:C.r,backgroundColor:'rgba(240,92,92,0.05)', borderWidth:1.5,borderDash:[5,4],fill:true,tension:0.3,pointRadius:2}
+  ]},options:bOpts(v=>'RD$'+(v/1e6).toFixed(1)+'M')});
+
+  document.getElementById('nt').innerHTML=`
+    <strong>Asociación Cibao — condiciones del producto:</strong>
+    Tasa activa: <strong>${tasa.tasa}% (${tasa.label})</strong> · Revisión semestral (tasa variable) · Financiamiento hasta 90% · Plazos hasta 40 años.
+    Abonos: modalidad Cuota Flexible, hasta <strong>2 veces al año</strong> (anual o semestral) · <strong>La cuota se recalcula automáticamente</strong> con cada abono · <strong>Cobra penalidad</strong> por abono a capital (estimada ${(penP*100).toFixed(1)}% — confirmar en sucursal).
+    <br><br>
+    <strong>Diferencia crítica vs Scotiabank:</strong>
+    Cibao recalcula siempre (beneficio en cuota mensual), pero cobra penalidad en cada abono.
+    Scotiabank recalculaba solo años 1–5 y no cobra penalidad post año 3.
+    El <strong>ahorro neto real</strong> de Cibao es ${F(ahI)} (intereses) − ${F(totPen)} (penalidades) = <strong>${F(ahI-totPen)}</strong>.
+    <br><br>
+    <strong>Leyendas:</strong>
+    <span style="color:var(--teal)">■</span> Con abonos &nbsp;
+    <span style="color:var(--mu)">■</span> Sin abonos &nbsp;
+    <span style="color:var(--bl)">■</span> Capital cuota &nbsp;
+    <span style="color:var(--rd)">■</span> Intereses &nbsp;
+    <span style="color:var(--teal)">■</span> Abono extraordinario &nbsp;
+    <span style="color:var(--am)">■</span> Penalidad
+    <br><br>
+    Cuota = capital + intereses. Seguro (~RD$${N(SEG)}/mes) estimado — solicitar cotización formal a Cibao.
+    Penalidad por abono no confirmada oficialmente — verificar condiciones contractuales antes de firmar.
+  `;
+}
+
+// Init
+document.addEventListener('DOMContentLoaded',()=>{renderSelector();sim();});
+window.onload=()=>{renderSelector();sim();};
+</script>
+</body>
+</html>

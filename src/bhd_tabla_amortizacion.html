@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>BHD — Tabla de Amortización con Seguros</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#0d0f12;--sf:#141720;--sf2:#1c2030;
+  --br:rgba(255,255,255,0.08);--br2:rgba(255,255,255,0.15);
+  --tx:#f0f2f5;--mu:#7a8399;
+  --gn:#22d397;--gd:rgba(34,211,151,0.12);
+  --rd:#f05c5c;--rd2:rgba(240,92,92,0.12);
+  --am:#f5a623;--ad:rgba(245,166,35,0.13);
+  --bl:#5b9cf6;--bd:rgba(91,156,246,0.12);
+  --pu:#a78bfa;--pd:rgba(167,139,250,0.12);
+  --or:#fb923c;--od:rgba(251,146,60,0.12);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Syne',sans-serif;background:var(--bg);color:var(--tx);padding:2rem 1.5rem 3rem;}
+.page{max-width:1060px;margin:0 auto;}
+
+.hdr{margin-bottom:1.75rem;}
+.tag{font-family:'IBM Plex Mono',monospace;font-size:10px;color:#CC0000;letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px;}
+h1{font-size:clamp(20px,3.5vw,30px);font-weight:700;letter-spacing:-.02em;line-height:1.15;}
+h1 span{color:var(--gn);}
+.sub{margin-top:6px;font-size:13px;color:var(--mu);}
+
+/* Inputs */
+.inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;background:var(--sf);border:1px solid var(--br2);border-radius:12px;padding:1.25rem 1.5rem;margin-bottom:1.25rem;}
+.ctrl{display:flex;flex-direction:column;gap:5px;}
+.ctrl label{font-family:'IBM Plex Mono',monospace;font-size:9px;color:var(--mu);text-transform:uppercase;letter-spacing:.1em;}
+.ctrl input,.ctrl select{background:var(--sf2);border:1px solid var(--br2);border-radius:8px;color:var(--tx);font-family:'Syne',sans-serif;font-size:14px;font-weight:500;padding:8px 11px;outline:none;transition:border-color .2s;-webkit-appearance:none;}
+.ctrl input:focus,.ctrl select:focus{border-color:var(--pu);}
+.ctrl select option{background:#1c2030;}
+.hint{font-size:10px;color:var(--mu);margin-top:3px;font-family:'IBM Plex Mono',monospace;}
+.hint.r{color:rgba(240,92,92,.7);}
+
+/* Tab selector */
+.tabs{display:flex;gap:10px;margin-bottom:1.25rem;}
+.tab{padding:9px 20px;border-radius:99px;border:1.5px solid var(--br2);background:var(--sf);color:var(--mu);font-family:'Syne',sans-serif;font-size:13px;font-weight:500;cursor:pointer;transition:all .2s;}
+.tab.active{background:var(--pd);border-color:var(--pu);color:var(--pu);}
+
+/* Summary cards */
+.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:1.25rem;}
+.sc{background:var(--sf);border:1px solid var(--br);border-radius:10px;padding:12px 14px;}
+.sc .sl{font-family:'IBM Plex Mono',monospace;font-size:9px;text-transform:uppercase;letter-spacing:.1em;color:var(--mu);margin-bottom:4px;}
+.sc .sv{font-size:16px;font-weight:700;}
+.sc .sd{font-size:10px;color:var(--mu);margin-top:2px;}
+.g{color:var(--gn);}.a{color:var(--am);}.b{color:var(--bl);}.pu{color:var(--pu);}.r{color:var(--rd);}.or{color:var(--or);}
+
+/* Cuota evolution */
+.evo{display:flex;gap:0;background:var(--sf);border:1px solid var(--br2);border-radius:12px;overflow:hidden;margin-bottom:1.25rem;}
+.evo-item{flex:1;padding:12px 14px;border-right:1px solid var(--br);}
+.evo-item:last-child{border-right:none;}
+.el{font-family:'IBM Plex Mono',monospace;font-size:9px;text-transform:uppercase;letter-spacing:.1em;color:var(--mu);margin-bottom:4px;}
+.ev{font-size:15px;font-weight:600;}
+.es{font-size:10px;color:var(--mu);margin-top:2px;}
+@media(max-width:640px){.evo{flex-wrap:wrap;}.evo-item{min-width:130px;border-right:none;border-bottom:1px solid var(--br);}}
+
+/* Table */
+.tw{overflow-x:auto;border-radius:12px;border:1px solid var(--br);}
+table{width:100%;border-collapse:collapse;font-size:12.5px;min-width:820px;}
+thead tr.h1 th{background:#0a0c0f;font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.09em;text-transform:uppercase;color:var(--mu);text-align:center;padding:10px 12px;border-bottom:1px solid var(--br2);font-weight:500;}
+thead tr.h1 th:first-child{text-align:left;}
+thead tr.h2 th{background:var(--sf2);font-family:'IBM Plex Mono',monospace;font-size:8.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--mu);text-align:right;padding:7px 12px;border-bottom:1px solid var(--br);font-weight:500;white-space:nowrap;}
+thead tr.h2 th:first-child{text-align:left;}
+.col-group-cap{border-left:1px solid var(--br2);}
+.col-group-seg{border-left:1px solid rgba(251,146,60,.3);}
+.col-group-tot{border-left:1px solid rgba(34,211,151,.3);}
+.col-group-ab{border-left:1px solid rgba(167,139,250,.3);}
+
+tbody tr{border-bottom:1px solid var(--br);transition:background .12s;}
+tbody tr:last-child{border-bottom:none;}
+tbody tr:hover{background:var(--sf2);}
+tbody tr.rec{background:rgba(34,211,151,0.05);}
+tbody tr.rec td:first-child{border-left:3px solid var(--gn);}
+tbody tr.fix td:first-child{border-left:3px solid rgba(167,139,250,.4);}
+tbody tr.last{background:rgba(34,211,151,0.04);}
+tbody td{padding:10px 12px;text-align:right;color:var(--tx);vertical-align:middle;}
+tbody td:first-child{text-align:left;font-weight:600;}
+td.seg{color:var(--or);}
+td.tot{font-weight:700;color:var(--gn);}
+td.ab{color:var(--pu);}
+td.mu{color:var(--mu);}
+
+.pill{display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:9px;padding:2px 7px;border-radius:99px;margin-left:5px;}
+.pg{background:var(--gd);color:var(--gn);border:1px solid rgba(34,211,151,.3);}
+.pp{background:var(--pd);color:var(--pu);border:1px solid rgba(167,139,250,.3);}
+
+/* Totals row */
+tbody tr.totals{background:var(--sf2);border-top:2px solid var(--br2);}
+tbody tr.totals td{font-weight:700;color:var(--tx);padding:12px 12px;}
+
+.nota{font-size:11px;color:var(--mu);line-height:1.7;font-family:'IBM Plex Mono',monospace;border-top:1px solid var(--br);padding-top:1rem;margin-top:1.25rem;}
+.nota strong{color:rgba(255,255,255,.5);}
+</style>
+</head>
+<body>
+<div class="page">
+
+<div class="hdr">
+  <div class="tag">// Banco BHD · Tabla de amortización · Abril 2026</div>
+  <h1>Tabla de amortización con <span>seguros desglosados</span></h1>
+  <p class="sub">Capital + Intereses + Seguro de Vida + Seguro de Propiedad · Abonos alternados RD$200k/RD$300k todos los años</p>
+</div>
+
+<!-- Inputs -->
+<div class="inputs">
+  <div class="ctrl">
+    <label>Monto préstamo (RD$)</label>
+    <input type="number" id="m" value="4100000" step="50000" oninput="render()"/>
+  </div>
+  <div class="ctrl">
+    <label>Valor apartamento (RD$)</label>
+    <input type="number" id="va" value="5000000" step="100000" oninput="render()"/>
+    <div class="hint">Para calcular seguro de propiedad</div>
+  </div>
+  <div class="ctrl">
+    <label>Plazo original</label>
+    <select id="p" onchange="render()">
+      <option value="20">20 años</option><option value="25" selected>25 años</option><option value="30">30 años</option>
+    </select>
+  </div>
+  <div class="ctrl">
+    <label>Seg. vida (% mensual del saldo)</label>
+    <input type="number" id="sv" value="0.030" step="0.005" min="0.010" max="0.100" oninput="render()"/>
+    <div class="hint r">Estimado — confirmar con BHD</div>
+  </div>
+  <div class="ctrl">
+    <label>Seg. propiedad (% mensual del valor)</label>
+    <input type="number" id="sp" value="0.020" step="0.005" min="0.010" max="0.100" oninput="render()"/>
+    <div class="hint r">Estimado — confirmar con BHD</div>
+  </div>
+</div>
+
+<!-- Tab selector -->
+<div class="tabs">
+  <button class="tab active" id="tab0" onclick="setTasa(0)">13.45% — Fija 3 años</button>
+  <button class="tab"        id="tab1" onclick="setTasa(1)">13.95% — Fija 5 años</button>
+</div>
+
+<!-- Summary -->
+<div class="summary" id="sum"></div>
+
+<!-- Cuota evolution -->
+<div class="evo" id="evo"></div>
+
+<!-- Table -->
+<div class="tw"><table id="tbl"></table></div>
+
+<div class="nota" id="nt"></div>
+</div>
+
+<script>
+const F=n=>'RD$'+Math.round(Math.max(0,n)).toLocaleString('es-DO');
+const N=n=>Math.round(Math.max(0,n)).toLocaleString('es-DO');
+const cuotaFn=(S,n,tm)=>n<=0||S<=0.5?S:S*(tm*Math.pow(1+tm,n))/(Math.pow(1+tm,n)-1);
+
+const TASAS=[
+  {tasa:13.45,label:'13.45% · Fija 3 años',color:'#22d397'},
+  {tasa:13.95,label:'13.95% · Fija 5 años',color:'#f5a623'},
+];
+let tasaIdx=0;
+function setTasa(i){
+  tasaIdx=i;
+  document.getElementById('tab0').className='tab'+(i===0?' active':'');
+  document.getElementById('tab1').className='tab'+(i===1?' active':'');
+  render();
+}
+
+const A=[0,200000,300000,200000,300000,200000]; // años 1-5
+const AO=200000,AP=300000;
+function abonoAno(a){
+  if(a>=1&&a<=5)return A[a];
+  return a%2===1?AO:AP;
+}
+
+function render(){
+  const P0  = +document.getElementById('m').value  ||4100000;
+  const VA  = +document.getElementById('va').value ||5000000;
+  const pA  = +document.getElementById('p').value  ||25;
+  const SV  = +document.getElementById('sv').value /100||0.00030; // % a decimal
+  const SP  = +document.getElementById('sp').value /100||0.00020;
+  const tasa= TASAS[tasaIdx];
+  const tm  = tasa.tasa/100/12;
+  const pM  = pA*12;
+
+  // Seg prop mensual (fijo sobre valor inmueble)
+  const segPropMes = VA*SP;
+
+  let saldo=P0,mr=pM,cuota=cuotaFn(P0,pM,tm);
+  let totI=0,totCP=0,totAb=0,totSV=0,totSP=0;
+  const tab=[];
+
+  for(let a=1;a<=pA+15&&saldo>0.5;a++){
+    let iA=0,kA=0,svA=0;
+    const cE=cuota;
+    const saldoIniAno=saldo; // saldo al inicio del año para seg vida promedio
+
+    for(let m=0;m<12&&saldo>0.5;m++){
+      mr--;
+      const iM=saldo*tm, kM=Math.min(cuota-iM,saldo);
+      const svMes=saldo*SV;
+      iA+=iM;kA+=kM;svA+=svMes;
+      totI+=iM;totCP+=Math.min(cuota,saldo+iM);totSV+=svMes;totSP+=segPropMes;
+      saldo-=kM;if(saldo<0.01)saldo=0;
+    }
+
+    const ab=saldo>0.5?Math.min(abonoAno(a),saldo):0;
+    saldo-=ab;totAb+=ab;if(saldo<0.01)saldo=0;
+
+    let nC=cuota,rec=false;
+    if(ab>0&&a<=5&&saldo>0.5){nC=cuotaFn(saldo,mr,tm);rec=true;}
+
+    // Cuota total mensual: C+I + seg vida (inicio mes 1 del año) + seg prop
+    const svMes1=Math.round(saldoIniAno*SV);
+    const spMes =Math.round(segPropMes);
+    const ctMes =Math.round(cE)+svMes1+spMes;
+
+    tab.push({a,cE,nC,rec,iA,kA,ab,saldo:Math.max(0,saldo),
+              svA,spA:segPropMes*12,svMes1,spMes,ctMes});
+    if(saldo<=0.5){saldo=0;break;}
+    cuota=nC;
+  }
+
+  const anosR=tab.length;
+  const cIni=cuotaFn(P0,pM,tm);
+  const cF=tab[5]?.cE||tab[4]?.nC||cIni;
+  const sv0=Math.round(P0*SV),sp0=Math.round(segPropMes);
+  const ctIni=Math.round(cIni)+sv0+sp0;
+
+  // Sin abonos
+  let s2=P0,totIS=0;const cSin=cuotaFn(P0,pM,tm);
+  for(let a=0;a<pA;a++){let iA=0;for(let m=0;m<12&&s2>0.5;m++){const i2=s2*tm;iA+=i2;s2-=(cSin-i2);}totIS+=iA;}
+  const ahI=totIS-totI;
+
+  // Summary
+  document.getElementById('sum').innerHTML=`
+    <div class="sc"><div class="sl">Cuota total inicial</div><div class="sv a">${F(ctIni)}</div><div class="sd">C+I ${F(cIni)} + Seg ${F(sv0+sp0)}</div></div>
+    <div class="sc"><div class="sl">Cuota fija año 6+</div><div class="sv g">${F(cF+Math.round((tab[5]?.saldo||P0)*SV)+sp0)}</div><div class="sd">C+I ${F(cF)} + Seg variable</div></div>
+    <div class="sc"><div class="sl">Plazo final</div><div class="sv g">${anosR} años (~${new Date().getFullYear()+anosR})</div><div class="sd">${pA-anosR} años menos</div></div>
+    <div class="sc"><div class="sl">Ahorro en intereses</div><div class="sv g">${F(ahI)}</div><div class="sd">vs. sin abonos (${F(totIS)})</div></div>
+    <div class="sc"><div class="sl">Total seg. de vida</div><div class="sv or">${F(totSV)}</div><div class="sd">${(SV*100).toFixed(3)}%/mes del saldo</div></div>
+    <div class="sc"><div class="sl">Total seg. de propiedad</div><div class="sv or">${F(totSP)}</div><div class="sd">${(SP*100).toFixed(3)}%/mes del valor</div></div>
+    <div class="sc"><div class="sl">Total abonos</div><div class="sv pu">${F(totAb)}</div><div class="sd">200k / 300k alternados</div></div>
+    <div class="sc"><div class="sl">Total pagado (todo)</div><div class="sv b">${F(totCP+totAb+totSV+totSP)}</div><div class="sd">C+I + Seguros + Abonos</div></div>`;
+
+  // Evolución cuota mensual
+  const evoData=[
+    {lbl:'Cuota inicial',ci:Math.round(cIni),sv:sv0,sp:sp0,color:'var(--am)'},
+    {lbl:'Tras año 1',   ci:Math.round(tab[0]?.nC||cIni),sv:Math.round((tab[0]?.saldo||P0)*SV),sp:sp0,color:'var(--gn)'},
+    {lbl:'Tras año 2',   ci:Math.round(tab[1]?.nC||cIni),sv:Math.round((tab[1]?.saldo||P0)*SV),sp:sp0,color:'var(--bl)'},
+    {lbl:'Tras año 5',   ci:Math.round(tab[4]?.nC||cIni),sv:Math.round((tab[4]?.saldo||P0)*SV),sp:sp0,color:'var(--pu)'},
+    {lbl:'Año 6+ (fija)',ci:Math.round(cF),             sv:Math.round((tab[5]?.saldo||P0)*SV),sp:sp0,color:'var(--gn)'},
+  ];
+  document.getElementById('evo').innerHTML=evoData.map(e=>`
+    <div class="evo-item">
+      <div class="el">${e.lbl}</div>
+      <div class="ev" style="color:${e.color}">${F(e.ci+e.sv+e.sp)}</div>
+      <div class="es">C+I ${F(e.ci)} · Seg ${F(e.sv+e.sp)}</div>
+    </div>`).join('');
+
+  // Table
+  const thead=`<thead>
+    <tr class="h1">
+      <th rowspan="2">Año</th>
+      <th colspan="3" class="col-group-cap">Capital e Intereses</th>
+      <th colspan="2" class="col-group-seg">Seguros</th>
+      <th colspan="1" class="col-group-tot">Cuota total mensual</th>
+      <th colspan="2" class="col-group-ab">Abono extraordinario</th>
+      <th rowspan="2">Saldo al cierre</th>
+    </tr>
+    <tr class="h2">
+      <th class="col-group-cap">Capital</th><th>Intereses</th><th>C+I mensual</th>
+      <th class="col-group-seg">Seg. Vida</th><th>Seg. Propiedad</th>
+      <th class="col-group-tot">TOTAL A PAGAR</th>
+      <th class="col-group-ab">Monto abono</th><th>Cuota nueva</th>
+    </tr>
+  </thead>`;
+
+  const tbody='<tbody>'+tab.map(r=>{
+    const rowC=r.rec?'rec':r.a>5&&r.saldo>0?'fix':r.saldo<1?'last':'';
+    const pill=r.rec?`<span class="pill pg">recálculo</span>`
+               :r.a>5&&r.saldo>0?`<span class="pill pp">fija</span>`
+               :r.saldo<1?`<span class="pill pg">último</span>`:'';
+    const nCF=r.rec?`<span style="color:var(--gn);font-weight:600">${F(r.nC)}</span>`
+              :`<span style="color:var(--mu)">—</span>`;
+    const capMes=Math.round(r.kA/12);
+    return `<tr class="${rowC}">
+      <td>Año ${r.a}${pill}</td>
+      <td class="mu">${N(capMes)}</td>
+      <td class="mu">${N(Math.round(r.iA/12))}</td>
+      <td>${N(Math.round(r.cE))}</td>
+      <td class="seg">${N(r.svMes1)}</td>
+      <td class="seg">${N(r.spMes)}</td>
+      <td class="tot">${N(r.ctMes)}</td>
+      <td class="ab">${r.ab>0?N(r.ab):'—'}</td>
+      <td>${nCF}</td>
+      <td style="font-weight:600">${r.saldo<1?`<span style="color:var(--gn)">✓ Cancelado</span>`:N(r.saldo)}</td>
+    </tr>`;
+  }).join('')+
+  `<tr class="totals">
+    <td>TOTALES</td>
+    <td class="mu">${N(Math.round(totCP-totI))}</td>
+    <td class="mu">${N(Math.round(totI))}</td>
+    <td>${N(Math.round(totCP))}</td>
+    <td class="seg">${N(Math.round(totSV))}</td>
+    <td class="seg">${N(Math.round(totSP))}</td>
+    <td class="tot">${N(Math.round(totCP+totSV+totSP))}</td>
+    <td class="ab">${N(totAb)}</td>
+    <td>—</td>
+    <td>—</td>
+  </tr>
+  </tbody>`;
+
+  document.getElementById('tbl').innerHTML=thead+tbody;
+
+  document.getElementById('nt').innerHTML=`
+    <strong>Tasas de seguro aplicadas (estimadas — confirmar con BHD):</strong>
+    Seguro de vida: <strong>${(SV*100).toFixed(3)}%/mes sobre saldo pendiente</strong> (disminuye cada año a medida que baja el saldo) ·
+    Seguro de propiedad: <strong>${(SP*100).toFixed(3)}%/mes sobre valor tasado</strong> = ${F(segPropMes)}/mes fijo durante toda la vida del préstamo.
+    <br><br>
+    <strong>Lógica de recálculo:</strong> Años 1–5 → abono reduce saldo y se recalcula la cuota mensual (C+I) sobre el nuevo saldo y plazo restante.
+    Año 6 en adelante → cuota C+I fija en ${F(cF)}/mes; solo el seguro de vida varía al bajar con el saldo.
+    <br><br>
+    <strong>Columnas clave:</strong>
+    "C+I mensual" = solo capital + intereses sin seguros ·
+    "TOTAL A PAGAR" = lo que sale de tu cuenta cada mes (C+I + seg vida + seg propiedad) ·
+    El seg de vida baja gradualmente; el seg de propiedad es fijo.
+  `;
+}
+
+window.onload=render;
+</script>
+</body>
+</html>

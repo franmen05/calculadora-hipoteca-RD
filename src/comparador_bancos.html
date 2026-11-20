@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Comparador Hipotecario RD — Nuevo vs Usado 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #0d0f12;
+    --surface: #141720;
+    --surface2: #1c2030;
+    --border: rgba(255,255,255,0.08);
+    --border2: rgba(255,255,255,0.14);
+    --text: #f0f2f5;
+    --muted: #7a8399;
+    --green: #22d397;
+    --green-dim: rgba(34,211,151,0.12);
+    --red: #f05c5c;
+    --red-dim: rgba(240,92,92,0.12);
+    --amber: #f5a623;
+    --amber-dim: rgba(245,166,35,0.15);
+    --blue: #5b9cf6;
+    --blue-dim: rgba(91,156,246,0.12);
+    --teal: #38c9c9;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Syne', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; padding: 2rem 1.5rem 4rem; }
+  .page-wrap { max-width: 1140px; margin: 0 auto; }
+
+  .hdr { margin-bottom: 2rem; }
+  .hdr-tag { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--green); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 0.5rem; }
+  .hdr h1 { font-size: clamp(22px, 4vw, 36px); font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; }
+  .hdr h1 span { color: var(--green); }
+  .hdr p { margin-top: 0.6rem; font-size: 14px; color: var(--muted); }
+
+  /* Toggle */
+  .toggle-row { display: flex; gap: 10px; margin-bottom: 1.25rem; flex-wrap: wrap; }
+  .tog-btn {
+    padding: 8px 22px; font-size: 13px; font-weight: 600; border-radius: 99px; cursor: pointer;
+    border: 1.5px solid rgba(255,255,255,0.15); background: transparent; color: var(--muted);
+    font-family: 'Syne', sans-serif; transition: all .2s; letter-spacing: 0.01em;
+  }
+  .tog-btn:hover { border-color: rgba(255,255,255,0.3); color: var(--text); }
+  .tog-btn.active-nuevo { background: var(--green-dim); color: var(--green); border-color: rgba(34,211,151,0.4); }
+  .tog-btn.active-usado { background: var(--amber-dim); color: var(--amber); border-color: rgba(245,166,35,0.4); }
+
+  /* Aviso */
+  .aviso { display: none; margin-bottom: 1.25rem; background: var(--amber-dim); border: 1px solid rgba(245,166,35,.3); border-radius: 10px; padding: 12px 16px; font-size: 12.5px; color: rgba(245,166,35,.95); line-height: 1.7; }
+  .aviso.visible { display: block; }
+
+  /* Controls */
+  .controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin-bottom: 1.25rem; align-items: end; }
+  .ctrl-group { display: flex; flex-direction: column; gap: 6px; }
+  .ctrl-group label { font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; }
+  .ctrl-group input, .ctrl-group select {
+    background: var(--surface); border: 1px solid var(--border2); border-radius: 8px;
+    color: var(--text); font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 500;
+    padding: 10px 14px; outline: none; transition: border-color .2s; width: 100%; -webkit-appearance: none;
+  }
+  .ctrl-group input:focus, .ctrl-group select:focus { border-color: var(--green); }
+  .ctrl-group select option { background: #1c2030; }
+
+  /* Info bar */
+  .info-bar { display: flex; flex-wrap: wrap; gap: 0; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; margin-bottom: 1.25rem; }
+  .info-item { flex: 1; min-width: 120px; padding: 13px 18px; border-right: 1px solid var(--border); }
+  .info-item:last-child { border-right: none; }
+  .info-item .lbl { font-family: 'IBM Plex Mono', monospace; font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 5px; }
+  .info-item .val { font-size: 15px; font-weight: 600; color: var(--text); }
+  .info-item .val.green { color: var(--green); }
+  .info-item .val.red   { color: var(--red); }
+  .info-item .val.amber { color: var(--amber); }
+
+  /* Metrics */
+  .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-bottom: 1.75rem; }
+  .metric { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+  .metric .lbl { font-family: 'IBM Plex Mono', monospace; font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+  .metric .val { font-size: 20px; font-weight: 600; color: var(--text); }
+
+  /* Table */
+  .table-wrap { overflow-x: auto; border-radius: 12px; border: 1px solid var(--border); }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; min-width: 860px; }
+  thead th { background: var(--surface2); font-family: 'IBM Plex Mono', monospace; font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--border); white-space: nowrap; font-weight: 500; }
+  tbody tr { border-bottom: 1px solid var(--border); transition: background .15s; }
+  tbody tr:last-child { border-bottom: none; }
+  tbody tr:hover { background: var(--surface2); }
+  tbody td { padding: 12px 14px; vertical-align: middle; color: var(--text); }
+  .row-best td:first-child { border-left: 3px solid var(--green); padding-left: 11px; }
+  .row-insuf { opacity: 0.5; }
+  .row-insuf td:first-child { border-left: 3px solid var(--red); padding-left: 11px; }
+  .nombre { font-weight: 600; font-size: 13px; }
+  .sub { font-size: 10px; color: var(--muted); margin-top: 2px; font-weight: 400; }
+
+  /* Badges */
+  .badge { display: inline-block; font-family: 'IBM Plex Mono', monospace; font-size: 9.5px; padding: 3px 8px; border-radius: 99px; font-weight: 500; white-space: nowrap; }
+  .b-green  { background: var(--green-dim);  color: var(--green); border: 1px solid rgba(34,211,151,.25); }
+  .b-red    { background: var(--red-dim);    color: var(--red);   border: 1px solid rgba(240,92,92,.25); }
+  .b-amber  { background: var(--amber-dim);  color: var(--amber); border: 1px solid rgba(245,166,35,.3); }
+  .b-blue   { background: var(--blue-dim);   color: var(--blue);  border: 1px solid rgba(91,156,246,.25); }
+  .b-teal   { background: rgba(56,201,201,.12); color: var(--teal); border: 1px solid rgba(56,201,201,.25); }
+  .b-gray   { background: rgba(122,131,153,.12); color: var(--muted); border: 1px solid rgba(122,131,153,.2); }
+
+  /* Bars */
+  .bar-track { width: 100%; height: 4px; background: rgba(255,255,255,.07); border-radius: 2px; overflow: hidden; margin-top: 5px; }
+  .bar-fill  { height: 4px; border-radius: 2px; transition: width .4s ease; }
+  .fin-track { width: 100%; height: 6px; background: rgba(255,255,255,.07); border-radius: 3px; overflow: hidden; margin-top: 5px; }
+  .fin-fill  { height: 6px; border-radius: 3px; }
+
+  /* Rec box */
+  .rec { margin-top: 1.5rem; background: var(--green-dim); border: 1px solid rgba(34,211,151,.25); border-radius: 12px; padding: 1.25rem 1.5rem; }
+  .rec.usado { background: var(--amber-dim); border-color: rgba(245,166,35,.3); }
+  .rec h3 { font-size: 13px; font-weight: 600; margin-bottom: 8px; font-family: 'IBM Plex Mono', monospace; letter-spacing: 0.04em; text-transform: uppercase; }
+  .rec.nuevo h3 { color: var(--green); }
+  .rec.usado h3 { color: var(--amber); }
+  .rec p { font-size: 13px; color: rgba(240,242,245,.85); line-height: 1.7; }
+  .rec p strong { color: var(--text); }
+
+  .nota { margin-top: 1.25rem; font-size: 11px; color: var(--muted); line-height: 1.7; font-family: 'IBM Plex Mono', monospace; border-top: 1px solid var(--border); padding-top: 1rem; }
+
+  @media (max-width: 560px) {
+    .info-item { border-right: none; border-bottom: 1px solid var(--border); }
+    .info-item:last-child { border-bottom: none; }
+  }
+</style>
+</head>
+<body>
+<div class="page-wrap">
+
+  <div class="hdr">
+    <div class="hdr-tag">// Análisis financiero · Abril 2026</div>
+    <h1>Comparador <span>Hipotecario</span><br>República Dominicana</h1>
+    <p>Tasas, financiamiento máximo, penalidades y periodo de tasa fija · Nuevo vs. Usado</p>
+  </div>
+
+  <div class="toggle-row">
+    <button class="tog-btn active-nuevo" id="btn-nuevo" onclick="setTipo('nuevo')">🏗 Apartamento nuevo</button>
+    <button class="tog-btn" id="btn-usado" onclick="setTipo('usado')">🏠 Apartamento usado</button>
+  </div>
+
+  <div class="aviso" id="aviso">
+    ⚠️ <strong>Apartamento usado:</strong> En RD los bancos aplican la misma tasa base o ligeramente mayor, y reducen el porcentaje de financiamiento. Exigen tasación independiente actualizada, certificado de estado jurídico limpio (no más de 30 días), IPI/IVSS al día, y verifican antigüedad del inmueble. <strong>Scotiabank (confirmado):</strong> financiamiento hasta 80%, abonos al capital hasta 10% anual sin penalidad durante los primeros 3 años; posterior a ese período no aplican penalidades por abonos ni cancelación anticipada.
+  </div>
+
+  <div class="controls">
+    <div class="ctrl-group">
+      <label>Valor del apartamento (RD$)</label>
+      <input type="number" id="valor_apto" value="6000000" step="100000" oninput="recalcular()" />
+    </div>
+    <div class="ctrl-group">
+      <label>Préstamo deseado (RD$)</label>
+      <input type="number" id="monto" value="4100000" step="100000" oninput="recalcular()" />
+    </div>
+    <div class="ctrl-group">
+      <label>Plazo</label>
+      <select id="plazo" onchange="recalcular()">
+        <option value="10">10 años</option>
+        <option value="15">15 años</option>
+        <option value="20">20 años</option>
+        <option value="25" selected>25 años</option>
+        <option value="30">30 años</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="info-bar" id="info-bar"></div>
+  <div class="metrics" id="metrics"></div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Institución</th>
+          <th>Tasa anual</th>
+          <th id="th-fin">Financia hasta</th>
+          <th>Monto máx. financiable</th>
+          <th>Tu préstamo</th>
+          <th>Periodo tasa fija</th>
+          <th>Abono a capital</th>
+          <th>Cuota mensual</th>
+        </tr>
+      </thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </div>
+
+  <div id="recomienda"></div>
+  <div class="nota" id="nota-bottom">★ Las cuotas calculadas corresponden a <strong>capital + intereses únicamente</strong>. El banco incluye adicionalmente el seguro de vida y seguro de propiedad en la cuota mensual real — por ejemplo, Scotiabank cotizó RD$51,854/mes para RD$4,100,000 a 25 años al 12.95%, donde ~RD$5,700 corresponden al seguro. Tasas referenciales · Abono a capital: ✓ sin penalidad · ⚡ con condiciones · ✗ aplica penalidad.</div>
+
+</div>
+
+<script>
+let tipo = 'nuevo';
+
+const bancos = [
+  { nombre:"Banco Santa Cruz", tasa_nuevo:10.95, fin_nuevo:80, tasa_usado:10.95, fin_usado:70, tasa_fija:"Consultar",      pen:"neutral", pen_txt:"⚡ Condiciones",      notas_nuevo:"Tasa más baja en pesos",           notas_usado:"Tasa igual · −10% financiam." },
+  { nombre:"Asoc. Cibao",      tasa_nuevo:11.0,  fin_nuevo:90, tasa_usado:11.0,  fin_usado:80, tasa_fija:"Consultar",      pen:"ok",      pen_txt:"✓ Sin penalidad",    notas_nuevo:"Hasta 40 años · 90% financ.",      notas_usado:"Hasta 30 años en usados" },
+  { nombre:"Banco BHD",        tasa_nuevo:11.25, fin_nuevo:85, tasa_usado:11.50, fin_usado:75, tasa_fija:"12 meses",       pen:"neutral", pen_txt:"⚡ Consultar",        notas_nuevo:"Proceso digital ágil",             notas_usado:"+0.25% tasa · −10% financiam." },
+  { nombre:"Banreservas",      tasa_nuevo:11.5,  fin_nuevo:90, tasa_usado:11.5,  fin_usado:80, tasa_fija:"12–24 meses",   pen:"ok",      pen_txt:"✓ Sin penalidad",    notas_nuevo:"Mayor red del país · 30 años",     notas_usado:"Tasa igual · −10% financiam." },
+  { nombre:"Banco Popular",    tasa_nuevo:11.75, fin_nuevo:85, tasa_usado:11.75, fin_usado:75, tasa_fija:"12 meses",      pen:"neutral", pen_txt:"⚡ Consultar",        notas_nuevo:"Hasta 30 años",                    notas_usado:"Plazo máx. 20 años en usado" },
+  { nombre:"Scotiabank",       tasa_nuevo:12.95, fin_nuevo:80, tasa_usado:13.0,  fin_usado:80, tasa_fija:"60 meses (5 años)", pen:"neutral", pen_txt:"⚡ 10% anual libre (3 años)", notas_nuevo:"11.95% (1 año) · 12.50% (3 años) · 12.95% (5 años)", notas_usado:"+0.05% · mismo financiam. 80%" },
+  { nombre:"APAP",             tasa_nuevo:12.5,  fin_nuevo:80, tasa_usado:12.5,  fin_usado:70, tasa_fija:"12 a 240 meses", pen:"no",     pen_txt:"✗ Aplica penalidad", notas_nuevo:"Experto hipotecario · Digital",    notas_usado:"Exige tasación autorizada APAP" },
+];
+
+function setTipo(t){
+  tipo = t;
+  document.getElementById('btn-nuevo').className='tog-btn'+(t==='nuevo'?' active-nuevo':'');
+  document.getElementById('btn-usado').className='tog-btn'+(t==='usado'?' active-usado':'');
+  document.getElementById('aviso').className='aviso'+(t==='usado'?' visible':'');
+  document.getElementById('th-fin').textContent=t==='usado'?'Financia hasta (usado)':'Financia hasta';
+  recalcular();
+}
+
+function cuota(P,r,n){ const rm=r/100/12; return P*(rm*Math.pow(1+rm,n))/(Math.pow(1+rm,n)-1); }
+function fmt(n){ return 'RD$'+Math.round(n).toLocaleString('es-DO'); }
+function pct(n){ return n.toFixed(2)+'%'; }
+
+function penBadge(p,txt){ const c=p==='ok'?'b-green':p==='no'?'b-red':'b-amber'; return `<span class="badge ${c}">${txt}</span>`; }
+function tfBadge(tf){
+  if(tf==='Todo el plazo') return `<span class="badge b-blue">${tf}</span>`;
+  if(tf==='Consultar')     return `<span class="badge b-gray">${tf}</span>`;
+  if(tf.includes('240'))   return `<span class="badge b-teal">${tf}</span>`;
+  return `<span class="badge b-gray">${tf}</span>`;
+}
+
+function recalcular(){
+  const vApto  = parseFloat(document.getElementById('valor_apto').value)||6000000;
+  const mDeseo = parseFloat(document.getElementById('monto').value)||4700000;
+  const plazo  = parseInt(document.getElementById('plazo').value)||20;
+  const inicial= vApto-mDeseo;
+  const pctIni = (inicial/vApto)*100;
+  const ltv    = (mDeseo/vApto)*100;
+
+  const datos = bancos.map(b=>{
+    const tasa   = tipo==='nuevo'?b.tasa_nuevo:b.tasa_usado;
+    const finPct = tipo==='nuevo'?b.fin_nuevo:b.fin_usado;
+    const notas  = tipo==='nuevo'?b.notas_nuevo:b.notas_usado;
+    const maxFin = vApto*finPct/100;
+    const aprobado = mDeseo<=maxFin;
+    const c = aprobado ? cuota(mDeseo, tasa, plazo * 12) : 0;
+    const delta = b.tasa_usado - b.tasa_nuevo;
+    return{...b,tasa,finPct,maxFin,aprobado,c,notas,delta};
+  }).sort((a,b)=>a.tasa-b.tasa);
+
+  const aprobados=datos.filter(d=>d.aprobado);
+  const mejor=aprobados[0]||null;
+  const cuotas=aprobados.map(d=>d.c);
+  const maxC=cuotas.length>0?Math.max(...cuotas):1;
+  const minC=cuotas.length>0?Math.min(...cuotas):0;
+
+  const ltvColor=ltv<=75?'green':ltv<=85?'amber':'red';
+  document.getElementById('info-bar').innerHTML=`
+    <div class="info-item"><div class="lbl">Valor apartamento</div><div class="val">${fmt(vApto)}</div></div>
+    <div class="info-item"><div class="lbl">Préstamo deseado</div><div class="val">${fmt(mDeseo)}</div></div>
+    <div class="info-item"><div class="lbl">Inicial requerida</div><div class="val ${inicial>=0?'green':'red'}">${fmt(Math.max(0,inicial))} (${Math.max(0,pctIni).toFixed(1)}%)</div></div>
+    <div class="info-item"><div class="lbl">LTV solicitado</div><div class="val ${ltvColor}">${ltv.toFixed(1)}%</div></div>
+    <div class="info-item"><div class="lbl">Modalidad</div><div class="val ${tipo==='nuevo'?'green':'amber'}">${tipo==='nuevo'?'🏗 Nuevo':'🏠 Usado'}</div></div>
+  `;
+
+  document.getElementById('metrics').innerHTML=`
+    <div class="metric"><div class="lbl">Bancos que aprueban</div><div class="val">${aprobados.length} de ${datos.length}</div></div>
+    <div class="metric"><div class="lbl">Mejor cuota</div><div class="val">${mejor?fmt(mejor.c):'—'}</div></div>
+    <div class="metric"><div class="lbl">Mayor financiamiento</div><div class="val">${fmt(Math.max(...datos.map(d=>d.maxFin)))}</div></div>
+    <div class="metric"><div class="lbl">Ahorro total vs más caro</div><div class="val">${aprobados.length>1?fmt((maxC-minC)*plazo*12):'—'}</div></div>
+
+  `;
+
+  const primerIdx=datos.findIndex(d=>d.aprobado);
+  document.getElementById('tbody').innerHTML=datos.map((d,i)=>{
+    const isTop=d.aprobado&&i===primerIdx;
+    const bLabel=isTop?`<span class="badge b-green" style="margin-left:6px">Mejor</span>`
+                :!d.aprobado?`<span class="badge b-red" style="margin-left:6px">Insuficiente</span>`:'';
+    const barPct=maxC!==minC?Math.round(((d.c-minC)/(maxC-minC+1))*100):50;
+    const deltaTag=tipo==='usado'&&d.delta>0?`<span class="badge b-amber" style="margin-left:5px">+${d.delta.toFixed(2)}%</span>`:'';
+    return `<tr class="${isTop?'row-best':(!d.aprobado?'row-insuf':'')}">
+      <td><div class="nombre">${d.nombre}${bLabel}</div><div class="sub">${d.notas}</div></td>
+      <td><strong>${pct(d.tasa)}</strong>${deltaTag}</td>
+      <td>
+        <strong>${d.finPct}%</strong>
+        <div class="fin-track"><div class="fin-fill" style="width:${d.finPct}%;background:${d.aprobado?'#22d397':'#f05c5c'}"></div></div>
+      </td>
+      <td style="color:${d.aprobado?'#f0f2f5':'#f05c5c'}">
+        <strong>${fmt(d.maxFin)}</strong>
+        ${!d.aprobado?`<div class="sub" style="color:#f05c5c">Excede en ${fmt(mDeseo-d.maxFin)}</div>`:''}
+      </td>
+      <td>${d.aprobado?`<span style="color:#22d397;font-weight:600">✓ ${fmt(mDeseo)}</span>`:`<span style="color:#f05c5c">✗ Máx. ${fmt(d.maxFin)}</span>`}</td>
+      <td>${tfBadge(d.tasa_fija)}</td>
+      <td>${penBadge(d.pen,d.pen_txt)}</td>
+      <td>
+        ${d.aprobado
+          ?`<strong>${fmt(d.c)}</strong><div class="bar-track"><div class="bar-fill" style="width:${isTop?100:Math.max(20,100-barPct)}%;background:${isTop?'#22d397':'#7a8399'}"></div></div>`
+          :`<span style="color:#7a8399;font-size:11px">No aplica</span>`}
+      </td>
+    </tr>`;
+  }).join('');
+
+  const aprobNombres=aprobados.map(d=>d.nombre).join(', ');
+  const rechazNombres=datos.filter(d=>!d.aprobado).map(d=>d.nombre).join(', ');
+  const usadoExtra=tipo==='usado'
+    ?`<br><br><strong>Requisitos adicionales (inmueble usado):</strong> tasación reciente por perito autorizado del banco, certificación de estado jurídico limpio en Registro de Títulos, IPI/IVSS al día. Algunos bancos no financian inmuebles con más de 30–40 años sin remodelación certificada. El banco siempre financia sobre el <em>menor</em> valor entre tasación y precio de compra-venta.`
+    :'';
+
+  document.getElementById('recomienda').innerHTML=`
+    <div class="rec ${tipo}">
+      <h3>${tipo==='usado'?'🏠':'🏗'} Análisis · ${tipo==='usado'?'Apto usado':'Apto nuevo'} ${fmt(vApto)} · Préstamo ${fmt(mDeseo)} · ${plazo} años</h3>
+      <p>
+        ${aprobados.length>0
+          ?`<strong>${aprobados.length} institución${aprobados.length>1?'es aprueban':' aprueba'} tu solicitud:</strong> ${aprobNombres}.
+            La mejor opción es <strong>${mejor.nombre}</strong> con tasa del <strong>${pct(mejor.tasa)}</strong>,
+            resultando en <strong>${fmt(mejor.c)}/mes</strong>.
+            Tu inicial sería <strong>${fmt(Math.max(0,inicial))} (${Math.max(0,pctIni).toFixed(1)}%)</strong>.`
+          :`<strong>Ningún banco financia ${fmt(mDeseo)}</strong> sobre este apartamento en modalidad ${tipo}.
+            Considera reducir el monto solicitado o buscar un inmueble de mayor valor tasado.`}
+        ${rechazNombres?`<br><strong>No califican:</strong> ${rechazNombres} — límite de financiamiento menor al LTV solicitado (${ltv.toFixed(1)}%).`:''}
+        ${usadoExtra}
+      </p>
+    </div>
+  `;
+
+  document.getElementById('nota-bottom').innerHTML=tipo==='usado'
+    ?`★ En inmueble <strong>usado</strong> el banco financia sobre el menor valor entre tasación y precio de venta. Porcentajes de financiamiento son estimados típicos del mercado — varían por banco, antigüedad y condición del inmueble. Abono a capital: ✓ sin penalidad · ⚡ con condiciones · ✗ aplica penalidad.`
+    :`★ Tasas referenciales del mercado — pueden variar según perfil crediticio y negociación. Abono a capital: ✓ sin penalidad · ⚡ con condiciones · ✗ aplica penalidad. Verificar condiciones con cada institución antes de firmar.`;
+}
+
+recalcular();
+</script>
+</body>
+</html>

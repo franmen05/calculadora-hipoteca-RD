@@ -1,0 +1,89 @@
+# Calculadora de Hipotecas RD
+
+Simuladores interactivos para comparar préstamos hipotecarios en la República Dominicana y medir el efecto de los **abonos extraordinarios al capital** (amortización francesa, recálculo de cuota, seguros y penalidades).
+
+Son páginas HTML autocontenidas: no requieren instalación ni servidor. Basta con abrir el archivo en el navegador (usan Chart.js y Google Fonts por CDN, así que necesitan conexión a internet para los gráficos).
+
+> Escenario base: préstamo de **RD$4,100,000** a **25 años**, con abonos alternados de **RD$200,000** (años impares) y **RD$300,000** (años pares).
+
+## Contenido
+
+| Archivo | Descripción |
+|---|---|
+| [`src/comparador_bancos.html`](src/comparador_bancos.html) | Comparador de bancos: tasas, tiempo de tasa fija, penalidad por abono, financiamiento máximo (LTV), vivienda nueva vs. usada |
+| [`src/scotiabank.html`](src/scotiabank.html) | Simulador Scotiabank con abonos |
+| [`src/apap.html`](src/apap.html) | Simulador APAP (tasa y seguro editables) |
+| [`src/bhd.html`](src/bhd.html) | Simulador BHD |
+| [`src/bhd_tabla_amortizacion.html`](src/bhd_tabla_amortizacion.html) | Tabla de amortización BHD con seguro de vida y de propiedad desglosados |
+| [`src/cibao.html`](src/cibao.html) | Simulador Asociación Cibao |
+
+## Capturas
+
+### Comparador de bancos
+![Comparador de bancos](docs/img/comparador_bancos.png)
+
+### Scotiabank
+Tasa 12.95% fija 5 años (cotización oficial: cuota RD$51,854/mes con seguro).
+
+![Scotiabank](docs/img/scotiabank.png)
+
+### APAP
+Tasas 12.50% (3 años), 13.00% (5 años) y 13.50% (6 años). Sin penalidad por abonos.
+
+![APAP](docs/img/apap.png)
+
+### BHD
+Tasas 13.45% (3 años) y 13.95% (5 años).
+
+![BHD](docs/img/bhd.png)
+
+### BHD: tabla de amortización con seguros
+![BHD tabla](docs/img/bhd_tabla_amortizacion.png)
+
+### Asociación Cibao
+Tasas 11.75% (1 año), 12.25% (3 años), 13.15% (5 años) y 14.25% (15 años).
+
+![Cibao](docs/img/cibao.png)
+
+## Cómo se calcula
+
+1. **Cuota (sistema francés):** `C = P · i / (1 − (1 + i)^−n)`, con `i` = tasa anual / 12 y `n` = plazo en **meses**.
+2. **Abonos extraordinarios:** al final de cada año se resta el abono del saldo.
+   - **Años 1–5:** la cuota se **recalcula** sobre el saldo y el plazo restante (baja la cuota, el plazo original se mantiene).
+   - **Año 6 en adelante:** la **cuota se mantiene fija** y el abono acorta el plazo.
+   - Patrón de abonos: impares RD$200,000 / pares RD$300,000 (todos los montos son editables).
+3. **Seguros:** se suman a la cuota de capital e intereses (cuota "con seguro"). El monto es un campo editable.
+4. **Resultados:** ahorro en intereses vs. no abonar, plazo final, total pagado, saldo por año y composición del pago anual.
+
+## Datos confirmados y estimados
+
+| Banco | Tasa | Seguro | Penalidad por abono |
+|---|---|---|---|
+| Scotiabank | Cotización oficial (12.95% nuevo / 13.0% usado) | ~RD$5,768/mes (deducido de la cotización) | Sin penalidad hasta 10% anual (3 años) según la cotización |
+| APAP | Tasas indicadas por el usuario | **Confirmado** solo a 13.50% (cuota total RD$52,400). 12.5% y 13% son **estimados** | **Ninguna** (confirmado) |
+| BHD | Tasas indicadas por el usuario | **Estimado** | **Desconocida** |
+| Cibao | Tasas indicadas por el usuario | **Estimado** (RD$4,500) | **Estimada** en 2%, sin confirmar |
+
+⚠️ **Aviso:** los seguros y penalidades marcados como estimados no provienen de una fuente oficial. Confírmalos con el banco antes de decidir. Esta herramienta es una simulación orientativa, no una oferta ni asesoría financiera.
+
+## Cómo evalúan los bancos la preaprobación
+
+- **Relación deuda/ingreso (DTI):** la cuota total de deudas normalmente no debe superar ~35–40% del ingreso.
+- **Historial crediticio:** consulta a la Central de Riesgos (buró de crédito).
+- **Ingresos:** verificación de ingresos y estabilidad laboral.
+- **Tasación del inmueble:** el financiamiento se calcula sobre el menor valor entre precio de venta y tasación (por ejemplo, hasta 80% en Scotiabank).
+- **Inicial y liquidez:** capacidad de cubrir el inicial y los gastos de cierre.
+- **Edad + plazo:** usualmente no debe superar ~75 años.
+
+## Uso
+
+```bash
+git clone https://github.com/franmen05/calculadora-hipoteca-RD.git
+cd calculadora-hipoteca-RD
+# abre cualquier archivo de src/ en el navegador, por ejemplo:
+xdg-open src/scotiabank.html
+```
+
+## Licencia
+
+Ver [LICENSE](LICENSE).
