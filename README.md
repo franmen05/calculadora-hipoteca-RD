@@ -6,13 +6,15 @@ Son páginas HTML autocontenidas: no requieren instalación ni servidor. Basta c
 
 > Escenario base: préstamo de **RD$4,100,000** a **25 años**, con abonos alternados de **RD$200,000** (años impares) y **RD$300,000** (años pares).
 
+> ⭐ **Versión recomendada: [`src/apap.html`](src/apap.html).** Es el simulador más completo: tasa y seguro editables por plan, abonos individuales en los años 1–5 con recálculo de cuota, patrón impar/par desde el año 6, gráficos y tabla detallada. Aunque está pensado para las tasas de APAP, puedes cambiar la tasa y el seguro para simular otros bancos.
+
 ## Contenido
 
 | Archivo | Descripción |
 |---|---|
 | [`src/comparador_bancos.html`](src/comparador_bancos.html) | Comparador de bancos: tasas, tiempo de tasa fija, penalidad por abono, financiamiento máximo (LTV), vivienda nueva vs. usada |
 | [`src/scotiabank.html`](src/scotiabank.html) | Simulador Scotiabank con abonos |
-| [`src/apap.html`](src/apap.html) | Simulador APAP (tasa y seguro editables) |
+| [`src/apap.html`](src/apap.html) | ⭐ **Recomendado, el más completo.** Simulador APAP con tasa y seguro editables |
 | [`src/bhd.html`](src/bhd.html) | Simulador BHD |
 | [`src/bhd_tabla_amortizacion.html`](src/bhd_tabla_amortizacion.html) | Tabla de amortización BHD con seguro de vida y de propiedad desglosados |
 | [`src/cibao.html`](src/cibao.html) | Simulador Asociación Cibao |
@@ -27,7 +29,7 @@ Tasa 12.95% fija 5 años (cotización oficial: cuota RD$51,854/mes con seguro).
 
 ![Scotiabank](docs/img/scotiabank.png)
 
-### APAP
+### APAP ⭐ (versión recomendada)
 Tasas 12.50% (3 años), 13.00% (5 años) y 13.50% (6 años). Sin penalidad por abonos.
 
 ![APAP](docs/img/apap.png)
