@@ -1,12 +1,24 @@
 # Calculadora de Hipotecas RD
 
+## ⭐ Empieza aquí: [`src/apap.html`](src/apap.html)
+
+**Es la versión más completa de todas.** Úsala como simulador principal:
+
+- Tasa y seguro **editables** por plan.
+- Abonos individuales en los años 1–5, con **recálculo de cuota**.
+- Patrón de abonos impar/par desde el año 6, con cuota fija.
+- Gráficos (saldo, composición del pago, intereses) y **tabla detallada** año por año.
+- Aunque viene con las tasas de APAP, puedes cambiar la tasa y el seguro para simular otros bancos.
+
+[![Versión recomendada: apap.html](docs/img/apap.png)](src/apap.html)
+
+---
+
 Simuladores interactivos para comparar préstamos hipotecarios en la República Dominicana y medir el efecto de los **abonos extraordinarios al capital** (amortización francesa, recálculo de cuota, seguros y penalidades).
 
 Son páginas HTML autocontenidas: no requieren instalación ni servidor. Basta con abrir el archivo en el navegador (usan Chart.js y Google Fonts por CDN, así que necesitan conexión a internet para los gráficos).
 
 > Escenario base: préstamo de **RD$4,100,000** a **25 años**, con abonos alternados de **RD$200,000** (años impares) y **RD$300,000** (años pares).
-
-> ⭐ **Versión recomendada: [`src/apap.html`](src/apap.html).** Es el simulador más completo: tasa y seguro editables por plan, abonos individuales en los años 1–5 con recálculo de cuota, patrón impar/par desde el año 6, gráficos y tabla detallada. Aunque está pensado para las tasas de APAP, puedes cambiar la tasa y el seguro para simular otros bancos.
 
 ## Contenido
 
