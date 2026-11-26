@@ -12,6 +12,8 @@
 
 [![Versión recomendada: apap.html](docs/img/apap.png)](src/apap.html)
 
+> 🆕 **Nuevo: [`src/analizador_cuotas.html`](src/analizador_cuotas.html).** Es `apap.html` más una opción para elegir la estrategia de abonos: **bajar la cuota** (años 1–5) o **solo bajar el tiempo** (cuota fija), con una tabla que compara ambas.
+
 ---
 
 Simuladores interactivos para comparar préstamos hipotecarios en la República Dominicana y medir el efecto de los **abonos extraordinarios al capital** (amortización francesa, recálculo de cuota, seguros y penalidades).
@@ -27,6 +29,7 @@ Son páginas HTML autocontenidas: no requieren instalación ni servidor. Basta c
 | [`src/comparador_bancos.html`](src/comparador_bancos.html) | Comparador de bancos: tasas, tiempo de tasa fija, penalidad por abono, financiamiento máximo (LTV), vivienda nueva vs. usada |
 | [`src/scotiabank.html`](src/scotiabank.html) | Simulador Scotiabank con abonos |
 | [`src/apap.html`](src/apap.html) | ⭐ **Recomendado, el más completo.** Simulador APAP con tasa y seguro editables |
+| [`src/analizador_cuotas.html`](src/analizador_cuotas.html) | 🆕 **Analizador de cuotas.** Como `apap.html`, pero con selector de estrategia: baja la cuota (años 1–5) o solo baja el tiempo, y comparación lado a lado |
 | [`src/bhd.html`](src/bhd.html) | Simulador BHD |
 | [`src/bhd_tabla_amortizacion.html`](src/bhd_tabla_amortizacion.html) | Tabla de amortización BHD con seguro de vida y de propiedad desglosados |
 | [`src/cibao.html`](src/cibao.html) | Simulador Asociación Cibao |
@@ -45,6 +48,19 @@ Tasa 12.95% fija 5 años (cotización oficial: cuota RD$51,854/mes con seguro).
 Tasas 12.50% (3 años), 13.00% (5 años) y 13.50% (6 años). Sin penalidad por abonos.
 
 ![APAP](docs/img/apap.png)
+
+### Analizador de cuotas
+Elige entre **bajar la cuota** (recálculo en los años 1–5) o **solo bajar el tiempo** (cuota fija). Con 4.1MM, 12.5% y 25 años, el resultado es:
+
+| | Baja la cuota | Solo baja el tiempo |
+|---|---|---|
+| Cuota mensual después de los abonos (con seguro) | RD$35,623 | RD$49,005 |
+| Plazo final | 12 años | 9 años |
+| Intereses pagados | RD$3,604,601 | RD$2,834,441 |
+
+![Analizador, estrategia: baja la cuota](docs/img/analizador_cuotas_baja_cuota.png)
+
+![Analizador, estrategia: solo baja el tiempo](docs/img/analizador_cuotas_solo_tiempo.png)
 
 ### BHD
 Tasas 13.45% (3 años) y 13.95% (5 años).
