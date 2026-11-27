@@ -1,0 +1,23 @@
+# Calculadora de Hipotecas RD
+
+> Simuladores web gratuitos y de código abierto para préstamos hipotecarios en República Dominicana (RD$). Calculan la cuota con amortización francesa, incluyen seguros y muestran el efecto de los abonos extraordinarios al capital: bajar la cuota o solo bajar el plazo.
+
+Son páginas HTML autocontenidas (sin backend). Las tasas y seguros son editables. Los datos precargados son referenciales: el seguro de BHD y Cibao, el seguro de APAP a 12.5% y 13%, y la penalidad de Cibao son estimados y no están confirmados por los bancos. No es una oferta ni asesoría financiera.
+
+## Simuladores
+
+- [Analizador de cuotas](https://github.com/franmen05/calculadora-hipoteca-RD/blob/main/src/analizador_cuotas.html): elige entre bajar la cuota (años 1–5) o solo bajar el tiempo, con comparación lado a lado
+- [Simulador APAP](https://github.com/franmen05/calculadora-hipoteca-RD/blob/main/src/apap.html): tasa y seguro editables, abonos individuales años 1–5, patrón impar/par desde el año 6
+- [Comparador de bancos](https://github.com/franmen05/calculadora-hipoteca-RD/blob/main/src/comparador_bancos.html): tasas, tiempo de tasa fija, penalidad por abono, financiamiento máximo, vivienda nueva vs. usada
+- [Simulador Scotiabank](https://github.com/franmen05/calculadora-hipoteca-RD/blob/main/src/scotiabank.html)
+- [Simulador BHD](https://github.com/franmen05/calculadora-hipoteca-RD/blob/main/src/bhd.html)
+- [Tabla de amortización BHD con seguros](https://github.com/franmen05/calculadora-hipoteca-RD/blob/main/src/bhd_tabla_amortizacion.html)
+- [Simulador Asociación Cibao](https://github.com/franmen05/calculadora-hipoteca-RD/blob/main/src/cibao.html)
+
+## Documentación
+
+- [README](https://github.com/franmen05/calculadora-hipoteca-RD/blob/main/README.md): método de cálculo, datos confirmados vs. estimados y cómo los bancos evalúan la preaprobación
+
+## Optional
+
+- [Licencia](https://github.com/franmen05/calculadora-hipoteca-RD/blob/main/LICENSE)

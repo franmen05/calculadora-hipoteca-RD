@@ -2,7 +2,22 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<title>Analizador de cuotas — Abonos al capital</title>
+<title>Analizador de cuotas hipotecarias RD: simula abonos al capital</title>
+<meta name="description" content="Simulador gratuito de préstamos hipotecarios en República Dominicana. Compara si conviene abonar al capital para bajar la cuota o solo para reducir el plazo, con seguros, tasa editable y tabla de amortización."/>
+<meta name="robots" content="index,follow,max-image-preview:large"/>
+<meta name="theme-color" content="#0d0f12"/>
+<meta name="author" content="franmen05"/>
+<meta property="og:type" content="website"/>
+<meta property="og:locale" content="es_DO"/>
+<meta property="og:site_name" content="Calculadora de Hipotecas RD"/>
+<meta property="og:title" content="Analizador de cuotas hipotecarias RD: simula abonos al capital"/>
+<meta property="og:description" content="Simulador gratuito de préstamos hipotecarios en República Dominicana. Compara si conviene abonar al capital para bajar la cuota o solo para reducir el plazo, con seguros, tasa editable y tabla de amortización."/>
+<meta name="twitter:card" content="summary"/>
+<meta name="twitter:title" content="Analizador de cuotas hipotecarias RD: simula abonos al capital"/>
+<meta name="twitter:description" content="Simulador gratuito de préstamos hipotecarios en República Dominicana. Compara si conviene abonar al capital para bajar la cuota o solo para reducir el plazo, con seguros, tasa editable y tabla de amortización."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Analizador de cuotas hipotecarias", "description": "Simulador gratuito de préstamos hipotecarios en República Dominicana. Compara si conviene abonar al capital para bajar la cuota o solo para reducir el plazo, con seguros, tasa editable y tabla de amortización.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "es-DO", "browserRequirements": "Requiere JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "DOP"}, "audience": {"@type": "Audience", "geographicArea": {"@type": "Country", "name": "República Dominicana"}}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué diferencia hay entre bajar la cuota y bajar el tiempo?", "acceptedAnswer": {"@type": "Answer", "text": "Si el abono extraordinario baja la cuota, el banco recalcula la mensualidad sobre el nuevo saldo y el plazo restante: pagas menos cada mes. Si solo baja el tiempo, la cuota se mantiene igual y el préstamo termina antes. Bajar el tiempo suele ahorrar más intereses; bajar la cuota alivia el flujo mensual."}}, {"@type": "Question", "name": "¿Cómo se calcula la cuota de un préstamo hipotecario?", "acceptedAnswer": {"@type": "Answer", "text": "Con el sistema francés (cuota fija): C = P · i / (1 − (1 + i)^−n), donde P es el monto, i es la tasa anual dividida entre 12 y n es el plazo en meses. A esa cuota de capital e intereses se le suman los seguros."}}, {"@type": "Question", "name": "¿El simulador incluye los seguros?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. El seguro mensual es un campo editable por plan y se suma a la cuota. Los valores que trae son referenciales; confírmalos con tu banco."}}, {"@type": "Question", "name": "¿Puedo usarlo con otros bancos además de APAP?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. La tasa, el seguro, el monto, el plazo y los abonos son editables, así que puedes simular las condiciones de cualquier banco. Los datos precargados son de referencia y no constituyen una oferta."}}, {"@type": "Question", "name": "¿Es una oferta o asesoría financiera?", "acceptedAnswer": {"@type": "Answer", "text": "No. Es una simulación orientativa. Las condiciones reales (tasa, seguros, penalidades por abono) dependen de cada banco y de tu perfil."}}]}]</script>
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet"/>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
 <style>
@@ -178,6 +193,11 @@ td.seg{color:var(--or);}td.tot{font-weight:700;color:var(--gn);}td.ab{color:var(
 .cmp td.on,.cmp th.on{color:var(--am);font-weight:600;}
 .cmp .ins{margin-top:12px;font-size:12.5px;color:#c9d1e3;line-height:1.5;}
 @media(max-width:640px){.modo{grid-template-columns:1fr;}}
+
+.seo{margin-top:2rem;padding-top:1.5rem;border-top:1px solid var(--br2);color:#aab2c5;font-size:13px;line-height:1.65;}
+.seo h2{font-size:16px;color:#e8ecf4;margin:0 0 8px;}
+.seo h3{font-size:13.5px;color:#e8ecf4;margin:16px 0 4px;}
+.seo p{margin:0 0 8px;}
 </style>
 </head>
 <body>
@@ -268,6 +288,24 @@ td.seg{color:var(--or);}td.tot{font-weight:700;color:var(--gn);}td.ab{color:var(
   <table id="tbl"></table>
 </div>
 <div class="nota" id="nt"></div>
+
+<noscript><p style="color:#f5a623">Este simulador necesita JavaScript activado para calcular las cuotas.</p></noscript>
+
+<section class="seo" aria-labelledby="seo-t">
+  <h2 id="seo-t">Simulador de hipoteca en República Dominicana: ¿abonar al capital para bajar la cuota o el plazo?</h2>
+  <p>Este analizador de cuotas hipotecarias calcula la mensualidad de un préstamo en pesos dominicanos (RD$) con amortización francesa, incluye el seguro mensual y muestra cuánto te ahorras en intereses si haces abonos extraordinarios al capital. Cambia el monto, el plazo, la tasa y el seguro, y compara dos estrategias: <strong>bajar la cuota</strong> o <strong>solo bajar el tiempo</strong>.</p>
+  <h2>Preguntas frecuentes</h2>
+  <h3>¿Qué diferencia hay entre bajar la cuota y bajar el tiempo?</h3>
+  <p>Si el abono extraordinario baja la cuota, el banco recalcula la mensualidad sobre el nuevo saldo y el plazo restante: pagas menos cada mes. Si solo baja el tiempo, la cuota se mantiene igual y el préstamo termina antes. Bajar el tiempo suele ahorrar más intereses; bajar la cuota alivia el flujo mensual.</p>
+  <h3>¿Cómo se calcula la cuota de un préstamo hipotecario?</h3>
+  <p>Con el sistema francés (cuota fija): C = P · i / (1 − (1 + i)^−n), donde P es el monto, i es la tasa anual dividida entre 12 y n es el plazo en meses. A esa cuota de capital e intereses se le suman los seguros.</p>
+  <h3>¿El simulador incluye los seguros?</h3>
+  <p>Sí. El seguro mensual es un campo editable por plan y se suma a la cuota. Los valores que trae son referenciales; confírmalos con tu banco.</p>
+  <h3>¿Puedo usarlo con otros bancos además de APAP?</h3>
+  <p>Sí. La tasa, el seguro, el monto, el plazo y los abonos son editables, así que puedes simular las condiciones de cualquier banco. Los datos precargados son de referencia y no constituyen una oferta.</p>
+  <h3>¿Es una oferta o asesoría financiera?</h3>
+  <p>No. Es una simulación orientativa. Las condiciones reales (tasa, seguros, penalidades por abono) dependen de cada banco y de tu perfil.</p>
+</section>
 </div>
 
 <script>

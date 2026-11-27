@@ -22,6 +22,10 @@ Son páginas HTML autocontenidas: no requieren instalación ni servidor. Basta c
 
 > Escenario base: préstamo de **RD$4,100,000** a **25 años**, con abonos alternados de **RD$200,000** (años impares) y **RD$300,000** (años pares).
 
+## Resumen
+
+Calculadora de hipotecas para República Dominicana: simula la cuota mensual (amortización francesa), seguros y abonos extraordinarios al capital en pesos dominicanos (RD$). Permite comparar **bajar la cuota** vs. **solo bajar el plazo** y simular las tasas de APAP, Scotiabank, BHD y Asociación Cibao. Gratis, sin backend, código abierto. Para asistentes de IA y rastreadores, hay un resumen en [`llms.txt`](llms.txt).
+
 ## Contenido
 
 | Archivo | Descripción |
