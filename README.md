@@ -54,6 +54,10 @@ Tasas 12.50% (3 años), 13.00% (5 años) y 13.50% (6 años). Sin penalidad por a
 ![APAP](docs/img/apap.png)
 
 ### Analizador de cuotas
+Se abre en **tema claro** (botón 🌙/☀️ para cambiar al oscuro), ocupa todo el ancho de la pantalla y se adapta a celular, tablet y monitores grandes. Los campos numéricos se formatean al escribir con separador de miles (`4,100,000`) y punto decimal (`12.5`).
+
+![Analizador, tema claro](docs/img/analizador_cuotas_claro.png)
+
 Elige entre **bajar la cuota** (recálculo en los años 1–5) o **solo bajar el tiempo** (cuota fija). Con 4.1MM, 12.5% y 25 años, el resultado es:
 
 | | Baja la cuota | Solo baja el tiempo |

@@ -1,11 +1,12 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-theme="light">
 <head>
 <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
 <title>Analizador de cuotas hipotecarias RD: simula abonos al capital</title>
 <meta name="description" content="Simulador gratuito de préstamos hipotecarios en República Dominicana. Compara si conviene abonar al capital para bajar la cuota o solo para reducir el plazo, con seguros, tasa editable y tabla de amortización."/>
 <meta name="robots" content="index,follow,max-image-preview:large"/>
-<meta name="theme-color" content="#0d0f12"/>
+<meta name="theme-color" content="#f4f6fa"/>
+<script>try{var t=localStorage.getItem("tema");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
 <meta name="author" content="franmen05"/>
 <meta property="og:type" content="website"/>
 <meta property="og:locale" content="es_DO"/>
@@ -33,14 +34,36 @@
   --or:#fb923c;--od:rgba(251,146,60,0.12);
   --cy:#38c9c9;--cd:rgba(56,201,201,0.12);
   --apap:#005BAA;
+  --hd:#e8ecf4;--tx2:#c9d1e3;--th:#0a0c0f;--tag:#4a9eff;--grid:rgba(255,255,255,0.05);--inbg:rgba(0,0,0,.2);
+  color-scheme:dark;
+}
+:root[data-theme="light"]{
+  --bg:#f4f6fa;--sf:#ffffff;--sf2:#eef1f7;
+  --br:rgba(20,30,60,0.10);--br2:rgba(20,30,60,0.18);
+  --tx:#1a2030;--mu:#5b6578;
+  --gn:#0e9568;--gd:rgba(14,149,104,0.10);
+  --rd:#d13a3a;--rd2:rgba(209,58,58,0.09);
+  --am:#b36b00;--ad:rgba(217,140,10,0.12);
+  --bl:#2563eb;--bd:rgba(37,99,235,0.09);
+  --pu:#6d46e8;--pd:rgba(109,70,232,0.09);
+  --or:#d4580a;--od:rgba(234,100,12,0.10);
+  --cy:#0b8f8f;--cd:rgba(11,143,143,0.10);
+  --hd:#141a28;--tx2:#38425a;--th:#e4e9f2;--tag:#1d5fd1;--grid:rgba(20,30,60,0.08);--inbg:#ffffff;
+  color-scheme:light;
 }
 *{box-sizing:border-box;margin:0;padding:0;}
-body{font-family:'Syne',sans-serif;background:var(--bg);color:var(--tx);padding:2rem 1.5rem 4rem;}
-.page{max-width:1100px;margin:0 auto;}
+body{font-family:'Syne',sans-serif;background:var(--bg);color:var(--tx);padding:clamp(12px,2.2vw,40px) clamp(12px,2.5vw,48px) 4rem;min-height:100vh;}
+.page{width:100%;max-width:none;margin:0 auto;}
+.hdr-r{display:flex;gap:10px;align-items:flex-start;}
+.tema{background:var(--sf);border:1px solid var(--br2);color:var(--tx);border-radius:10px;height:44px;min-width:44px;padding:0 12px;font-size:16px;cursor:pointer;font-family:inherit;}
+.tema:hover{border-color:var(--or);}
+input,select,button{max-width:100%;}
+@media(max-width:900px){.tasa-selector{grid-template-columns:1fr 1fr;}.cg{grid-template-columns:1fr;}}
+@media(min-width:1500px){.cg{grid-template-columns:1fr 1fr;}.anos5{gap:16px;}}
 
 /* Header */
 .hdr{margin-bottom:2rem;display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:1rem;}
-.hdr-l .tag{font-family:'IBM Plex Mono',monospace;font-size:10px;color:#4a9eff;letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px;}
+.hdr-l .tag{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--tag);letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px;}
 .hdr-l h1{font-size:clamp(20px,3.5vw,32px);font-weight:700;letter-spacing:-.02em;line-height:1.15;}
 .hdr-l h1 span{color:var(--gn);}
 .hdr-l p{margin-top:6px;font-size:13px;color:var(--mu);}
@@ -70,7 +93,7 @@ body{font-family:'Syne',sans-serif;background:var(--bg);color:var(--tx);padding:
 .tb-field{display:flex;flex-direction:column;gap:3px;}
 .tb-field label{font-family:'IBM Plex Mono',monospace;font-size:9px;color:var(--mu);text-transform:uppercase;letter-spacing:.08em;}
 .tb-field input{background:var(--sf2);border:1px solid var(--br2);border-radius:6px;color:var(--tx);font-family:'Syne',sans-serif;font-size:15px;font-weight:600;padding:7px 10px;outline:none;transition:border-color .2s;width:100%;-webkit-appearance:none;}
-.tasa-btn.active .tb-field input{border-color:rgba(251,146,60,.35);background:rgba(0,0,0,.2);}
+.tasa-btn.active .tb-field input{border-color:rgba(251,146,60,.35);background:var(--inbg);}
 .tasa-btn.t0 .tb-field input:focus{border-color:var(--gn);}
 .tasa-btn.t1 .tb-field input:focus{border-color:var(--am);}
 .tasa-btn.t2 .tb-field input:focus{border-color:var(--or);}
@@ -92,7 +115,7 @@ body{font-family:'Syne',sans-serif;background:var(--bg);color:var(--tx);padding:
 .ctrl label{font-family:'IBM Plex Mono',monospace;font-size:9.5px;color:var(--mu);text-transform:uppercase;letter-spacing:.1em;}
 .ctrl input,.ctrl select{background:var(--sf2);border:1px solid var(--br2);border-radius:8px;color:var(--tx);font-family:'Syne',sans-serif;font-size:14px;font-weight:500;padding:9px 12px;outline:none;transition:border-color .2s;-webkit-appearance:none;}
 .ctrl input:focus,.ctrl select:focus{border-color:var(--or);}
-.ctrl select option{background:#1c2030;}
+.ctrl select option{background:var(--sf2);color:var(--tx);}
 .cn{font-size:10px;margin-top:3px;line-height:1.4;color:var(--mu);}
 .cn.r{color:rgba(240,92,92,.7);}
 
@@ -147,7 +170,7 @@ body{font-family:'Syne',sans-serif;background:var(--bg);color:var(--tx);padding:
 /* Table */
 .tw{overflow-x:auto;border-radius:12px;border:1px solid var(--br);margin-bottom:1.5rem;}
 table{width:100%;border-collapse:collapse;font-size:12px;min-width:860px;}
-thead tr.h1 th{background:#0a0c0f;font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.09em;text-transform:uppercase;color:var(--mu);text-align:center;padding:10px 12px;border-bottom:1px solid var(--br2);font-weight:500;}
+thead tr.h1 th{background:var(--th);font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.09em;text-transform:uppercase;color:var(--mu);text-align:center;padding:10px 12px;border-bottom:1px solid var(--br2);font-weight:500;}
 thead tr.h1 th:first-child{text-align:left;}
 thead tr.h2 th{background:var(--sf2);font-family:'IBM Plex Mono',monospace;font-size:8.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--mu);text-align:right;padding:7px 12px;border-bottom:1px solid var(--br);font-weight:500;white-space:nowrap;}
 thead tr.h2 th:first-child{text-align:left;}
@@ -177,27 +200,31 @@ td.seg{color:var(--or);}td.tot{font-weight:700;color:var(--gn);}td.ab{color:var(
 .pp{background:var(--pd);color:var(--pu);border:1px solid rgba(167,139,250,.3);}
 
 .nota{font-size:11px;color:var(--mu);line-height:1.7;font-family:'IBM Plex Mono',monospace;border-top:1px solid var(--br);padding-top:1rem;}
-.nota strong{color:rgba(255,255,255,.5);}
+.nota strong{color:var(--tx);}
 
 .modo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:1.25rem;}
-.modo-btn{background:var(--s1,#12151d);border:1px solid var(--br2,#262b38);border-radius:10px;padding:12px 14px;text-align:left;cursor:pointer;color:var(--mu);font-family:inherit;transition:.15s;}
-.modo-btn b{display:block;font-size:14px;color:#e8ecf4;margin-bottom:3px;}
+.modo-btn{background:var(--sf);border:1px solid var(--br2);border-radius:10px;padding:12px 14px;text-align:left;cursor:pointer;color:var(--mu);font-family:inherit;transition:.15s;}
+.modo-btn b{display:block;font-size:14px;color:var(--hd);margin-bottom:3px;}
 .modo-btn span{font-size:11.5px;line-height:1.4;}
 .modo-btn.on{border-color:var(--am);background:var(--ad);}
 .modo-btn.on b{color:var(--am);}
-.cmp{background:var(--s1,#12151d);border:1px solid var(--br2,#262b38);border-radius:12px;padding:14px 16px;margin-bottom:1.25rem;overflow-x:auto;}
+.cmp{background:var(--sf);border:1px solid var(--br2);border-radius:12px;padding:14px 16px;margin-bottom:1.25rem;overflow-x:auto;}
 .cmp table{width:100%;border-collapse:collapse;font-size:12.5px;}
-.cmp th,.cmp td{padding:8px 10px;text-align:right;border-bottom:1px solid var(--br2,#262b38);white-space:nowrap;}
+.cmp th,.cmp td{padding:8px 10px;text-align:right;border-bottom:1px solid var(--br2);white-space:nowrap;}
 .cmp th:first-child,.cmp td:first-child{text-align:left;color:var(--mu);}
 .cmp th{font-family:'IBM Plex Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--mu);font-weight:500;}
 .cmp td.on,.cmp th.on{color:var(--am);font-weight:600;}
-.cmp .ins{margin-top:12px;font-size:12.5px;color:#c9d1e3;line-height:1.5;}
+.cmp .ins{margin-top:12px;font-size:12.5px;color:var(--tx2);line-height:1.5;}
 @media(max-width:640px){.modo{grid-template-columns:1fr;}}
 
-.seo{margin-top:2rem;padding-top:1.5rem;border-top:1px solid var(--br2);color:#aab2c5;font-size:13px;line-height:1.65;}
-.seo h2{font-size:16px;color:#e8ecf4;margin:0 0 8px;}
-.seo h3{font-size:13.5px;color:#e8ecf4;margin:16px 0 4px;}
+.seo{margin-top:2rem;padding-top:1.5rem;border-top:1px solid var(--br2);color:var(--tx2);font-size:13px;line-height:1.65;}
+.seo h2{font-size:16px;color:var(--hd);margin:0 0 8px;}
+.seo h3{font-size:13.5px;color:var(--hd);margin:16px 0 4px;}
 .seo p{margin:0 0 8px;}
+:root[data-theme="light"] .tasa-btn.active .tb-label,:root[data-theme="light"] .tasa-btn.active .tb-cuota-res,:root[data-theme="light"] .tasa-btn.active .tb-sel-hint{color:var(--or);}
+:root[data-theme="light"] .si .sl,:root[data-theme="light"] .si .ss{color:#0b6b4b;}
+:root[data-theme="light"] .sb{border-color:rgba(14,149,104,.35);}
+:root[data-theme="light"] .info-apap strong{color:inherit;}
 </style>
 </head>
 <body>
@@ -209,11 +236,12 @@ td.seg{color:var(--or);}td.tot{font-weight:700;color:var(--gn);}td.ab{color:var(
     <h1>Analizador de <span>cuotas</span></h1>
     <p id="hsub"></p>
   </div>
+  <div class="hdr-r"><button class="tema" id="tema" onclick="toggleTema()" aria-label="Cambiar entre tema claro y oscuro" title="Cambiar tema">🌙</button>
   <div class="badge">
     <div class="bl2">Cuota total inicial</div>
     <div class="bv" id="ch">—</div>
     <div class="bs">C+I + Seg. Vida + Seg. Propiedad</div>
-  </div>
+  </div></div>
 </div>
 
 <div class="info-apap" style="background:var(--gd);border:1px solid rgba(34,211,151,.3);color:var(--gn);">
@@ -244,7 +272,7 @@ td.seg{color:var(--or);}td.tot{font-weight:700;color:var(--gn);}td.ab{color:var(
 <div class="slbl">Datos del préstamo y seguros</div>
 <div class="panel" style="margin-bottom:1.25rem;">
   <div class="pgrid">
-    <div class="ctrl"><label>Monto préstamo (RD$)</label><input type="number" id="m" value="4100000" step="50000" oninput="sim()"/></div>
+    <div class="ctrl"><label>Monto préstamo (RD$)</label><input type="text" inputmode="decimal" autocomplete="off" class="fmt" id="m" value="4100000" oninput="sim()"/></div>
     <div class="ctrl"><label>Plazo original</label>
       <select id="p" onchange="sim()">
         <option value="20">20 años</option><option value="25" selected>25 años</option>
@@ -258,11 +286,11 @@ td.seg{color:var(--or);}td.tot{font-weight:700;color:var(--gn);}td.ab{color:var(
 <div class="slbl" id="lbl15">Abonos años 1–5</div>
 <div class="panel" style="margin-bottom:1.25rem;">
   <div class="anos5">
-    <div class="ac2 y1"><div class="yl">Año 1 — impar</div><input type="number" id="a1" value="200000" step="50000" oninput="sim()"/><div class="rt">↓ Recalcula cuota</div></div>
-    <div class="ac2 y2"><div class="yl">Año 2 — par</div><input type="number" id="a2" value="300000" step="50000" oninput="sim()"/><div class="rt" style="color:var(--bl)">↓ Recalcula cuota</div></div>
-    <div class="ac2 y3"><div class="yl">Año 3 — impar</div><input type="number" id="a3" value="200000" step="50000" oninput="sim()"/><div class="rt" style="color:var(--am)">↓ Recalcula cuota</div></div>
-    <div class="ac2 y4"><div class="yl">Año 4 — par</div><input type="number" id="a4" value="300000" step="50000" oninput="sim()"/><div class="rt" style="color:var(--rd)">↓ Recalcula cuota</div></div>
-    <div class="ac2 y5"><div class="yl">Año 5 — impar</div><input type="number" id="a5" value="200000" step="50000" oninput="sim()"/><div class="rt" style="color:var(--pu)">↓ Recalcula cuota</div></div>
+    <div class="ac2 y1"><div class="yl">Año 1 — impar</div><input type="text" inputmode="decimal" autocomplete="off" class="fmt" id="a1" value="200000" oninput="sim()"/><div class="rt">↓ Recalcula cuota</div></div>
+    <div class="ac2 y2"><div class="yl">Año 2 — par</div><input type="text" inputmode="decimal" autocomplete="off" class="fmt" id="a2" value="300000" oninput="sim()"/><div class="rt" style="color:var(--bl)">↓ Recalcula cuota</div></div>
+    <div class="ac2 y3"><div class="yl">Año 3 — impar</div><input type="text" inputmode="decimal" autocomplete="off" class="fmt" id="a3" value="200000" oninput="sim()"/><div class="rt" style="color:var(--am)">↓ Recalcula cuota</div></div>
+    <div class="ac2 y4"><div class="yl">Año 4 — par</div><input type="text" inputmode="decimal" autocomplete="off" class="fmt" id="a4" value="300000" oninput="sim()"/><div class="rt" style="color:var(--rd)">↓ Recalcula cuota</div></div>
+    <div class="ac2 y5"><div class="yl">Año 5 — impar</div><input type="text" inputmode="decimal" autocomplete="off" class="fmt" id="a5" value="200000" oninput="sim()"/><div class="rt" style="color:var(--pu)">↓ Recalcula cuota</div></div>
   </div>
 </div>
 
@@ -270,8 +298,8 @@ td.seg{color:var(--or);}td.tot{font-weight:700;color:var(--gn);}td.ab{color:var(
 <div class="slbl" id="lbl6">Abonos año 6 en adelante (patrón impar/par · cuota fija)</div>
 <div class="panel" style="margin-bottom:1.5rem;">
   <div class="pgrid">
-    <div class="ctrl"><label>Años impares (7,9,11…)</label><input type="number" id="ao" value="200000" step="50000" oninput="sim()"/><div class="cn">Cuota fija sin recalcular</div></div>
-    <div class="ctrl"><label>Años pares (6,8,10…)</label><input type="number" id="ap" value="300000" step="50000" oninput="sim()"/><div class="cn">Cuota fija sin recalcular</div></div>
+    <div class="ctrl"><label>Años impares (7,9,11…)</label><input type="text" inputmode="decimal" autocomplete="off" class="fmt" id="ao" value="200000" oninput="sim()"/><div class="cn">Cuota fija sin recalcular</div></div>
+    <div class="ctrl"><label>Años pares (6,8,10…)</label><input type="text" inputmode="decimal" autocomplete="off" class="fmt" id="ap" value="300000" oninput="sim()"/><div class="cn">Cuota fija sin recalcular</div></div>
   </div>
 </div>
 
@@ -317,6 +345,31 @@ td.seg{color:var(--or);}td.tot{font-weight:700;color:var(--gn);}td.ab{color:var(
 
 <script>
 let CS=null,CC=null,CI=null;
+const num=v=>{const n=parseFloat(String(v==null?'':v).replace(/,/g,''));return isNaN(n)?0:n;};
+const fmtN=n=>Number(n).toLocaleString('en-US',{maximumFractionDigits:6});
+function fmtInput(el){
+  const raw=el.value, pos=el.selectionStart==null?raw.length:el.selectionStart;
+  const dBefore=raw.slice(0,pos).replace(/[^0-9]/g,'').length;
+  let v=raw.replace(/[^0-9.]/g,'');
+  const i=v.indexOf('.');
+  let ent=i<0?v:v.slice(0,i), dec=i<0?null:v.slice(i+1).replace(/\./g,'');
+  ent=ent.replace(/^0+(?=\d)/,'');
+  const out=ent.replace(/\B(?=(\d{3})+(?!\d))/g,',')+(dec!==null?'.'+dec:'');
+  if(out!==raw){
+    el.value=out;
+    let c=0,np=0;
+    while(np<out.length&&c<dBefore){if(/[0-9]/.test(out[np]))c++;np++;}
+    try{el.setSelectionRange(np,np);}catch(e){}
+  }
+}
+function fmtAll(){document.querySelectorAll('input.fmt').forEach(fmtInput);}
+document.addEventListener('input',e=>{if(e.target&&e.target.classList&&e.target.classList.contains('fmt'))fmtInput(e.target);},true);
+function toggleTema(){
+  const n=document.documentElement.getAttribute('data-theme')==='light'?'dark':'light';
+  document.documentElement.setAttribute('data-theme',n);
+  try{localStorage.setItem('tema',n);}catch(e){}
+  sim();
+}
 const F=n=>'RD$'+Math.round(Math.max(0,n)).toLocaleString('es-DO');
 const N=n=>Math.round(Math.max(0,n)).toLocaleString('es-DO');
 const cuotaFn=(S,n,tm)=>n<=0||S<=0.5?S:S*(tm*Math.pow(1+tm,n))/(Math.pow(1+tm,n)-1);
@@ -340,8 +393,8 @@ function setTasaFocus(i,e){
 }
 
 function updateCardCuota(i){
-  const P0=+document.getElementById('m')?.value||4100000;
-  const pA=+document.getElementById('p')?.value||25;
+  const P0=num(document.getElementById('m')?.value)||4100000;
+  const pA=num(document.getElementById('p')?.value)||25;
   const pM=pA*12;
   const t=TASAS[i];
   const ci=Math.round(cuotaFn(P0,pM,t.tasa/100/12));
@@ -350,8 +403,8 @@ function updateCardCuota(i){
 }
 
 function renderSelector(){
-  const P0=+document.getElementById('m')?.value||4100000;
-  const pA=+document.getElementById('p')?.value||25;
+  const P0=num(document.getElementById('m')?.value)||4100000;
+  const pA=num(document.getElementById('p')?.value)||25;
   const pM=pA*12;
   // Solo crear las cards la primera vez; luego solo actualizar cuotas
   const container=document.getElementById('tasa-selector');
@@ -364,15 +417,15 @@ function renderSelector(){
         <div class="tb-fields">
           <div class="tb-field">
             <label>Tasa anual (%)</label>
-            <input type="number" id="tasa-${i}" value="${t.tasa}" step="0.05" min="1" max="30"
+            <input type="text" inputmode="decimal" autocomplete="off" class="fmt" id="tasa-${i}" value="${t.tasa}"
               onclick="event.stopPropagation()"
-              oninput="event.stopPropagation();TASAS[${i}].tasa=+this.value||${t.tasa};updateCardCuota(${i});if(ti===${i})sim()"/>
+              oninput="event.stopPropagation();TASAS[${i}].tasa=num(this.value)||${t.tasa};updateCardCuota(${i});if(ti===${i})sim()"/>
           </div>
           <div class="tb-field">
             <label>Seguro mes (RD$) ${t.segConfirmado?'✓':'est.'}</label>
-            <input type="number" id="seg-${i}" value="${t.segFijo}" step="50" min="0"
+            <input type="text" inputmode="decimal" autocomplete="off" class="fmt" id="seg-${i}" value="${fmtN(t.segFijo)}"
               onclick="event.stopPropagation()"
-              oninput="event.stopPropagation();TASAS[${i}].segFijo=+this.value||0;updateCardCuota(${i});if(ti===${i})sim()"/>
+              oninput="event.stopPropagation();TASAS[${i}].segFijo=num(this.value)||0;updateCardCuota(${i});if(ti===${i})sim()"/>
           </div>
         </div>
         <div class="tb-cuota-res" id="cuota-res-${i}">Total: <span>${F(ci+t.segFijo)}</span> · C+I <span>${F(ci)}</span></div>
@@ -403,16 +456,16 @@ function sim(){
     :'Estrategia: solo baja el tiempo · Cuota fija todo el préstamo · Abonos alternados RD$200k/RD$300k · Con seguros desglosados');
   document.getElementById('lbl15').textContent=esC?'Abonos años 1–5 (recálculo de cuota en cada uno)':'Abonos años 1–5 (la cuota no cambia, solo baja el plazo)';
   document.querySelectorAll('.ac2 .rt').forEach(e=>e.textContent=esC?'↓ Recalcula cuota':'↓ Acorta el plazo');
-  const P0  = +document.getElementById('m').value  ||4100000;
-  const pA  = +document.getElementById('p').value  ||25;
+  const P0  = num(document.getElementById('m')?.value)  ||4100000;
+  const pA  = num(document.getElementById('p')?.value)  ||25;
   const SEG = TASAS[ti].segFijo;
-  const A1  = +document.getElementById('a1').value ||200000;
-  const A2  = +document.getElementById('a2').value ||300000;
-  const A3  = +document.getElementById('a3').value ||200000;
-  const A4  = +document.getElementById('a4').value ||300000;
-  const A5  = +document.getElementById('a5').value ||200000;
-  const AO  = +document.getElementById('ao').value ||200000;
-  const AP2 = +document.getElementById('ap').value ||300000;
+  const A1  = num(document.getElementById('a1')?.value) ||200000;
+  const A2  = num(document.getElementById('a2')?.value) ||300000;
+  const A3  = num(document.getElementById('a3')?.value) ||200000;
+  const A4  = num(document.getElementById('a4')?.value) ||300000;
+  const A5  = num(document.getElementById('a5')?.value) ||200000;
+  const AO  = num(document.getElementById('ao')?.value) ||200000;
+  const AP2 = num(document.getElementById('ap')?.value) ||300000;
 
   const tasa=TASAS[ti], tm=tasa.tasa/100/12, pM=pA*12;
   function abonoAno(a){if(a===1)return A1;if(a===2)return A2;if(a===3)return A3;if(a===4)return A4;if(a===5)return A5;return a%2===1?AO:AP2;}
@@ -511,7 +564,10 @@ function sim(){
     Bajar la cuota alivia el flujo mensual; solo bajar el tiempo minimiza intereses.</div>`;
 
   // Charts
-  const C={g:'#22d397',a:'#f5a623',r:'#f05c5c',b:'#5b9cf6',mu:'#7a8399',or:'#fb923c',pu:'#a78bfa'};
+  const cs=getComputedStyle(document.documentElement),cv=n=>cs.getPropertyValue(n).trim();
+  const C={g:cv('--gn'),a:cv('--am'),r:cv('--rd'),b:cv('--bl'),mu:cv('--mu'),or:cv('--or'),pu:cv('--pu')};
+  const GR=cv('--grid');
+  document.getElementById('tema').textContent=document.documentElement.getAttribute('data-theme')==='light'?'🌙':'☀️';
   const anos=tab.map(r=>'Año '+r.a);
   const sCon=tab.map(r=>Math.round(r.saldo));
   const sSin=tab.map((_,i)=>Math.round(sS[Math.min(i+1,sS.length-1)]));
@@ -521,8 +577,8 @@ function sim(){
   tab.forEach((r,i)=>{ic+=r.iA;is+=(iSA[i]||0);iCA.push(Math.round(ic));iSA2.push(Math.round(is));});
 
   const bOpts=cb=>({responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},
-    scales:{x:{ticks:{color:C.mu,font:{size:10}},grid:{color:'rgba(255,255,255,0.04)'}},
-            y:{ticks:{color:C.mu,font:{size:10},callback:cb},grid:{color:'rgba(255,255,255,0.04)'}}}});
+    scales:{x:{ticks:{color:C.mu,font:{size:10}},grid:{color:GR}},
+            y:{ticks:{color:C.mu,font:{size:10},callback:cb},grid:{color:GR}}}});
 
   if(CS)CS.destroy();
   CS=new Chart(document.getElementById('cS'),{type:'line',data:{labels:anos,datasets:[
@@ -537,8 +593,8 @@ function sim(){
     {label:'Abono',     data:abArr,backgroundColor:C.or,borderRadius:3},
     {label:'Seguros',   data:segArr,backgroundColor:C.pu,borderRadius:3},
   ]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},
-    scales:{x:{stacked:true,ticks:{color:C.mu,font:{size:10}},grid:{color:'rgba(255,255,255,0.04)'}},
-            y:{stacked:true,ticks:{color:C.mu,font:{size:10},callback:v=>'RD$'+(v/1000).toFixed(0)+'k'},grid:{color:'rgba(255,255,255,0.04)'}}}
+    scales:{x:{stacked:true,ticks:{color:C.mu,font:{size:10}},grid:{color:GR}},
+            y:{stacked:true,ticks:{color:C.mu,font:{size:10},callback:v=>'RD$'+(v/1000).toFixed(0)+'k'},grid:{color:GR}}}
   }});
 
   if(CI)CI.destroy();
@@ -626,7 +682,7 @@ function sim(){
     <span style="color:var(--pu)">■</span> Seguros
   `;
 }
-window.onload=()=>{renderSelector();sim();};
+window.onload=()=>{renderSelector();fmtAll();sim();};
 </script>
 </body>
 </html>
