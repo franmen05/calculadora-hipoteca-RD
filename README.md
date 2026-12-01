@@ -58,6 +58,10 @@ Se abre en **tema claro** (botón 🌙/☀️ para cambiar al oscuro), ocupa tod
 
 ![Analizador, tema claro](docs/img/analizador_cuotas_claro.png)
 
+**Tasa después del período fijo (opcional):** indica los años de tasa fija (se toman del plan elegido, editables) y una nueva tasa anual. Desde el año siguiente la cuota se recalcula con la nueva tasa, y los intereses, el plazo, los gráficos y la comparación "sin abonos" la usan. Si lo dejas vacío, la tasa no cambia. Ejemplo (12.5% fija 3 años, luego 15%): intereses RD$4,031,640 y 12 años de plazo, frente a RD$3,604,601 sin cambio de tasa.
+
+![Analizador con tasa distinta después del período fijo](docs/img/analizador_cuotas_tasa_variable.png)
+
 Elige entre **bajar la cuota** (recálculo en los años 1–5) o **solo bajar el tiempo** (cuota fija). Con 4.1MM, 12.5% y 25 años, el resultado es:
 
 | | Baja la cuota | Solo baja el tiempo |
