@@ -66,6 +66,17 @@ Elige entre **bajar la cuota** (recálculo en los años 1–5) o **solo bajar el
 
 ![Analizador, estrategia: solo baja el tiempo](docs/img/analizador_cuotas_solo_tiempo.png)
 
+**Abonos desde el año 6:** un selector aparte permite que, a partir del año 6, los abonos **bajen la cuota** en lugar de acortar el plazo (por defecto siguen acortando el plazo). Con los mismos datos:
+
+| Años 1–5 | Año 6 en adelante | Plazo final | Intereses pagados |
+|---|---|---|---|
+| Baja la cuota | Acorta el plazo (por defecto) | 12 años | RD$3,604,601 |
+| Baja la cuota | Baja la cuota | 15 años | RD$4,030,879 |
+| Solo baja el tiempo | Acorta el plazo | 9 años | RD$2,834,441 |
+| Solo baja el tiempo | Baja la cuota | 13 años | RD$3,325,939 |
+
+![Analizador, abonos que bajan la cuota desde el año 6](docs/img/analizador_cuotas_baja_cuota_desde_6.png)
+
 ### BHD
 Tasas 13.45% (3 años) y 13.95% (5 años).
 

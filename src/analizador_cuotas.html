@@ -229,6 +229,13 @@ td.seg{color:var(--or);}td.tot{font-weight:700;color:var(--gn);}td.ab{color:var(
   <button class="modo-btn" id="mb-tiempo" onclick="setModo('tiempo')"><b>Solo baja el tiempo</b><span>La cuota mensual nunca cambia. Todos los abonos, desde el año 1, se usan únicamente para terminar de pagar antes.</span></button>
 </div>
 
+<!-- Opción año 6+ -->
+<div class="slbl">Destino de los abonos desde el año 6</div>
+<div class="modo">
+  <button class="modo-btn on" id="mb6-tiempo" onclick="setModo6('tiempo')"><b>Acortan el plazo (cuota fija)</b><span>Opción por defecto: desde el año 6 la cuota no se recalcula y cada abono termina el préstamo antes.</span></button>
+  <button class="modo-btn" id="mb6-cuota" onclick="setModo6('cuota')"><b>Bajan la cuota</b><span>Desde el año 6, tras cada abono se recalcula la cuota sobre el saldo y el plazo restante. Aplica con cualquiera de las dos estrategias de arriba.</span></button>
+</div>
+
 <!-- Selector tasa -->
 <div class="slbl">Selecciona la tasa</div>
 <div class="tasa-selector" id="tasa-selector"></div>
@@ -260,7 +267,7 @@ td.seg{color:var(--or);}td.tot{font-weight:700;color:var(--gn);}td.ab{color:var(
 </div>
 
 <!-- Años 6+ -->
-<div class="slbl">Abonos año 6 en adelante (patrón impar/par · cuota fija)</div>
+<div class="slbl" id="lbl6">Abonos año 6 en adelante (patrón impar/par · cuota fija)</div>
 <div class="panel" style="margin-bottom:1.5rem;">
   <div class="pgrid">
     <div class="ctrl"><label>Años impares (7,9,11…)</label><input type="number" id="ao" value="200000" step="50000" oninput="sim()"/><div class="cn">Cuota fija sin recalcular</div></div>
@@ -379,16 +386,21 @@ function renderSelector(){
   }
 }
 
-let modo='cuota';
+let modo='cuota',modo6='tiempo';
 function setModo(m){modo=m;sim();}
+function setModo6(m){modo6=m;sim();}
 function sim(){
   renderSelector();
   document.getElementById('mb-cuota').classList.toggle('on',modo==='cuota');
   document.getElementById('mb-tiempo').classList.toggle('on',modo==='tiempo');
-  const esC=modo==='cuota';
-  document.getElementById('hsub').textContent=esC
+  document.getElementById('mb6-tiempo').classList.toggle('on',modo6==='tiempo');
+  document.getElementById('mb6-cuota').classList.toggle('on',modo6==='cuota');
+  const esC=modo==='cuota', es6C=modo6==='cuota';
+  document.getElementById('lbl6').textContent=es6C?'Abonos año 6 en adelante (patrón impar/par · recalcula la cuota)':'Abonos año 6 en adelante (patrón impar/par · cuota fija)';
+  document.querySelectorAll('#lbl6 + .panel .cn').forEach(e=>e.textContent=es6C?'Recalcula la cuota':'Cuota fija sin recalcular');
+  document.getElementById('hsub').textContent=(es6C?'Desde el año 6 los abonos bajan la cuota · ':'')+(esC
     ?'Estrategia: baja la cuota en los años 1–5 · Cuota fija año 6+ · Abonos alternados RD$200k/RD$300k · Con seguros desglosados'
-    :'Estrategia: solo baja el tiempo · Cuota fija todo el préstamo · Abonos alternados RD$200k/RD$300k · Con seguros desglosados';
+    :'Estrategia: solo baja el tiempo · Cuota fija todo el préstamo · Abonos alternados RD$200k/RD$300k · Con seguros desglosados');
   document.getElementById('lbl15').textContent=esC?'Abonos años 1–5 (recálculo de cuota en cada uno)':'Abonos años 1–5 (la cuota no cambia, solo baja el plazo)';
   document.querySelectorAll('.ac2 .rt').forEach(e=>e.textContent=esC?'↓ Recalcula cuota':'↓ Acorta el plazo');
   const P0  = +document.getElementById('m').value  ||4100000;
@@ -422,7 +434,7 @@ function sim(){
       const ab=saldo>0.5?Math.min(abonoAno(a),saldo):0;
       saldo-=ab;totAb+=ab;if(saldo<0.01)saldo=0;
       let nC=cuota,rec=false;
-      if(md==='cuota'&&ab>0&&a<=5&&saldo>0.5){nC=cuotaFn(saldo,mr,tm);rec=true;}
+      if(ab>0&&saldo>0.5&&((md==='cuota'&&a<=5)||(es6C&&a>5))){nC=cuotaFn(saldo,mr,tm);rec=true;}
       tab.push({a,cE,nC,rec,iA,kA,ab,saldo:Math.max(0,saldo)});
       if(saldo<=0.5){saldo=0;break;}
       cuota=nC;
@@ -439,6 +451,7 @@ function sim(){
   const tPS=cSin*pM, tPC=totCP+totAb, ahI=totIS-totI;
   const cF=tab[5]?.cE||tab[4]?.nC||cIni;
   const cA1=tab[0]?.nC||cIni, cA5=tab[4]?.nC||cIni;
+  const cLast=tab[tab.length-1]?.cE||cIni;
 
   // Evolución cuota — seguro fijo, solo C+I varía
   const evoItems=esC?[
@@ -446,11 +459,12 @@ function sim(){
     {lbl:'Tras abono año 1', ci:Math.round(cA1),              col:'var(--gn)'},
     {lbl:'Tras abono año 2', ci:Math.round(tab[1]?.nC||cIni), col:'var(--bl)'},
     {lbl:'Tras abono año 5', ci:Math.round(cA5),              col:'var(--pu)'},
-    {lbl:'Año 6+ (fija)',    ci:Math.round(cF),               col:'var(--gn)'},
+    {lbl:es6C?'Inicio año 6':'Año 6+ (fija)',    ci:Math.round(cF),               col:'var(--gn)'},
   ]:[
     {lbl:'Cuota inicial',          ci:Math.round(cIni), col:'var(--am)'},
-    {lbl:'Cuota todos los años',   ci:Math.round(cF),   col:'var(--gn)'},
+    {lbl:es6C?'Inicio año 6':'Cuota todos los años',   ci:Math.round(cF),   col:'var(--gn)'},
   ];
+  if(es6C)evoItems.push({lbl:`Cuota final (año ${tab.length})`,ci:Math.round(cLast),col:'var(--pu)'});
   document.getElementById('evo').innerHTML=evoItems.map(e=>`
     <div class="evo-item">
       <div class="el">${e.lbl}</div>
@@ -468,14 +482,14 @@ function sim(){
   // KPIs
   document.getElementById('kp').innerHTML=`
     <div class="kpi"><div class="kl">Cuota total inicial</div><div class="kv a">${F(Math.round(cIni)+SEG)}</div><div class="kd">C+I ${F(cIni)} + Seg ${F(SEG)}</div></div>
-    <div class="kpi"><div class="kl">${esC?'Cuota total año 6+':'Cuota total (fija)'}</div><div class="kv g">${F(Math.round(cF)+SEG)}</div><div class="kd">C+I ${F(cF)} + Seg ${F(SEG)} · fija</div></div>
+    <div class="kpi"><div class="kl">${es6C?'Cuota total final':esC?'Cuota total año 6+':'Cuota total (fija)'}</div><div class="kv g">${F(Math.round(es6C?cLast:cF)+SEG)}</div><div class="kd">C+I ${F(es6C?cLast:cF)} + Seg ${F(SEG)}${es6C?' · último año':' · fija'}</div></div>
     <div class="kpi"><div class="kl">Total abonos</div><div class="kv pu">${F(totAb)}</div><div class="kd">${F(A1+A2+A3+A4+A5)} primeros 5 años</div></div>
     <div class="kpi"><div class="kl">Total seguros pagados</div><div class="kv or">${F(totSEG)}</div><div class="kd">${F(SEG)}/mes × ${anosR*12} meses</div></div>
     <div class="kpi"><div class="kl">Plazo final</div><div class="kv g">${anosR} años</div><div class="kd">Terminas ~${new Date().getFullYear()+anosR}</div></div>
     <div class="kpi"><div class="kl">Ahorro en intereses</div><div class="kv g">${F(ahI)}</div><div class="kd">${F(tPS)} → ${F(tPC)}</div></div>`;
 
   // Comparación de estrategias
-  const cFof=t=>t[5]?.cE||t[4]?.nC||t[t.length-1]?.nC||cIni;
+  const cFof=t=>es6C?(t[t.length-1]?.cE||cIni):(t[5]?.cE||t[4]?.nC||t[t.length-1]?.nC||cIni);
   const info=(r,md)=>({md,anos:r.tab.length,ci:cFof(r.tab),int:r.totI,tot:r.totCP+r.totAb,ahI:totIS-r.totI});
   const iC=esC?info(R,'cuota'):info(R2,'cuota'), iT=esC?info(R2,'tiempo'):info(R,'tiempo');
   const cl=m=>modo===m?' class="on"':'';
@@ -597,7 +611,8 @@ function sim(){
     Tasa activa: <strong>${tasa.tasa}% (${tasa.label})</strong> · Financiamiento hasta 80% · Plazos hasta 40 años.
     <strong>Sin penalidad</strong> por abono a capital ni cancelación anticipada.
     Seguro mensual: <strong>${F(SEG)}/mes</strong> (${tasa.segConfirmado?'✓ confirmado por APAP':'estimado — confirmar con APAP'}).
-    ${esC?`Recálculo de cuota: <strong>años 1–5</strong> tras cada abono · Año 6+ cuota fija C+I ${F(cF)}/mes + Seg ${F(SEG)} = <strong>${F(Math.round(cF)+SEG)}/mes</strong>.`:`Cuota <strong>fija todo el préstamo</strong>: C+I ${F(cF)}/mes + Seg ${F(SEG)} = <strong>${F(Math.round(cF)+SEG)}/mes</strong>; los abonos solo acortan el plazo.`}
+    ${es6C?`Abonos que bajan la cuota <strong>${esC?'en todos los años':'desde el año 6'}</strong> · Cuota final C+I ${F(cLast)}/mes + Seg ${F(SEG)} = <strong>${F(Math.round(cLast)+SEG)}/mes</strong>.`:''}
+    ${es6C?'':esC?`Recálculo de cuota: <strong>años 1–5</strong> tras cada abono · Año 6+ cuota fija C+I ${F(cF)}/mes + Seg ${F(SEG)} = <strong>${F(Math.round(cF)+SEG)}/mes</strong>.`:`Cuota <strong>fija todo el préstamo</strong>: C+I ${F(cF)}/mes + Seg ${F(SEG)} = <strong>${F(Math.round(cF)+SEG)}/mes</strong>; los abonos solo acortan el plazo.`}
     <br><br>
     <strong>Comparativa rápida (mismo patrón de abonos, 25 años):</strong>
     12.50% (3 años): cuota total ini. ${F(Math.round(cuotaFn(P0,pM,12.50/100/12))+TASAS[0].segFijo)} · 13.00% (5 años): ${F(Math.round(cuotaFn(P0,pM,13.00/100/12))+TASAS[1].segFijo)} · 13.50% (6 años): ${F(Math.round(cuotaFn(P0,pM,13.50/100/12))+TASAS[2].segFijo)}.
