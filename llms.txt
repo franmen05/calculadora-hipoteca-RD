@@ -1,22 +1,56 @@
 # Calculadora de Hipotecas RD
 
-> Simuladores web gratuitos y de código abierto para préstamos hipotecarios en República Dominicana (RD$). Calculan la cuota con amortización francesa, incluyen seguros y muestran el efecto de los abonos extraordinarios al capital: bajar la cuota o solo bajar el plazo.
+> Simuladores web gratuitos y de código abierto para préstamos hipotecarios en República Dominicana (RD$). Calculan la cuota mensual con amortización francesa, incluyen seguros, comparan las tasas de APAP, BHD, Scotiabank, Asociación Cibao y otros bancos, y muestran el efecto de los abonos extraordinarios al capital: bajar la cuota o solo bajar el plazo.
 
-Son páginas HTML autocontenidas (sin backend). Las tasas y seguros son editables. Los datos precargados son referenciales: el seguro de BHD y Cibao, el seguro de APAP a 12.5% y 13%, y la penalidad de Cibao son estimados y no están confirmados por los bancos. No es una oferta ni asesoría financiera.
+Sitio: https://franmen05.github.io/calculadora-hipoteca-RD/ · Código: https://github.com/franmen05/calculadora-hipoteca-RD · Actualizado: 2026-12-06.
+
+Son páginas HTML autocontenidas (sin backend) y necesitan JavaScript para calcular. Las tasas y los seguros son editables. Los datos precargados son referenciales: el seguro de BHD y Cibao, el seguro de APAP a 12.5% y 13%, y la penalidad de Cibao son estimados y no están confirmados por los bancos. No es una oferta ni asesoría financiera.
 
 ## Simuladores
 
-- [Analizador de cuotas](https://github.com/franmen05/calculadora-hipoteca-RD/blob/main/src/analizador_cuotas.html): elige entre bajar la cuota (años 1–5) o solo bajar el tiempo, con comparación lado a lado
-- [Simulador APAP](https://github.com/franmen05/calculadora-hipoteca-RD/blob/main/src/apap.html): tasa y seguro editables, abonos individuales años 1–5, patrón impar/par desde el año 6
-- [Comparador de bancos](https://github.com/franmen05/calculadora-hipoteca-RD/blob/main/src/comparador_bancos.html): tasas, tiempo de tasa fija, penalidad por abono, financiamiento máximo, vivienda nueva vs. usada
-- [Simulador Scotiabank](https://github.com/franmen05/calculadora-hipoteca-RD/blob/main/src/scotiabank.html)
-- [Simulador BHD](https://github.com/franmen05/calculadora-hipoteca-RD/blob/main/src/bhd.html)
-- [Tabla de amortización BHD con seguros](https://github.com/franmen05/calculadora-hipoteca-RD/blob/main/src/bhd_tabla_amortizacion.html)
-- [Simulador Asociación Cibao](https://github.com/franmen05/calculadora-hipoteca-RD/blob/main/src/cibao.html)
+- [Analizador de cuotas](https://franmen05.github.io/calculadora-hipoteca-RD/src/analizador_cuotas.html): compara abonar al capital para bajar la cuota (años 1–5) o solo para bajar el plazo; admite una tasa distinta después del período de tasa fija
+- [Simulador APAP](https://franmen05.github.io/calculadora-hipoteca-RD/src/apap.html): tasas 12.50% (fija 3 años), 13.00% (5 años) y 13.50% (6 años); seguro editable; abonos años 1–5 con recálculo de cuota y patrón impar/par desde el año 6
+- [Comparador de bancos](https://franmen05.github.io/calculadora-hipoteca-RD/src/comparador_bancos.html): tasa, tiempo de tasa fija, penalidad por abono y financiamiento máximo (LTV) de Banco Santa Cruz, Asociación Cibao, BHD, Banreservas, Banco Popular, Scotiabank y APAP; vivienda nueva vs. usada
+- [Simulador Scotiabank](https://franmen05.github.io/calculadora-hipoteca-RD/src/scotiabank.html): 12.95% fija 5 años (13.0% usada), validado con cotización oficial
+- [Simulador Banco BHD](https://franmen05.github.io/calculadora-hipoteca-RD/src/bhd.html): 13.45% fija 3 años y 13.95% fija 5 años
+- [Tabla de amortización BHD](https://franmen05.github.io/calculadora-hipoteca-RD/src/bhd_tabla_amortizacion.html): capital, intereses, seguro de vida y seguro de propiedad desglosados
+- [Simulador Asociación Cibao](https://franmen05.github.io/calculadora-hipoteca-RD/src/cibao.html): 11.75% (fija 1 año), 12.25% (3 años), 13.15% (5 años) y 14.25% (15 años); plazos hasta 40 años
+
+## Método de cálculo
+
+- Cuota (sistema francés): C = P · i / (1 − (1 + i)^−n), con i = tasa anual / 12 y n = plazo en meses. Los seguros se suman a la cuota.
+- Abonos extraordinarios: se restan del saldo al cierre de cada año. En "bajar la cuota" la cuota se recalcula sobre el saldo y el plazo restante; en "bajar el plazo" la cuota se mantiene y el préstamo termina antes.
+- Tasa variable: opcionalmente, desde el año siguiente al período de tasa fija la cuota se recalcula con una nueva tasa.
+
+## Datos clave (RD$4,100,000 a 25 años, cuota de capital e intereses sin seguros)
+
+| Entidad | Tasa | Tasa fija | Cuota mensual |
+|---|---|---|---|
+| Asociación Cibao | 11.75% | 1 año | RD$42,427 |
+| Asociación Cibao | 12.25% | 3 años | RD$43,941 |
+| APAP | 12.50% | 3 años | RD$44,705 |
+| Scotiabank | 12.95% | 5 años | RD$46,087 (RD$51,854 con seguro, cotización oficial) |
+| APAP | 13.00% | 5 años | RD$46,241 |
+| Asociación Cibao | 13.15% | 5 años | RD$46,705 |
+| Banco BHD | 13.45% | 3 años | RD$47,636 |
+| APAP | 13.50% | 6 años | RD$47,791 (RD$52,400 con seguro, confirmado) |
+| Banco BHD | 13.95% | 5 años | RD$49,197 |
+| Asociación Cibao | 14.25% | 15 años | RD$50,140 |
+
+Ejemplo de abonos (12.5%, 25 años, abonos de RD$200,000 en años impares y RD$300,000 en años pares):
+
+| Estrategia | Plazo final | Intereses pagados |
+|---|---|---|
+| Años 1–5 bajan la cuota, luego acortan el plazo | 12 años | RD$3,604,601 |
+| Todos los abonos bajan la cuota | 15 años | RD$4,030,879 |
+| Todos los abonos acortan el plazo | 9 años | RD$2,834,441 |
+
+Preaprobación: los bancos revisan la relación deuda/ingreso (la cuota total suele no superar 35–40% del ingreso), el buró de crédito, ingresos y estabilidad laboral, la tasación (se financia sobre el menor valor entre precio y tasación, 80–90% en vivienda nueva), el inicial y los gastos de cierre, y que edad + plazo no supere unos 75 años.
 
 ## Documentación
 
-- [README](https://github.com/franmen05/calculadora-hipoteca-RD/blob/main/README.md): método de cálculo, datos confirmados vs. estimados y cómo los bancos evalúan la preaprobación
+- [README](https://github.com/franmen05/calculadora-hipoteca-RD/blob/main/README.md): método de cálculo, datos confirmados vs. estimados, capturas
+- [Sitemap](https://franmen05.github.io/calculadora-hipoteca-RD/sitemap.xml)
 
 ## Optional
 

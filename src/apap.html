@@ -2,7 +2,23 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<title>APAP — Simulación Amortización con Abonos al Capital</title>
+<title>Calculadora hipoteca APAP 2026: cuota y abonos al capital (RD$)</title>
+<meta name="description" content="Calcula la cuota de un préstamo hipotecario APAP en RD$ con tasas de 12.5%, 13% y 13.5%, seguro editable y abonos extraordinarios al capital. Gratis."/>
+<meta name="robots" content="index,follow,max-image-preview:large"/>
+<link rel="canonical" href="https://franmen05.github.io/calculadora-hipoteca-RD/src/apap.html"/>
+<meta name="author" content="franmen05"/>
+<meta property="og:type" content="website"/>
+<meta property="og:locale" content="es_DO"/>
+<meta property="og:site_name" content="Calculadora de Hipotecas RD"/>
+<meta property="og:title" content="Calculadora hipoteca APAP 2026: cuota y abonos al capital (RD$)"/>
+<meta property="og:description" content="Calcula la cuota de un préstamo hipotecario APAP en RD$ con tasas de 12.5%, 13% y 13.5%, seguro editable y abonos extraordinarios al capital. Gratis."/>
+<meta property="og:url" content="https://franmen05.github.io/calculadora-hipoteca-RD/src/apap.html"/>
+<meta property="og:image" content="https://franmen05.github.io/calculadora-hipoteca-RD/docs/img/apap.png"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="Calculadora hipoteca APAP 2026: cuota y abonos al capital (RD$)"/>
+<meta name="twitter:description" content="Calcula la cuota de un préstamo hipotecario APAP en RD$ con tasas de 12.5%, 13% y 13.5%, seguro editable y abonos extraordinarios al capital. Gratis."/>
+<meta name="twitter:image" content="https://franmen05.github.io/calculadora-hipoteca-RD/docs/img/apap.png"/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Simulador APAP", "headline": "Calculadora hipoteca APAP 2026: cuota y abonos al capital (RD$)", "url": "https://franmen05.github.io/calculadora-hipoteca-RD/src/apap.html", "description": "Calcula la cuota de un préstamo hipotecario APAP en RD$ con tasas de 12.5%, 13% y 13.5%, seguro editable y abonos extraordinarios al capital. Gratis.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "es-DO", "isAccessibleForFree": true, "dateModified": "2026-12-06", "author": {"@type": "Person", "name": "franmen05", "url": "https://github.com/franmen05"}, "image": "https://franmen05.github.io/calculadora-hipoteca-RD/docs/img/apap.png", "isPartOf": {"@type": "WebSite", "name": "Calculadora de Hipotecas RD", "url": "https://franmen05.github.io/calculadora-hipoteca-RD/"}, "browserRequirements": "Requiere JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "DOP"}, "audience": {"@type": "Audience", "geographicArea": {"@type": "Country", "name": "República Dominicana"}}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Calculadora de Hipotecas RD", "item": "https://franmen05.github.io/calculadora-hipoteca-RD/"}, {"@type": "ListItem", "position": 2, "name": "Simulador APAP", "item": "https://franmen05.github.io/calculadora-hipoteca-RD/src/apap.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿APAP cobra penalidad por abonar al capital?", "acceptedAnswer": {"@type": "Answer", "text": "Según la información confirmada para este simulador, APAP no cobra penalidad por abono a capital ni por cancelación anticipada. Confírmalo en tu contrato antes de decidir."}}, {"@type": "Question", "name": "¿Cuánto es la cuota de RD$4,100,000 a 25 años en APAP?", "acceptedAnswer": {"@type": "Answer", "text": "A 12.50% la cuota de capital e intereses es de unos RD$44,705 al mes, a 13% RD$46,241 y a 13.5% RD$47,791, sin contar los seguros."}}, {"@type": "Question", "name": "¿Cómo se calcula la cuota?", "acceptedAnswer": {"@type": "Answer", "text": "Con el sistema francés (cuota fija): C = P · i / (1 − (1 + i)^−n), donde P es el monto, i es la tasa anual dividida entre 12 y n es el plazo en meses. A esa cuota de capital e intereses se le suman los seguros."}}]}]}</script>
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet"/>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
 <style>
@@ -163,6 +179,12 @@ td.seg{color:var(--or);}td.tot{font-weight:700;color:var(--gn);}td.ab{color:var(
 
 .nota{font-size:11px;color:var(--mu);line-height:1.7;font-family:'IBM Plex Mono',monospace;border-top:1px solid var(--br);padding-top:1rem;}
 .nota strong{color:rgba(255,255,255,.5);}
+</style>
+<style>
+.seo-geo{max-width:1080px;margin:2.5rem auto 0;padding:1.5rem 0 0;border-top:1px solid rgba(127,127,127,.3);font-size:13.5px;line-height:1.65;opacity:.92}
+.seo-geo h2{font-size:17px;margin:0 0 8px}.seo-geo h3{font-size:14px;margin:16px 0 4px}.seo-geo p{margin:0 0 8px}
+.seo-geo table{border-collapse:collapse;margin:8px 0;font-size:13px}.seo-geo th,.seo-geo td{border:1px solid rgba(127,127,127,.3);padding:4px 10px;text-align:left}
+.seo-geo ul{margin:4px 0 8px 1.2rem}.seo-geo a{color:inherit}
 </style>
 </head>
 <body>
@@ -510,5 +532,17 @@ function sim(){
 }
 window.onload=()=>{renderSelector();sim();};
 </script>
+
+<section class="seo-geo" aria-labelledby="seo-geo-t">
+  <h2 id="seo-geo-t">Calculadora de préstamo hipotecario APAP con abonos al capital</h2>
+  <p>Simula la cuota mensual de una hipoteca de la Asociación Popular de Ahorros y Préstamos (APAP) en pesos dominicanos. Trae precargadas las tasas de 12.50% (fija 3 años), 13.00% (fija 5 años) y 13.50% (fija 6 años); la tasa y el seguro son editables, así que sirve para simular cualquier banco. Los abonos de los años 1–5 recalculan la cuota y desde el año 6 acortan el plazo.</p>
+  <table><thead><tr><th>Tasa</th><th>Fija</th><th>Cuota</th></tr></thead><tbody><tr><td>12.5%</td><td>3 años</td><td>RD$44,705</td></tr><tr><td>13.0%</td><td>5 años</td><td>RD$46,241</td></tr><tr><td>13.5%</td><td>6 años</td><td>RD$47,791</td></tr></tbody></table>
+  <p><small>Cuota de capital e intereses sin seguro para RD$4,100,000 a 25 años. El seguro confirmado a 13.50% lleva la cuota total a RD$52,400; a 12.5% y 13% el seguro es estimado.</small></p>
+  <h2>Preguntas frecuentes</h2>
+  <h3>¿APAP cobra penalidad por abonar al capital?</h3><p>Según la información confirmada para este simulador, APAP no cobra penalidad por abono a capital ni por cancelación anticipada. Confírmalo en tu contrato antes de decidir.</p><h3>¿Cuánto es la cuota de RD$4,100,000 a 25 años en APAP?</h3><p>A 12.50% la cuota de capital e intereses es de unos RD$44,705 al mes, a 13% RD$46,241 y a 13.5% RD$47,791, sin contar los seguros.</p><h3>¿Cómo se calcula la cuota?</h3><p>Con el sistema francés (cuota fija): C = P · i / (1 − (1 + i)^−n), donde P es el monto, i es la tasa anual dividida entre 12 y n es el plazo en meses. A esa cuota de capital e intereses se le suman los seguros.</p>
+  <h2>Otras calculadoras hipotecarias de República Dominicana</h2>
+  <ul><li><a href="https://franmen05.github.io/calculadora-hipoteca-RD/index.html">Inicio: todas las calculadoras</a></li><li><a href="https://franmen05.github.io/calculadora-hipoteca-RD/src/analizador_cuotas.html">Analizador de cuotas (bajar cuota vs. plazo)</a></li><li><a href="https://franmen05.github.io/calculadora-hipoteca-RD/src/comparador_bancos.html">Comparador de bancos RD</a></li><li><a href="https://franmen05.github.io/calculadora-hipoteca-RD/src/scotiabank.html">Simulador Scotiabank</a></li><li><a href="https://franmen05.github.io/calculadora-hipoteca-RD/src/bhd.html">Simulador BHD</a></li><li><a href="https://franmen05.github.io/calculadora-hipoteca-RD/src/bhd_tabla_amortizacion.html">Tabla de amortización BHD</a></li><li><a href="https://franmen05.github.io/calculadora-hipoteca-RD/src/cibao.html">Simulador Asociación Cibao</a></li></ul>
+  <p><small>Simulación orientativa, no es una oferta ni asesoría financiera. Las tasas, seguros y penalidades precargados son referenciales; confírmalos con el banco. Actualizado: 2026-12-06. Código abierto en <a href="https://github.com/franmen05/calculadora-hipoteca-RD">GitHub</a>.</small></p>
+</section>
 </body>
 </html>
