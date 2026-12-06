@@ -25,3 +25,7 @@ Allow: /
 
 User-agent: Applebot-Extended
 Allow: /
+
+# Nota: los rastreadores solo leen robots.txt en la raíz del dominio (franmen05.github.io/robots.txt).
+# Este archivo sirve de referencia; envía el sitemap en Google Search Console y Bing Webmaster Tools.
+Sitemap: https://franmen05.github.io/calculadora-hipoteca-RD/sitemap.xml
