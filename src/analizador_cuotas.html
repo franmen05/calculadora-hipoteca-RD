@@ -476,13 +476,13 @@ function sim(){
   const P0  = num(document.getElementById('m')?.value)  ||4100000;
   const pA  = num(document.getElementById('p')?.value)  ||25;
   const SEG = TASAS[ti].segFijo;
-  const A1  = num(document.getElementById('a1')?.value) ||200000;
-  const A2  = num(document.getElementById('a2')?.value) ||300000;
-  const A3  = num(document.getElementById('a3')?.value) ||200000;
-  const A4  = num(document.getElementById('a4')?.value) ||300000;
-  const A5  = num(document.getElementById('a5')?.value) ||200000;
-  const AO  = num(document.getElementById('ao')?.value) ||200000;
-  const AP2 = num(document.getElementById('ap')?.value) ||300000;
+  const A1  = num(document.getElementById('a1')?.value);
+  const A2  = num(document.getElementById('a2')?.value);
+  const A3  = num(document.getElementById('a3')?.value);
+  const A4  = num(document.getElementById('a4')?.value);
+  const A5  = num(document.getElementById('a5')?.value);
+  const AO  = num(document.getElementById('ao')?.value);
+  const AP2 = num(document.getElementById('ap')?.value);
 
   const tasa=TASAS[ti], tm=tasa.tasa/100/12, pM=pA*12;
   const t2=num(document.getElementById('tasa2')?.value), nF=Math.max(1,Math.min(pA,Math.round(num(document.getElementById('af')?.value))||tasa.anosFija));
