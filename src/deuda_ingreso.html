@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Deuda contra ingreso RD: tu hipoteca y tu sueldo a 5 años</title>
+<meta name="description" content="Calcula qué porcentaje de tu ingreso neto se va en cuotas e intereses en República Dominicana, cómo baja tu deuda en 5 años con abonos al capital y compárala con la deuda del Estado dominicano."/>
+<meta name="robots" content="index,follow,max-image-preview:large"/>
+<link rel="canonical" href="https://franmen05.github.io/calculadora-hipoteca-RD/src/deuda_ingreso.html"/>
+<meta name="author" content="franmen05"/>
+<meta property="og:type" content="website"/>
+<meta property="og:locale" content="es_DO"/>
+<meta property="og:site_name" content="Calculadora de Hipotecas RD"/>
+<meta property="og:title" content="Deuda contra ingreso RD: tu hipoteca y tu sueldo a 5 años"/>
+<meta property="og:description" content="Qué parte de tu ingreso neto se va en cuotas e intereses, cómo baja tu deuda en 5 años y cómo se compara con la deuda del Estado dominicano."/>
+<meta property="og:url" content="https://franmen05.github.io/calculadora-hipoteca-RD/src/deuda_ingreso.html"/>
+<meta property="og:image" content="https://franmen05.github.io/calculadora-hipoteca-RD/docs/img/deuda_ingreso.png"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:image" content="https://franmen05.github.io/calculadora-hipoteca-RD/docs/img/deuda_ingreso.png"/>
+<meta name="theme-color" content="#f4f6fa"/>
+<script>try{var t=localStorage.getItem("tema");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Calculadora de Hipotecas RD","item":"https://franmen05.github.io/calculadora-hipoteca-RD/"},{"@type":"ListItem","position":2,"name":"Deuda contra ingreso","item":"https://franmen05.github.io/calculadora-hipoteca-RD/src/deuda_ingreso.html"}]},{"@context":"https://schema.org","@type":"WebApplication","name":"Deuda contra ingreso RD","url":"https://franmen05.github.io/calculadora-hipoteca-RD/src/deuda_ingreso.html","dateModified":"2026-12-29","isAccessibleForFree":true,"description":"Proyección a 5 años del ingreso neto, la deuda y los intereses de un asalariado en República Dominicana, comparada con la deuda del Estado.","applicationCategory":"FinanceApplication","operatingSystem":"Any","inLanguage":"es-DO","browserRequirements":"Requiere JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"DOP"}}]</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+:root{
+  --bg:#0d0f12;--sf:#141720;--sf2:#1c2030;--br:rgba(255,255,255,0.08);--br2:rgba(255,255,255,0.15);
+  --tx:#f0f2f5;--mu:#94a0b8;--gn:#22d397;--gd:rgba(34,211,151,0.12);--rd:#f47c7c;--rd2:rgba(240,92,92,0.12);
+  --am:#f5a623;--ad:rgba(245,166,35,0.13);--bl:#5b9cf6;--or:#fb923c;--tx2:#c9d1e3;--th:#0a0c0f;--grid:rgba(255,255,255,0.07);
+  color-scheme:dark;
+}
+:root[data-theme="light"]{
+  --bg:#f4f6fa;--sf:#ffffff;--sf2:#eef1f7;--br:rgba(20,30,60,0.10);--br2:rgba(20,30,60,0.18);
+  --tx:#1a2030;--mu:#5b6578;--gn:#0b7a55;--gd:rgba(14,149,104,0.10);--rd:#c22f2f;--rd2:rgba(209,58,58,0.09);
+  --am:#935700;--ad:rgba(217,140,10,0.12);--bl:#2563eb;--or:#d4580a;--tx2:#38425a;--th:#e4e9f2;--grid:rgba(20,30,60,0.08);
+  color-scheme:light;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Syne',sans-serif;background:var(--bg);color:var(--tx);padding:clamp(12px,2.2vw,40px) clamp(12px,2.5vw,48px) 4rem;line-height:1.5;}
+a{color:var(--bl);}
+.hdr{margin-bottom:1.5rem;display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:1rem;}
+.volver{font-size:13px;}
+.hdr h1{font-size:clamp(24px,3.5vw,34px);font-weight:700;letter-spacing:-.02em;line-height:1.15;margin-top:6px;}
+.hdr h1 span{color:var(--gn);}
+.hdr p{margin-top:6px;font-size:14px;color:var(--mu);max-width:720px;}
+.btns{display:flex;gap:8px;flex-wrap:wrap;}
+.btn{background:var(--sf);border:1px solid var(--br2);color:var(--tx);border-radius:10px;min-height:44px;min-width:44px;padding:0 14px;font-size:14px;cursor:pointer;font-family:inherit;}
+.btn:hover{border-color:var(--or);}
+.btn:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--bl);outline-offset:1px;}
+.forms{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px;margin-bottom:1.5rem;}
+.panel{background:var(--sf);border:1px solid var(--br2);border-radius:12px;padding:1.1rem 1.25rem;min-width:0;}
+.panel h2,.cb h2,.tw-t{font-size:16px;font-weight:600;margin-bottom:12px;}
+.panel h3{font-size:13px;font-weight:600;color:var(--tx2);margin:16px 0 8px;}
+.col{display:flex;flex-direction:column;gap:16px;min-width:0;}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:12px;align-items:end;}
+.ctrl{display:flex;flex-direction:column;gap:5px;min-width:0;}
+.ctrl label{font-size:12.5px;color:var(--mu);line-height:1.3;}
+.ctrl input,.ctrl select{width:100%;min-height:42px;background:var(--sf2);border:1px solid var(--br2);border-radius:8px;color:var(--tx);font-family:inherit;font-size:16px;font-weight:500;padding:8px 12px;}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:1rem;}
+.kpi{background:var(--sf);border:1px solid var(--br);border-radius:12px;padding:14px 16px;}
+.kpi .kl{font-size:12.5px;color:var(--mu);}
+.kpi .kv{font-size:22px;font-weight:700;margin:2px 0;}
+.kpi .kd{font-size:12.5px;color:var(--mu);}
+.ok{color:var(--gn);}.med{color:var(--am);}.alto{color:var(--rd);}
+.aviso{border-radius:12px;padding:12px 16px;margin-bottom:1.5rem;font-size:14px;border:1px solid var(--br2);background:var(--sf);}
+.cg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:16px;margin-bottom:1.5rem;}
+.cb{background:var(--sf);border:1px solid var(--br);border-radius:12px;padding:1.1rem 1.25rem;min-width:0;}
+.cb h2{margin-bottom:2px;}
+.cb p{font-size:13px;color:var(--mu);margin-bottom:10px;}
+.lg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--tx2);margin-bottom:8px;}
+.lg span{display:inline-flex;align-items:center;gap:6px;}
+.cv{position:relative;height:280px;}
+.tw{overflow-x:auto;border-radius:12px;border:1px solid var(--br);margin-bottom:1.5rem;background:var(--sf);}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums;}
+#tbl{min-width:900px;}
+th{background:var(--th);color:var(--mu);font-weight:500;text-align:right;padding:9px 12px;border-bottom:1px solid var(--br2);}
+td{padding:9px 12px;text-align:right;border-bottom:1px solid var(--br);}
+th:first-child,td:first-child{text-align:left;}
+tr:last-child td{border-bottom:none;}
+tr.t td{font-weight:700;border-top:1px solid var(--br2);}
+.nota{font-size:13px;color:var(--tx2);line-height:1.65;border-top:1px solid var(--br2);padding-top:1.25rem;}
+.nota h2{font-size:16px;color:var(--tx);margin:0 0 8px;}
+.nota h3{font-size:14px;color:var(--tx);margin:14px 0 4px;}
+.nota ul{margin:6px 0 0 18px;}
+</style>
+</head>
+<body>
+<header class="hdr">
+  <div>
+    <a class="volver" href="../index.html">← Todas las calculadoras</a>
+    <h1>Tu deuda contra <span>tu ingreso</span></h1>
+    <p>Pon tu sueldo, tus deudas y tus abonos. Verás qué parte de tu ingreso se va en cuotas e intereses, cómo baja tu deuda en 5 años y cómo se compara con la del Estado dominicano.</p>
+  </div>
+  <div class="btns">
+    <button class="btn" id="copiar" type="button">Copiar enlace con mis datos</button>
+    <button class="btn" id="tema" type="button" aria-label="Cambiar entre tema claro y oscuro" title="Cambiar tema">🌙</button>
+  </div>
+</header>
+
+<main>
+<form class="forms" id="f" onsubmit="return false">
+  <section class="panel" aria-labelledby="h-ing">
+    <h2 id="h-ing">Ingreso</h2>
+    <div class="pgrid">
+      <div class="ctrl"><label for="sal">Salario mensual (RD$)</label><input class="fmt" id="sal" inputmode="decimal" autocomplete="off" value="200000"/></div>
+      <div class="ctrl"><label for="tipo">Ese salario es</label><select id="tipo"><option value="b">Bruto</option><option value="n">Neto</option></select></div>
+      <div class="ctrl"><label for="desc">Otros descuentos al mes (seguro complementario, etc.)</label><input class="fmt" id="desc" inputmode="decimal" autocomplete="off" value="0"/></div>
+      <div class="ctrl"><label for="otro">Otro ingreso mensual, libre de impuestos</label><input class="fmt" id="otro" inputmode="decimal" autocomplete="off" value="0"/></div>
+    </div>
+    <h3>Una vez al año</h3>
+    <div class="pgrid">
+      <div class="ctrl"><label for="s13">Salario 13</label><select id="s13"><option value="1">Sí</option><option value="0">No</option></select></div>
+      <div class="ctrl"><label for="bono">Bono, lo que te llega a la mano (RD$)</label><input class="fmt" id="bono" inputmode="decimal" autocomplete="off" value="0"/></div>
+    </div>
+    <h3>Proyección</h3>
+    <div class="pgrid">
+      <div class="ctrl"><label for="aum">Aumento salarial anual (%)</label><input class="fmt" id="aum" inputmode="decimal" autocomplete="off" value="5"/></div>
+      <div class="ctrl"><label for="aumd">El primer aumento llega en el</label><select id="aumd"><option value="1">Año 1</option><option value="2" selected>Año 2</option></select></div>
+      <div class="ctrl"><label for="base">Punto de partida</label><select id="base"><option value="2026">Cierre de 2026</option><option value="2027">Cierre de 2027</option><option value="2028">Cierre de 2028</option></select></div>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="h-deu">
+    <h2 id="h-deu">Deudas</h2>
+    <h3 style="margin-top:0">Hipoteca</h3>
+    <div class="pgrid">
+      <div class="ctrl"><label for="hm">Monto (RD$)</label><input class="fmt" id="hm" inputmode="decimal" autocomplete="off" value="4100000"/></div>
+      <div class="ctrl"><label for="ht">Tasa anual (%)</label><input class="fmt" id="ht" inputmode="decimal" autocomplete="off" value="12.5"/></div>
+      <div class="ctrl"><label for="hp">Plazo (años)</label><input class="fmt" id="hp" inputmode="numeric" autocomplete="off" value="25"/></div>
+      <div class="ctrl"><label for="hs">Seguro mensual (RD$)</label><input class="fmt" id="hs" inputmode="decimal" autocomplete="off" value="4300"/></div>
+      <div class="ctrl"><label for="hf">Años de tasa fija</label><input class="fmt" id="hf" inputmode="numeric" autocomplete="off" value="5"/></div>
+      <div class="ctrl"><label for="ht2">Tasa después (%), opcional</label><input class="fmt" id="ht2" inputmode="decimal" autocomplete="off" value="" placeholder="Igual"/></div>
+    </div>
+    <h3>Otro préstamo</h3>
+    <div class="pgrid">
+      <div class="ctrl"><label for="om">Monto (RD$)</label><input class="fmt" id="om" inputmode="decimal" autocomplete="off" value="0"/></div>
+      <div class="ctrl"><label for="ot">Tasa anual (%)</label><input class="fmt" id="ot" inputmode="decimal" autocomplete="off" value="12"/></div>
+      <div class="ctrl"><label for="op">Plazo (años)</label><input class="fmt" id="op" inputmode="numeric" autocomplete="off" value="5"/></div>
+    </div>
+    <h3>Deuda sin intereses</h3>
+    <div class="pgrid">
+      <div class="ctrl"><label for="sm">Monto (RD$)</label><input class="fmt" id="sm" inputmode="decimal" autocomplete="off" value="0"/></div>
+      <div class="ctrl"><label for="sp">Pago mensual (RD$)</label><input class="fmt" id="sp" inputmode="decimal" autocomplete="off" value="0"/></div>
+    </div>
+  </section>
+
+  <div class="col">
+  <section class="panel" aria-labelledby="h-ab">
+    <h2 id="h-ab">Abonos a la hipoteca, al cierre de cada año</h2>
+    <div class="pgrid">
+      <div class="ctrl"><label for="a1">Año 1 (RD$)</label><input class="fmt" id="a1" inputmode="decimal" autocomplete="off" value="200000"/></div>
+      <div class="ctrl"><label for="a2">Año 2 (RD$)</label><input class="fmt" id="a2" inputmode="decimal" autocomplete="off" value="300000"/></div>
+      <div class="ctrl"><label for="a3">Año 3 (RD$)</label><input class="fmt" id="a3" inputmode="decimal" autocomplete="off" value="200000"/></div>
+      <div class="ctrl"><label for="a4">Año 4 (RD$)</label><input class="fmt" id="a4" inputmode="decimal" autocomplete="off" value="300000"/></div>
+      <div class="ctrl"><label for="a5">Año 5 (RD$)</label><input class="fmt" id="a5" inputmode="decimal" autocomplete="off" value="200000"/></div>
+      <div class="ctrl"><label for="modo">Cada abono</label><select id="modo"><option value="t">Acorta el plazo</option><option value="c">Baja la cuota</option></select></div>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="h-neto">
+    <h2 id="h-neto">Cómo se llega a tu ingreso mensual</h2>
+    <table id="neto"></table>
+  </section>
+  </div>
+</form>
+
+<div class="kpis" id="kp"></div>
+<div class="aviso" id="av" aria-live="polite"></div>
+
+<div class="cg">
+  <section class="cb"><h2>Tu ingreso sube y tu deuda baja</h2><p id="p1"></p><div class="lg" id="l1"></div><div class="cv"><canvas id="c1" role="img"></canvas></div></section>
+  <section class="cb"><h2>Lo que se debe, contra lo que entra en un año</h2><p>100% es deber justo lo que entra en un año.</p><div class="lg" id="l2"></div><div class="cv"><canvas id="c2" role="img"></canvas></div></section>
+  <section class="cb"><h2>Intereses del año, contra lo que entra</h2><p>De cada RD$100 que entran, cuántos se van en intereses.</p><div class="lg" id="l3"></div><div class="cv"><canvas id="c3" role="img"></canvas></div></section>
+  <section class="cb"><h2>Deuda del Estado, contra el PIB del país</h2><p>Es la cifra que sale en las noticias. No es comparable con la tuya: el PIB es toda la economía, no lo que el Estado cobra.</p><div class="lg" id="l4"></div><div class="cv" style="height:240px"><canvas id="c4" role="img"></canvas></div></section>
+</div>
+
+<h2 class="tw-t">Año por año</h2>
+<div class="tw" tabindex="0" role="region" aria-label="Tabla año por año"><table id="tbl"></table></div>
+
+<noscript><p>Esta calculadora necesita JavaScript activado.</p></noscript>
+
+<section class="nota">
+  <h2>Cómo se calcula</h2>
+  <h3>Ingreso neto</h3>
+  <p>Al salario bruto se le restan AFP (2.87%) y seguro de salud (3.04%), con sus topes de 2026, y el ISR con la escala anual: la de 2026 y, desde 2027, la de la Ley 30-26 (exento hasta RD$480,000 al año). La escala y los topes no se ajustan por inflación en los años siguientes. Los otros descuentos, el otro ingreso y el bono se mantienen fijos. El salario 13 no paga ISR ni TSS y sube con tu sueldo.</p>
+  <h3>Deuda e intereses</h3>
+  <p>Cuotas por sistema francés: C = P · i / (1 − (1 + i)^−n). Cada abono se resta del saldo de la hipoteca al cierre del año. La deuda se mide al cierre de cada año contra el ingreso de ese mismo año, con salario 13 y bono incluidos. No se incluye penalidad por abono: confírmala con tu banco.</p>
+  <h3>¿Por qué el Estado debe más del 300%?</h3>
+  <p>Porque aquí se compara con lo que recauda en un año, igual que tú te comparas con lo que ganas. La misma deuda es cerca del 49% del PIB, que mide toda la economía. No la paga de una vez: paga intereses cada año y refinancia lo que se vence.</p>
+  <h3>Datos del Estado</h3>
+  <p>Proyección del <a href="https://www.hacienda.gob.do/wp-content/uploads/2026/06/MFMP-2026-2030-Abril-2026-vf.pdf">Marco Fiscal de Mediano Plazo 2026–2030</a> (Ministerio de Hacienda y Economía, abril de 2026): deuda del sector público no financiero, e ingresos e intereses del marco financiero. No hay proyección después de 2030. El <a href="https://digepres.gob.do/wp-content/uploads/2026/07/Informe-Avance-2027-VF-Cartas-y-Portada-2.pdf">informe de avance de julio de 2026</a> es más optimista: ubica la deuda en torno a 44.5% del PIB en 2030.</p>
+  <h3>Tus datos</h3>
+  <p>Todo se calcula en tu navegador y no se envía a ningún servidor. «Copiar enlace con mis datos» guarda las cifras dentro del enlace: quien lo reciba podrá verlas.</p>
+  <p style="margin-top:10px">Simulación orientativa. No es una oferta ni asesoría financiera.</p>
+</section>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const num=v=>{const n=parseFloat(String(v==null?'':v).replace(/,/g,''));return isNaN(n)?0:n;};
+const V=id=>num($(id).value);
+const F=n=>(n<-0.5?'−':'')+'RD$'+Math.round(Math.abs(n)).toLocaleString('en-US');
+const P=(x,d=0)=>x==null||!isFinite(x)?'—':x.toFixed(d)+'%';
+const CAMPOS=['sal','tipo','desc','otro','s13','bono','aum','aumd','base','hm','ht','hp','hs','hf','ht2','om','ot','op','sm','sp','a1','a2','a3','a4','a5','modo'];
+
+/* Proyección del Estado (MFMP 2026-2030, abril 2026).
+   pib: deuda SPNF % del PIB; ing, int: ingresos totales e intereses, RD$ millones; ip: ingresos % del PIB */
+const ESTADO={
+  2026:{pib:48.4,ing:1342258.2,int:310214.3,ip:15.6},
+  2027:{pib:49.6,ing:1461012.1,int:354751.6,ip:15.5},
+  2028:{pib:49.7,ing:1596556.8,int:390983.6,ip:15.5},
+  2029:{pib:49.7,ing:1748294.9,int:424759.7,ip:15.5},
+  2030:{pib:48.9,ing:1909531.3,int:454439.4,ip:15.5}
+};
+const estado=y=>{const e=ESTADO[y];return e?{deu:e.pib/e.ip*100,int:e.int/e.ing*100,pib:e.pib}:{deu:null,int:null,pib:null};};
+
+/* Descuentos de ley: topes de cotización 2026 */
+const AFP=0.0287,SFS=0.0304,TOPE_AFP=464460,TOPE_SFS=232230;
+const ISR26=[[867123,.25,79776],[624329,.20,31216],[416220,.15,0]];
+const ISR27=[[4800000,.27,1048250],[910000,.25,75750],[685000,.20,30750],[480000,.15,0]];
+function isrAnual(x,y){for(const [lo,r,f] of (y>=2027?ISR27:ISR26))if(x>lo)return f+(x-lo)*r;return 0;}
+const cuota=(S,i,n)=>S<=0.005||n<=0?0:i>0?S*i/(1-Math.pow(1+i,-n)):S/n;
+
+function leer(){
+  const d={};CAMPOS.forEach(c=>d[c]=$(c).tagName==='SELECT'?$(c).value:V(c));
+  d.base=+d.base;d.aumd=+d.aumd;d.hp=Math.max(1,Math.round(d.hp));d.op=Math.max(1,Math.round(d.op));d.hf=Math.max(1,Math.round(d.hf));
+  return d;
+}
+function ingreso(d,k){
+  const y=d.base+k,sal=d.sal*Math.pow(1+d.aum/100,Math.max(0,k-d.aumd+1));
+  let tss=0,isr=0;
+  if(d.tipo==='b'){tss=Math.min(sal,TOPE_AFP)*AFP+Math.min(sal,TOPE_SFS)*SFS;isr=isrAnual((sal-tss)*12,y)/12;}
+  const mes=sal-tss-isr-d.desc+d.otro, extra=(d.s13==='1'?sal:0)+d.bono;
+  return {sal,tss,isr,mes,extra,ano:mes*12+extra};
+}
+function deuda(d,conAbonos){
+  const iO=d.ot/1200,i1=d.ht/1200,i2=d.ht2>0?d.ht2/1200:i1;
+  let H=d.hm,O=d.om,S=d.sm,n=d.hp*12,cH=cuota(H,i1,n);const cO=cuota(O,iO,d.op*12);
+  const pago=()=>(H>0.5?Math.min(cH,H*(1+i1))+d.hs:0)+(O>0.5?cO:0)+(S>0.5?Math.min(d.sp,S):0);
+  const r=[{deu:H+O+S,int:0,cuo:pago(),ab:0}];
+  for(let a=1;a<=5;a++){
+    const iH=a>d.hf?i2:i1;
+    if(a===d.hf+1&&i2!==i1)cH=cuota(H,i2,n);
+    const cuo=pago();let I=0,tot=0;
+    for(let m=0;m<12;m++){
+      if(H>0){const x=H*iH,p=Math.min(cH,H+x);I+=x;H=Math.max(0,H+x-p);tot+=p+d.hs;}
+      if(O>0){const x=O*iO,p=Math.min(cO,O+x);I+=x;O=Math.max(0,O+x-p);tot+=p;}
+      if(S>0){const p=Math.min(d.sp,S);S-=p;tot+=p;}
+      if(H<0.5)H=0;if(O<0.5)O=0;n--;
+    }
+    const ab=conAbonos?Math.min(d['a'+a],H):0;H-=ab;
+    if(ab>0&&d.modo==='c')cH=cuota(H,iH,n);
+    r.push({deu:H+O+S,int:I,cuo,ab,tot});
+  }
+  return r;
+}
+
+const etiquetas={id:'et',afterDatasetsDraw(c){
+  const x=c.ctx,ds=c.data.datasets;x.save();x.font="500 12px 'Syne',sans-serif";x.fillStyle=css('--tx');x.textAlign='center';
+  ds.forEach((s,i)=>c.getDatasetMeta(i).data.forEach((p,j)=>{
+    if(s.data[j]==null||(s.solo&&!s.solo.includes(j)))return;
+    const otros=ds.filter((o,k)=>k!==i&&!o.solo&&o.data[j]!=null).map(o=>o.data[j]);
+    const arriba=s.solo?true:otros.length?otros.every(o=>s.data[j]>o||(s.data[j]===o&&i===0)):!ds.some(o=>o.solo&&o.data[j]!=null);
+    x.fillText(s.data[j].toFixed(s.dec)+'%',p.x,p.y+(arriba?-11:20));
+  }));x.restore();}};
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const G={};
+function serie(label,data,color,o={}){return Object.assign({label,data,dec:0,borderColor:color,backgroundColor:color,borderWidth:2.5,pointRadius:4,spanGaps:false},o);}
+function grafico(id,labels,ds,desc,minimo){
+  const mu=css('--mu'),gr=css('--grid');
+  $('l'+id).innerHTML=ds.map(s=>`<span><svg width="28" height="10" aria-hidden="true"><line x1="0" y1="5" x2="28" y2="5" stroke="${s.borderColor}" stroke-width="2.5" stroke-dasharray="${(s.borderDash||[]).join(' ')}"/>${s.pointStyle==='rect'?`<rect x="10" y="1" width="8" height="8" fill="${s.borderColor}"/>`:s.solo?'':`<circle cx="14" cy="5" r="4" fill="${s.borderColor}"/>`}</svg>${s.label}</span>`).join('');
+  $('c'+id).setAttribute('aria-label',desc+' '+ds.map(s=>s.label+': '+labels.map((l,j)=>l+' '+P(s.data[j],s.dec)).join(', ')).join('. ')+'.');
+  if(G[id])G[id].destroy();
+  const vals=ds.flatMap(s=>s.data).filter(v=>v!=null&&isFinite(v)),mx=Math.max(...vals,1),mn=Math.min(...vals,mx),pad=Math.max((mx-(minimo===0?0:mn))*0.16,2);
+  G[id]=new Chart($('c'+id),{type:'line',data:{labels,datasets:ds},plugins:[etiquetas],options:{responsive:true,maintainAspectRatio:false,animation:false,
+    interaction:{mode:'index',intersect:false},
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:t=>t.dataset.label+': '+P(t.parsed.y,t.dataset.dec)}}},
+    scales:{x:{offset:true,ticks:{color:mu},grid:{display:false}},y:{min:minimo===0?0:Math.max(0,Math.floor((mn-pad)/10)*10),suggestedMax:mx+pad,ticks:{color:mu,maxTicksLimit:7,callback:v=>v+'%'},grid:{color:gr}}}}});
+}
+
+function sim(){
+  const d=leer(),k=[0,1,2,3,4,5],anos=k.map(i=>d.base+i);
+  const I=k.map(i=>ingreso(d,i)),D=deuda(d,true),S=deuda(d,false),E=anos.map(estado);
+  const pct=(a,b)=>b>0?a/b*100:null;
+  const rD=k.map(i=>pct(D[i].deu,I[i].ano)),rS=k.map(i=>pct(S[i].deu,I[i].ano)),rI=k.map(i=>pct(D[i].int,I[i].ano));
+  const cu=k.map(i=>pct(D[i].cuo,I[i].mes));
+  const hayAb=D.some(x=>x.ab>0),ult=anos[5];
+
+  const fila=(a,b,c)=>`<tr${c?' class="t"':''}><td>${a}</td><td>${b}</td></tr>`,x=I[0];
+  $('neto').innerHTML='<tbody>'+fila(d.tipo==='b'?'Salario bruto':'Salario neto',F(x.sal))
+    +(d.tipo==='b'?fila('AFP y seguro de salud',F(-x.tss))+fila('ISR ('+d.base+')',F(-x.isr)):'')
+    +(d.desc?fila('Otros descuentos',F(-d.desc)):'')+(d.otro?fila('Otro ingreso',F(d.otro)):'')
+    +fila('Te entra al mes',F(x.mes),1)+(x.extra?fila('Salario 13 y bono, una vez al año',F(x.extra)):'')+fila('Te entra al año',F(x.ano),1)+'</tbody>';
+
+  const ahorro=S.reduce((a,b)=>a+b.int,0)-D.reduce((a,b)=>a+b.int,0),c0=cu[0],nivel=c0==null?'alto':c0<=35?'ok':c0<=40?'med':'alto';
+  const kpi=(l,v,s,c='')=>`<div class="kpi"><div class="kl">${l}</div><div class="kv ${c}">${v}</div><div class="kd">${s}</div></div>`;
+  $('kp').innerHTML=
+    kpi('Cuotas en un mes normal',P(c0),`${F(D[0].cuo)} de ${F(x.mes)}`,nivel)
+   +kpi('Te queda libre al mes',F(x.mes-D[0].cuo),'Después de cuotas y seguro')
+   +kpi('Deuda contra ingreso anual',`${P(rD[0])} → ${P(rD[5])}`,`${F(D[0].deu)} → ${F(D[5].deu)} en ${ult}`)
+   +kpi('Intereses contra ingreso anual',`${P(rI[1])} → ${P(rI[5])}`,`De ${anos[1]} a ${ult}`)
+   +(hayAb?kpi('Intereses que ahorras en 5 años',F(ahorro),`Con ${F(D.reduce((a,b)=>a+b.ab,0))} en abonos`,'ok'):'');
+
+  const corto=k.slice(1).filter(i=>D[i].ab>I[i].extra+0.5).map(i=>anos[i]);
+  $('av').innerHTML=(x.mes<=0?'Revisa el ingreso: con estos datos no queda ingreso mensual.':
+    nivel==='ok'?`<b class="ok">Dentro de lo que piden los bancos.</b> Suelen querer que las cuotas no pasen de 35–40% del ingreso.`:
+    nivel==='med'?`<b class="med">En el límite.</b> Los bancos suelen querer que las cuotas no pasen de 35–40% del ingreso.`:
+    `<b class="alto">Por encima de lo usual.</b> Los bancos suelen querer que las cuotas no pasen de 35–40% del ingreso.`)
+    +(corto.length?` El abono de ${corto.join(', ')} es mayor que tu salario 13 y tu bono de ese año: la diferencia sale de tu dinero del mes.`:'');
+
+  const az=css('--bl'),na=css('--or'),ve=css('--gn'),gs=css('--mu');
+  const sin=a=>serie('Tú, sin abonos',a,gs,{borderDash:[2,4],borderWidth:2,pointRadius:0,solo:[5]});
+  const tuLab=hayAb?'Tú, con abonos':'Tú';
+  $('p1').textContent=`Ambos arrancan en 100% al cierre de ${d.base}.`;
+  const g1=[serie('Tu ingreso anual',I.map(v=>pct(v.ano,I[0].ano)),ve,{borderDash:[10,4],pointStyle:'rect',pointRadius:5}),serie(hayAb?'Tu deuda, con abonos':'Tu deuda',D.map(v=>pct(v.deu,D[0].deu)),az)];
+  if(hayAb)g1.push(Object.assign(sin(S.map(v=>pct(v.deu,S[0].deu))),{label:'Tu deuda, sin abonos'}));
+  grafico(1,anos,g1,'Índice, punto de partida igual a 100%.');
+  const g2=[serie('Estado, contra lo que recauda',E.map(e=>e.deu),na,{borderDash:[10,4],pointStyle:'rect',pointRadius:5}),serie(tuLab,rD,az)];
+  if(hayAb)g2.push(sin(rS));
+  grafico(2,anos,g2,'Deuda como porcentaje del ingreso anual.',0);
+  grafico(3,anos.slice(1),[serie('Estado',E.slice(1).map(e=>e.int),na,{dec:1,borderDash:[10,4],pointStyle:'rect',pointRadius:5}),serie(tuLab,rI.slice(1),az,{dec:1})],'Intereses como porcentaje del ingreso anual.',0);
+  grafico(4,anos,[serie('Estado, contra el PIB',E.map(e=>e.pib),na,{dec:1,borderDash:[10,4],pointStyle:'rect',pointRadius:5})],'Deuda del Estado como porcentaje del PIB.',0);
+
+  $('tbl').innerHTML='<thead><tr><th>Año</th><th>Ingreso mensual</th><th>Ingreso anual</th><th>Cuotas al mes</th><th>Cuotas, % del mes</th><th>Intereses del año</th><th>Intereses, %</th><th>Abono</th><th>Deuda al cierre</th><th>Deuda, %</th><th>Estado: deuda, %</th><th>Estado: intereses, %</th></tr></thead><tbody>'
+    +k.map(i=>`<tr><td>${anos[i]}${i?'':' (partida)'}</td><td>${F(I[i].mes)}</td><td>${F(I[i].ano)}</td><td>${F(D[i].cuo)}</td><td>${P(cu[i])}</td><td>${i?F(D[i].int):'—'}</td><td>${i?P(rI[i],1):'—'}</td><td>${D[i].ab?F(D[i].ab):'—'}</td><td>${F(D[i].deu)}</td><td>${P(rD[i])}</td><td>${P(E[i].deu)}</td><td>${P(E[i].int,1)}</td></tr>`).join('')+'</tbody>';
+  $('tema').textContent=document.documentElement.getAttribute('data-theme')==='light'?'🌙':'☀️';
+  window.__res={anos,I,D,S,rD,rS,rI,cu,ahorro,E};
+}
+
+function fmtInput(el){
+  const raw=el.value,pos=el.selectionStart==null?raw.length:el.selectionStart,antes=raw.slice(0,pos).replace(/[^0-9.]/g,'').length;
+  let v=raw.replace(/[^0-9.]/g,'');const i=v.indexOf('.');
+  const ent=(i<0?v:v.slice(0,i)).replace(/^0+(?=\d)/,''),dec=i<0?null:v.slice(i+1).replace(/\./g,'');
+  const out=ent.replace(/\B(?=(\d{3})+(?!\d))/g,',')+(dec!==null?'.'+dec:'');
+  if(out!==raw){el.value=out;let c=0,n=0;while(n<out.length&&c<antes){if(/[0-9.]/.test(out[n]))c++;n++;}try{el.setSelectionRange(n,n);}catch(e){}}
+}
+function deEnlace(){
+  const q=new URLSearchParams(location.hash.slice(1));
+  CAMPOS.forEach(c=>{if(!q.has(c))return;const el=$(c),v=q.get(c);
+    if(el.tagName==='SELECT'){if([...el.options].some(o=>o.value===v))el.value=v;}
+    else if(/^[0-9.]*$/.test(v))el.value=v;});
+}
+function enlace(){
+  const q=new URLSearchParams();CAMPOS.forEach(c=>q.set(c,$(c).value.replace(/,/g,'')));
+  return location.href.split('#')[0]+'#'+q;
+}
+$('f').addEventListener('input',e=>{if(e.target.classList.contains('fmt'))fmtInput(e.target);sim();});
+$('tema').addEventListener('click',()=>{
+  const n=document.documentElement.getAttribute('data-theme')==='light'?'dark':'light';
+  document.documentElement.setAttribute('data-theme',n);try{localStorage.setItem('tema',n);}catch(e){}sim();
+});
+$('copiar').addEventListener('click',async()=>{
+  const b=$('copiar'),u=enlace();let ok=true;
+  try{await navigator.clipboard.writeText(u);}catch(e){ok=false;history.replaceState(null,'',u);}
+  b.textContent=ok?'Enlace copiado':'Copia el enlace de la barra';setTimeout(()=>b.textContent='Copiar enlace con mis datos',2500);
+});
+function iniciar(){deEnlace();document.querySelectorAll('input.fmt').forEach(fmtInput);sim();}
+window.addEventListener('hashchange',iniciar);
+iniciar();
+</script>
+</body>
+</html>

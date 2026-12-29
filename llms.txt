@@ -2,12 +2,13 @@
 
 > Simuladores web gratuitos y de código abierto para préstamos hipotecarios en República Dominicana (RD$). Calculan la cuota mensual con amortización francesa, incluyen seguros, comparan las tasas de APAP, BHD, Scotiabank, Asociación Cibao y otros bancos, y muestran el efecto de los abonos extraordinarios al capital: bajar la cuota o solo bajar el plazo.
 
-Sitio: https://franmen05.github.io/calculadora-hipoteca-RD/ · Código: https://github.com/franmen05/calculadora-hipoteca-RD · Actualizado: 2026-12-06.
+Sitio: https://franmen05.github.io/calculadora-hipoteca-RD/ · Código: https://github.com/franmen05/calculadora-hipoteca-RD · Actualizado: 2026-12-29.
 
 Son páginas HTML autocontenidas (sin backend) y necesitan JavaScript para calcular. Las tasas y los seguros son editables. Los datos precargados son referenciales: el seguro de BHD y Cibao, el seguro de APAP a 12.5% y 13%, y la penalidad de Cibao son estimados y no están confirmados por los bancos. No es una oferta ni asesoría financiera.
 
 ## Simuladores
 
+- [Deuda contra ingreso](https://franmen05.github.io/calculadora-hipoteca-RD/src/deuda_ingreso.html): proyección a 5 años del ingreso neto de un asalariado (AFP, SFS, ISR 2026 y Ley 30-26 desde 2027, salario 13, bono), de sus deudas y de los abonos a la hipoteca; compara deuda e intereses con los del Estado dominicano
 - [Analizador de cuotas](https://franmen05.github.io/calculadora-hipoteca-RD/src/analizador_cuotas.html): compara abonar al capital para bajar la cuota (años 1–5) o solo para bajar el plazo; admite una tasa distinta después del período de tasa fija
 - [Simulador APAP](https://franmen05.github.io/calculadora-hipoteca-RD/src/apap.html): tasas 12.50% (fija 3 años), 13.00% (5 años) y 13.50% (6 años); seguro editable; abonos años 1–5 con recálculo de cuota y patrón impar/par desde el año 6
 - [Comparador de bancos](https://franmen05.github.io/calculadora-hipoteca-RD/src/comparador_bancos.html): tasa, tiempo de tasa fija, penalidad por abono y financiamiento máximo (LTV) de Banco Santa Cruz, Asociación Cibao, BHD, Banreservas, Banco Popular, Scotiabank y APAP; vivienda nueva vs. usada
