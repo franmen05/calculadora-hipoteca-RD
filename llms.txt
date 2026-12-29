@@ -8,6 +8,7 @@ Son páginas HTML autocontenidas (sin backend) y necesitan JavaScript para calcu
 
 ## Simuladores
 
+- [Hipoteca con tu ingreso](https://franmen05.github.io/calculadora-hipoteca-RD/src/hipoteca_ingreso.html): el analizador de cuotas completo más la proyección a 5 años de deuda, cuotas e intereses contra el ingreso neto y contra los del Estado dominicano
 - [Deuda contra ingreso](https://franmen05.github.io/calculadora-hipoteca-RD/src/deuda_ingreso.html): proyección a 5 años del ingreso neto de un asalariado (AFP, SFS, ISR 2026 y Ley 30-26 desde 2027, salario 13, bono), de sus deudas y de los abonos a la hipoteca; compara deuda e intereses con los del Estado dominicano
 - [Analizador de cuotas](https://franmen05.github.io/calculadora-hipoteca-RD/src/analizador_cuotas.html): compara abonar al capital para bajar la cuota (años 1–5) o solo para bajar el plazo; admite una tasa distinta después del período de tasa fija
 - [Simulador APAP](https://franmen05.github.io/calculadora-hipoteca-RD/src/apap.html): tasas 12.50% (fija 3 años), 13.00% (5 años) y 13.50% (6 años); seguro editable; abonos años 1–5 con recálculo de cuota y patrón impar/par desde el año 6

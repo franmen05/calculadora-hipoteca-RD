@@ -36,7 +36,8 @@ Calculadora de hipotecas para República Dominicana: simula la cuota mensual (am
 | [`src/scotiabank.html`](src/scotiabank.html) | Simulador Scotiabank con abonos |
 | [`src/apap.html`](src/apap.html) | ⭐ **Recomendado, el más completo.** Simulador APAP con tasa y seguro editables |
 | [`src/analizador_cuotas.html`](src/analizador_cuotas.html) | 🆕 **Analizador de cuotas.** Como `apap.html`, pero con selector de estrategia: baja la cuota (años 1–5) o solo baja el tiempo, y comparación lado a lado |
-| [`src/deuda_ingreso.html`](src/deuda_ingreso.html) | 🆕 **Deuda contra ingreso.** Ingreso neto, cuotas, intereses y deuda a 5 años, comparados con los del Estado dominicano |
+| [`src/hipoteca_ingreso.html`](src/hipoteca_ingreso.html) | 🆕 **Hipoteca con tu ingreso.** Todo lo de `analizador_cuotas.html` más la comparación contra tu ingreso y contra el Estado |
+| [`src/deuda_ingreso.html`](src/deuda_ingreso.html) | **Deuda contra ingreso.** Ingreso neto, cuotas, intereses y deuda a 5 años, comparados con los del Estado dominicano |
 | [`src/bhd.html`](src/bhd.html) | Simulador BHD |
 | [`src/bhd_tabla_amortizacion.html`](src/bhd_tabla_amortizacion.html) | Tabla de amortización BHD con seguro de vida y de propiedad desglosados |
 | [`src/cibao.html`](src/cibao.html) | Simulador Asociación Cibao |
@@ -87,6 +88,11 @@ Elige entre **bajar la cuota** (recálculo en los años 1–5) o **solo bajar el
 | Solo baja el tiempo | Baja la cuota | 13 años | RD$3,325,939 |
 
 ![Analizador, abonos que bajan la cuota desde el año 6](docs/img/analizador_cuotas_baja_cuota_desde_6.png)
+
+### Hipoteca con tu ingreso
+Es el analizador de cuotas completo (tasas, seguros, estrategias de abono, gráficos y tabla) con una sección adicional: pones tu sueldo y tus otras deudas, y compara el mismo préstamo contra tu ingreso y contra la deuda del Estado. Los cálculos de esa sección son los que se explican en «Deuda contra ingreso».
+
+![Hipoteca con tu ingreso](docs/img/hipoteca_ingreso.png)
 
 ### Deuda contra ingreso
 Pon tu salario, descuentos, otros ingresos, salario 13, bono, deudas y abonos. La página calcula:
