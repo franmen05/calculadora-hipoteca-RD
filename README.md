@@ -14,7 +14,7 @@
 
 [![Versión recomendada: apap.html](docs/img/apap.png)](src/apap.html)
 
-> 🆕 **Nuevo: [`src/analizador_cuotas.html`](src/analizador_cuotas.html).** Es `apap.html` más una opción para elegir la estrategia de abonos: **bajar la cuota** (años 1–5) o **solo bajar el tiempo** (cuota fija), con una tabla que compara ambas.
+> 🆕 **Nuevo: [`src/analizador_cuotas.html`](src/analizador_cuotas.html).** Es `apap.html` más una opción para elegir la estrategia de abonos: **bajar la cuota** (el plazo no cambia) o **solo bajar el tiempo** (cuota fija), con una tabla que compara ambas.
 
 ---
 
@@ -35,7 +35,7 @@ Calculadora de hipotecas para República Dominicana: simula la cuota mensual (am
 | [`src/comparador_bancos.html`](src/comparador_bancos.html) | Comparador de bancos: tasas, tiempo de tasa fija, penalidad por abono, financiamiento máximo (LTV), vivienda nueva vs. usada |
 | [`src/scotiabank.html`](src/scotiabank.html) | Simulador Scotiabank con abonos |
 | [`src/apap.html`](src/apap.html) | ⭐ **Recomendado, el más completo.** Simulador APAP con tasa y seguro editables |
-| [`src/analizador_cuotas.html`](src/analizador_cuotas.html) | 🆕 **Analizador de cuotas.** Como `apap.html`, pero con selector de estrategia: baja la cuota (años 1–5) o solo baja el tiempo, y comparación lado a lado |
+| [`src/analizador_cuotas.html`](src/analizador_cuotas.html) | 🆕 **Analizador de cuotas.** Como `apap.html`, pero con selector de estrategia: baja la cuota (el plazo no cambia) o solo baja el tiempo, y comparación lado a lado |
 | [`src/hipoteca_ingreso.html`](src/hipoteca_ingreso.html) | 🆕 **Hipoteca con tu ingreso.** Todo lo de `analizador_cuotas.html` más la comparación contra tu ingreso y contra el Estado |
 | [`src/deuda_ingreso.html`](src/deuda_ingreso.html) | **Deuda contra ingreso.** Ingreso neto, cuotas, intereses y deuda a 5 años, comparados con los del Estado dominicano |
 | [`src/bhd.html`](src/bhd.html) | Simulador BHD |
@@ -62,32 +62,35 @@ Se abre en **tema claro** (botón 🌙/☀️ para cambiar al oscuro), ocupa tod
 
 ![Analizador, tema claro](docs/img/analizador_cuotas_claro.png)
 
-**Tasa después del período fijo (opcional):** indica los años de tasa fija (se toman del plan elegido, editables) y una nueva tasa anual. Desde el año siguiente la cuota se recalcula con la nueva tasa, y los intereses, el plazo, los gráficos y la comparación "sin abonos" la usan. Si lo dejas vacío, la tasa no cambia. Ejemplo (12.5% fija 3 años, luego 15%): intereses RD$4,031,640 y 12 años de plazo, frente a RD$3,604,601 sin cambio de tasa.
+**Tasa después del período fijo (opcional):** indica los años de tasa fija (se toman del plan elegido, editables) y una nueva tasa anual. Desde el año siguiente la cuota se recalcula con la nueva tasa, y los intereses, el plazo, los gráficos y la comparación "sin abonos" la usan. Si lo dejas vacío, la tasa no cambia. Ejemplo (12.5% fija 3 años, luego 15%, con los abonos desde el año 6 acortando el plazo): intereses RD$4,031,640 y 12 años de plazo, frente a RD$3,604,601 sin cambio de tasa.
 
 ![Analizador con tasa distinta después del período fijo](docs/img/analizador_cuotas_tasa_variable.png)
 
-Elige entre **bajar la cuota** (recálculo en los años 1–5) o **solo bajar el tiempo** (cuota fija). Con 4.1MM, 12.5% y 25 años, el resultado es:
+Elige entre **bajar la cuota** (cada abono la recalcula y el plazo no cambia) o **solo bajar el tiempo** (cuota fija). Con 4.1MM, 12.5% y 25 años, el resultado es:
 
 | | Baja la cuota | Solo baja el tiempo |
 |---|---|---|
-| Cuota mensual después de los abonos (con seguro) | RD$35,623 | RD$49,005 |
-| Plazo final | 12 años | 9 años |
-| Intereses pagados | RD$3,604,601 | RD$2,834,441 |
+| Cuota mensual al final (con seguro) | RD$6,870 | RD$49,005 |
+| Plazo del préstamo | 25 años | 9 años |
+| Deuda saldada, si haces todos los abonos | Año 15 | Año 9 |
+| Intereses pagados | RD$4,030,879 | RD$2,834,441 |
 
-![Analizador, estrategia: baja la cuota](docs/img/analizador_cuotas_baja_cuota.png)
+Si solo abonas en los años 1–5, con «baja la cuota» pagas hasta el año 25.
+
+![Analizador, baja la cuota en los años 1–5 y luego acorta el plazo](docs/img/analizador_cuotas_baja_cuota.png)
 
 ![Analizador, estrategia: solo baja el tiempo](docs/img/analizador_cuotas_solo_tiempo.png)
 
-**Abonos desde el año 6:** un selector aparte permite que, a partir del año 6, los abonos **bajen la cuota** en lugar de acortar el plazo (por defecto siguen acortando el plazo). Con los mismos datos:
+**Abonos desde el año 6:** por defecto siguen la estrategia elegida. Un selector aparte permite cambiarlos solo a partir del año 6. Con los mismos datos:
 
-| Años 1–5 | Año 6 en adelante | Plazo final | Intereses pagados |
+| Años 1–5 | Año 6 en adelante | Deuda saldada en | Intereses pagados |
 |---|---|---|---|
-| Baja la cuota | Acorta el plazo (por defecto) | 12 años | RD$3,604,601 |
+| Baja la cuota | Acorta el plazo | 12 años | RD$3,604,601 |
 | Baja la cuota | Baja la cuota | 15 años | RD$4,030,879 |
 | Solo baja el tiempo | Acorta el plazo | 9 años | RD$2,834,441 |
 | Solo baja el tiempo | Baja la cuota | 13 años | RD$3,325,939 |
 
-![Analizador, abonos que bajan la cuota desde el año 6](docs/img/analizador_cuotas_baja_cuota_desde_6.png)
+![Analizador, todos los abonos bajan la cuota](docs/img/analizador_cuotas_baja_cuota_desde_6.png)
 
 ### Hipoteca con tu ingreso
 Es el analizador de cuotas completo (tasas, seguros, estrategias de abono, gráficos y tabla) con una sección adicional: pones tu sueldo y tus otras deudas, y compara el mismo préstamo contra tu ingreso y contra la deuda del Estado. Los cálculos de esa sección son los que se explican en «Deuda contra ingreso».
@@ -123,8 +126,9 @@ Tasas 11.75% (1 año), 12.25% (3 años), 13.15% (5 años) y 14.25% (15 años).
 
 1. **Cuota (sistema francés):** `C = P · i / (1 − (1 + i)^−n)`, con `i` = tasa anual / 12 y `n` = plazo en **meses**.
 2. **Abonos extraordinarios:** al final de cada año se resta el abono del saldo.
-   - **Años 1–5:** la cuota se **recalcula** sobre el saldo y el plazo restante (baja la cuota, el plazo original se mantiene).
-   - **Año 6 en adelante:** la **cuota se mantiene fija** y el abono acorta el plazo.
+   - **Bajar la cuota:** se **recalcula** sobre el saldo y el plazo restante; el plazo original se mantiene.
+   - **Bajar el tiempo:** la **cuota se mantiene fija** y el abono acorta el plazo.
+   - En `apap.html` los años 1–5 bajan la cuota y desde el año 6 los abonos acortan el plazo. En el analizador y en `hipoteca_ingreso.html` lo eliges tú.
    - Patrón de abonos: impares RD$200,000 / pares RD$300,000 (todos los montos son editables).
 3. **Seguros:** se suman a la cuota de capital e intereses (cuota "con seguro"). El monto es un campo editable.
 4. **Resultados:** ahorro en intereses vs. no abonar, plazo final, total pagado, saldo por año y composición del pago anual.

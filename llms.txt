@@ -10,7 +10,7 @@ Son páginas HTML autocontenidas (sin backend) y necesitan JavaScript para calcu
 
 - [Hipoteca con tu ingreso](https://franmen05.github.io/calculadora-hipoteca-RD/src/hipoteca_ingreso.html): el analizador de cuotas completo más la proyección a 5 años de deuda, cuotas e intereses contra el ingreso neto y contra los del Estado dominicano
 - [Deuda contra ingreso](https://franmen05.github.io/calculadora-hipoteca-RD/src/deuda_ingreso.html): proyección a 5 años del ingreso neto de un asalariado (AFP, SFS, ISR 2026 y Ley 30-26 desde 2027, salario 13, bono), de sus deudas y de los abonos a la hipoteca; compara deuda e intereses con los del Estado dominicano
-- [Analizador de cuotas](https://franmen05.github.io/calculadora-hipoteca-RD/src/analizador_cuotas.html): compara abonar al capital para bajar la cuota (años 1–5) o solo para bajar el plazo; admite una tasa distinta después del período de tasa fija
+- [Analizador de cuotas](https://franmen05.github.io/calculadora-hipoteca-RD/src/analizador_cuotas.html): compara abonar al capital para bajar la cuota (el plazo no cambia) o solo para bajar el plazo; admite una tasa distinta después del período de tasa fija
 - [Simulador APAP](https://franmen05.github.io/calculadora-hipoteca-RD/src/apap.html): tasas 12.50% (fija 3 años), 13.00% (5 años) y 13.50% (6 años); seguro editable; abonos años 1–5 con recálculo de cuota y patrón impar/par desde el año 6
 - [Comparador de bancos](https://franmen05.github.io/calculadora-hipoteca-RD/src/comparador_bancos.html): tasa, tiempo de tasa fija, penalidad por abono y financiamiento máximo (LTV) de Banco Santa Cruz, Asociación Cibao, BHD, Banreservas, Banco Popular, Scotiabank y APAP; vivienda nueva vs. usada
 - [Simulador Scotiabank](https://franmen05.github.io/calculadora-hipoteca-RD/src/scotiabank.html): 12.95% fija 5 años (13.0% usada), validado con cotización oficial
@@ -41,10 +41,10 @@ Son páginas HTML autocontenidas (sin backend) y necesitan JavaScript para calcu
 
 Ejemplo de abonos (12.5%, 25 años, abonos de RD$200,000 en años impares y RD$300,000 en años pares):
 
-| Estrategia | Plazo final | Intereses pagados |
+| Estrategia | Deuda saldada en | Intereses pagados |
 |---|---|---|
 | Años 1–5 bajan la cuota, luego acortan el plazo | 12 años | RD$3,604,601 |
-| Todos los abonos bajan la cuota | 15 años | RD$4,030,879 |
+| Todos los abonos bajan la cuota (el plazo de 25 años no cambia) | 15 años | RD$4,030,879 |
 | Todos los abonos acortan el plazo | 9 años | RD$2,834,441 |
 
 Preaprobación: los bancos revisan la relación deuda/ingreso (la cuota total suele no superar 35–40% del ingreso), el buró de crédito, ingresos y estabilidad laboral, la tasación (se financia sobre el menor valor entre precio y tasación, 80–90% en vivienda nueva), el inicial y los gastos de cierre, y que edad + plazo no supere unos 75 años.

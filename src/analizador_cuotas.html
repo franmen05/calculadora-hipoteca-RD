@@ -23,7 +23,7 @@
 <meta name="twitter:description" content="Simulador gratuito de préstamos hipotecarios en República Dominicana. Compara si conviene abonar al capital para bajar la cuota o solo para reducir el plazo, con seguros, tasa editable y tabla de amortización."/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Analizador de cuotas hipotecarias", "url": "https://franmen05.github.io/calculadora-hipoteca-RD/src/analizador_cuotas.html", "dateModified": "2026-12-06", "isAccessibleForFree": true, "image": "https://franmen05.github.io/calculadora-hipoteca-RD/docs/img/analizador_cuotas_claro.png", "description": "Simulador gratuito de préstamos hipotecarios en República Dominicana. Compara si conviene abonar al capital para bajar la cuota o solo para reducir el plazo, con seguros, tasa editable y tabla de amortización.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "es-DO", "browserRequirements": "Requiere JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "DOP"}, "audience": {"@type": "Audience", "geographicArea": {"@type": "Country", "name": "República Dominicana"}}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué diferencia hay entre bajar la cuota y bajar el tiempo?", "acceptedAnswer": {"@type": "Answer", "text": "Si el abono extraordinario baja la cuota, el banco recalcula la mensualidad sobre el nuevo saldo y el plazo restante: pagas menos cada mes. Si solo baja el tiempo, la cuota se mantiene igual y el préstamo termina antes. Bajar el tiempo suele ahorrar más intereses; bajar la cuota alivia el flujo mensual."}}, {"@type": "Question", "name": "¿Cómo se calcula la cuota de un préstamo hipotecario?", "acceptedAnswer": {"@type": "Answer", "text": "Con el sistema francés (cuota fija): C = P · i / (1 − (1 + i)^−n), donde P es el monto, i es la tasa anual dividida entre 12 y n es el plazo en meses. A esa cuota de capital e intereses se le suman los seguros."}}, {"@type": "Question", "name": "¿El simulador incluye los seguros?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. El seguro mensual es un campo editable por plan y se suma a la cuota. Los valores que trae son referenciales; confírmalos con tu banco."}}, {"@type": "Question", "name": "¿Puedo usarlo con otros bancos además de APAP?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. La tasa, el seguro, el monto, el plazo y los abonos son editables, así que puedes simular las condiciones de cualquier banco. Los datos precargados son de referencia y no constituyen una oferta."}}, {"@type": "Question", "name": "¿Es una oferta o asesoría financiera?", "acceptedAnswer": {"@type": "Answer", "text": "No. Es una simulación orientativa. Las condiciones reales (tasa, seguros, penalidades por abono) dependen de cada banco y de tu perfil."}}]}]</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Analizador de cuotas hipotecarias", "url": "https://franmen05.github.io/calculadora-hipoteca-RD/src/analizador_cuotas.html", "dateModified": "2027-01-01", "isAccessibleForFree": true, "image": "https://franmen05.github.io/calculadora-hipoteca-RD/docs/img/analizador_cuotas_claro.png", "description": "Simulador gratuito de préstamos hipotecarios en República Dominicana. Compara si conviene abonar al capital para bajar la cuota o solo para reducir el plazo, con seguros, tasa editable y tabla de amortización.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "es-DO", "browserRequirements": "Requiere JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "DOP"}, "audience": {"@type": "Audience", "geographicArea": {"@type": "Country", "name": "República Dominicana"}}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué diferencia hay entre bajar la cuota y bajar el tiempo?", "acceptedAnswer": {"@type": "Answer", "text": "Si el abono extraordinario baja la cuota, el banco recalcula la mensualidad sobre el nuevo saldo y el plazo restante: pagas menos cada mes. Si solo baja el tiempo, la cuota se mantiene igual y el préstamo termina antes. Bajar el tiempo suele ahorrar más intereses; bajar la cuota alivia el flujo mensual."}}, {"@type": "Question", "name": "¿Cómo se calcula la cuota de un préstamo hipotecario?", "acceptedAnswer": {"@type": "Answer", "text": "Con el sistema francés (cuota fija): C = P · i / (1 − (1 + i)^−n), donde P es el monto, i es la tasa anual dividida entre 12 y n es el plazo en meses. A esa cuota de capital e intereses se le suman los seguros."}}, {"@type": "Question", "name": "¿El simulador incluye los seguros?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. El seguro mensual es un campo editable por plan y se suma a la cuota. Los valores que trae son referenciales; confírmalos con tu banco."}}, {"@type": "Question", "name": "¿Puedo usarlo con otros bancos además de APAP?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. La tasa, el seguro, el monto, el plazo y los abonos son editables, así que puedes simular las condiciones de cualquier banco. Los datos precargados son de referencia y no constituyen una oferta."}}, {"@type": "Question", "name": "¿Es una oferta o asesoría financiera?", "acceptedAnswer": {"@type": "Answer", "text": "No. Es una simulación orientativa. Las condiciones reales (tasa, seguros, penalidades por abono) dependen de cada banco y de tu perfil."}}]}]</script>
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet"/>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
 <style>
@@ -258,15 +258,15 @@ td.seg{color:var(--or);}td.tot{font-weight:700;color:var(--gn);}td.ab{color:var(
 <!-- Estrategia -->
 <div class="slbl">Estrategia de abonos</div>
 <div class="modo">
-  <button class="modo-btn on" id="mb-cuota" onclick="setModo('cuota')"><b>Baja la cuota (años 1–5)</b><span>Tras cada abono de los años 1–5 se recalcula la cuota mensual sobre el saldo y el plazo restante. Desde el año 6 la cuota queda fija y el abono acorta el plazo.</span></button>
+  <button class="modo-btn on" id="mb-cuota" onclick="setModo('cuota')"><b>Baja la cuota</b><span>Tras cada abono, todos los años, se recalcula la cuota mensual sobre el saldo y el plazo restante. El plazo del préstamo se mantiene igual.</span></button>
   <button class="modo-btn" id="mb-tiempo" onclick="setModo('tiempo')"><b>Solo baja el tiempo</b><span>La cuota mensual nunca cambia. Todos los abonos, desde el año 1, se usan únicamente para terminar de pagar antes.</span></button>
 </div>
 
 <!-- Opción año 6+ -->
-<div class="slbl">Destino de los abonos desde el año 6</div>
+<div class="slbl">Abonos desde el año 6 (por defecto, igual que la estrategia de arriba)</div>
 <div class="modo">
-  <button class="modo-btn on" id="mb6-tiempo" onclick="setModo6('tiempo')"><b>Acortan el plazo (cuota fija)</b><span>Opción por defecto: desde el año 6 la cuota no se recalcula y cada abono termina el préstamo antes.</span></button>
-  <button class="modo-btn" id="mb6-cuota" onclick="setModo6('cuota')"><b>Bajan la cuota</b><span>Desde el año 6, tras cada abono se recalcula la cuota sobre el saldo y el plazo restante. Aplica con cualquiera de las dos estrategias de arriba.</span></button>
+  <button class="modo-btn" id="mb6-tiempo" onclick="setModo6('tiempo')"><b>Acortan el plazo (cuota fija)</b><span>Desde el año 6 la cuota no se recalcula y cada abono termina el préstamo antes.</span></button>
+  <button class="modo-btn on" id="mb6-cuota" onclick="setModo6('cuota')"><b>Bajan la cuota</b><span>Desde el año 6, tras cada abono se recalcula la cuota sobre el saldo y el plazo restante, sin acortar el plazo.</span></button>
 </div>
 
 <!-- Selector tasa -->
@@ -456,8 +456,9 @@ function renderSelector(){
   }
 }
 
-let modo='cuota',modo6='tiempo';
-function setModo(m){modo=m;sim();}
+let modo='cuota',modo6='cuota';
+// La estrategia elegida aplica a todos los años; setModo6 permite cambiar solo los abonos del año 6 en adelante
+function setModo(m){modo=m;modo6=m;sim();}
 function setModo6(m){modo6=m;sim();}
 function sim(){
   renderSelector();
@@ -465,12 +466,12 @@ function sim(){
   document.getElementById('mb-tiempo').classList.toggle('on',modo==='tiempo');
   document.getElementById('mb6-tiempo').classList.toggle('on',modo6==='tiempo');
   document.getElementById('mb6-cuota').classList.toggle('on',modo6==='cuota');
-  const esC=modo==='cuota', es6C=modo6==='cuota';
+  const esC=modo==='cuota', es6C=modo6==='cuota', soloC=esC&&es6C;
   document.getElementById('lbl6').textContent=es6C?'Abonos año 6 en adelante (patrón impar/par · recalcula la cuota)':'Abonos año 6 en adelante (patrón impar/par · cuota fija)';
   document.querySelectorAll('#lbl6 + .panel .cn').forEach(e=>e.textContent=es6C?'Recalcula la cuota':'Cuota fija sin recalcular');
-  document.getElementById('hsub').textContent=(es6C?'Desde el año 6 los abonos bajan la cuota · ':'')+(esC
-    ?'Estrategia: baja la cuota en los años 1–5 · Cuota fija año 6+ · Abonos alternados RD$200k/RD$300k · Con seguros desglosados'
-    :'Estrategia: solo baja el tiempo · Cuota fija todo el préstamo · Abonos alternados RD$200k/RD$300k · Con seguros desglosados');
+  document.getElementById('hsub').textContent='Estrategia: '+(esC
+    ?(es6C?'los abonos bajan la cuota · El plazo no cambia':'baja la cuota en los años 1–5 · Cuota fija año 6+')
+    :(es6C?'baja el tiempo en los años 1–5 · Desde el año 6 los abonos bajan la cuota':'solo baja el tiempo · Cuota fija todo el préstamo'))+' · Abonos alternados RD$200k/RD$300k · Con seguros desglosados';
   document.getElementById('lbl15').textContent=esC?'Abonos años 1–5 (recálculo de cuota en cada uno)':'Abonos años 1–5 (la cuota no cambia, solo baja el plazo)';
   document.querySelectorAll('.ac2 .rt').forEach(e=>e.textContent=esC?'↓ Recalcula cuota':'↓ Acorta el plazo');
   const P0  = num(document.getElementById('m')?.value)  ||4100000;
@@ -493,7 +494,7 @@ function sim(){
   const cIni=cuotaFn(P0,pM,tm);
   document.getElementById('ch').textContent=F(cIni+SEG);
 
-  function run(md){
+  function run(md,m6){
     let saldo=P0,mr=pM,cuota=cIni;
     let totI=0,totCP=0,totAb=0,totSEG=0;
     const tab=[];
@@ -510,17 +511,17 @@ function sim(){
       const ab=saldo>0.5?Math.min(abonoAno(a),saldo):0;
       saldo-=ab;totAb+=ab;if(saldo<0.01)saldo=0;
       let nC=cuota,rec=false;
-      if(ab>0&&saldo>0.5&&((md==='cuota'&&a<=5)||(es6C&&a>5))){nC=cuotaFn(saldo,mr,tmA);rec=true;}
+      if(ab>0&&saldo>0.5&&((md==='cuota'&&a<=5)||(m6==='cuota'&&a>5))){nC=cuotaFn(saldo,mr,tmA);rec=true;}
       tab.push({a,cE,nC,rec,cambio,iA,kA,ab,saldo:Math.max(0,saldo)});
       if(saldo<=0.5){saldo=0;break;}
       cuota=nC;
     }
     return {tab,totI,totCP,totAb,totSEG};
   }
-  const R=run(modo), R2=run(esC?'tiempo':'cuota');
+  const otro=esC?'tiempo':'cuota', R=run(modo,modo6), R2=run(otro,otro);
   const {tab,totI,totCP,totAb,totSEG}=R;
 
-  const anosR=tab.length;
+  const anosR=tab.length, saldaAntes=anosR<pA;
   // Sin abonos
   let s2=P0,totIS=0; const cSin=cuotaFn(P0,pM,tm),sS=[P0],iSA=[];
   let cuS=cSin,tmS=tm,tPS=0;
@@ -554,7 +555,9 @@ function sim(){
   document.getElementById('sb').innerHTML=`
     <div class="si"><div class="sl">Ahorro total en intereses</div><div class="sv">${F(ahI)}</div><div class="ss">vs. pagar ${pA} años sin abonos</div></div>
     <div class="si"><div class="sl">Intereses que pagarás</div><div class="sv">${F(totI)}</div><div class="ss">vs. ${F(totIS)} sin abonos</div></div>
-    <div class="si"><div class="sl">Terminas en</div><div class="sv">${anosR} años (~${new Date().getFullYear()+anosR})</div><div class="ss">Ahorras ${pA-anosR} años</div></div>
+    ${soloC
+      ?`<div class="si"><div class="sl">Plazo del préstamo</div><div class="sv">${pA} años (no cambia)</div><div class="ss">${saldaAntes?`Si haces todos los abonos, saldas la deuda en el año ${anosR}`:`Terminas ~${new Date().getFullYear()+pA}`}</div></div>`
+      :`<div class="si"><div class="sl">Terminas en</div><div class="sv">${anosR} años (~${new Date().getFullYear()+anosR})</div><div class="ss">Ahorras ${pA-anosR} años</div></div>`}
     <div class="si"><div class="sl">Total pagado (C+I+abonos)</div><div class="sv">${F(tPC)}</div><div class="ss">vs. ${F(tPS)} sin abonos</div></div>`;
 
   // KPIs
@@ -563,28 +566,31 @@ function sim(){
     <div class="kpi"><div class="kl">${es6C?'Cuota total final':esC?'Cuota total año 6+':'Cuota total (fija)'}</div><div class="kv g">${F(Math.round(es6C?cLast:cF)+SEG)}</div><div class="kd">C+I ${F(es6C?cLast:cF)} + Seg ${F(SEG)}${es6C?' · último año':' · fija'}</div></div>
     <div class="kpi"><div class="kl">Total abonos</div><div class="kv pu">${F(totAb)}</div><div class="kd">${F(A1+A2+A3+A4+A5)} primeros 5 años</div></div>
     <div class="kpi"><div class="kl">Total seguros pagados</div><div class="kv or">${F(totSEG)}</div><div class="kd">${F(SEG)}/mes × ${anosR*12} meses</div></div>
-    <div class="kpi"><div class="kl">Plazo final</div><div class="kv g">${anosR} años</div><div class="kd">Terminas ~${new Date().getFullYear()+anosR}</div></div>
+    <div class="kpi"><div class="kl">${soloC?'Plazo del préstamo':'Plazo final'}</div><div class="kv g">${soloC?pA:anosR} años</div><div class="kd">${soloC?(saldaAntes?`No cambia · los abonos saldan la deuda en el año ${anosR}`:'No cambia'):`Terminas ~${new Date().getFullYear()+anosR}`}</div></div>
     <div class="kpi"><div class="kl">Ahorro en intereses</div><div class="kv g">${F(ahI)}</div><div class="kd">${F(tPS)} → ${F(tPC)}</div></div>`;
 
   // Comparación de estrategias
-  const cFof=t=>es6C?(t[t.length-1]?.cE||cIni):(t[5]?.cE||t[4]?.nC||t[t.length-1]?.nC||cIni);
-  const info=(r,md)=>({md,anos:r.tab.length,ci:cFof(r.tab),int:r.totI,tot:r.totCP+r.totAb,ahI:totIS-r.totI});
-  const iC=esC?info(R,'cuota'):info(R2,'cuota'), iT=esC?info(R2,'tiempo'):info(R,'tiempo');
+  const cFof=(t,m6)=>m6==='cuota'?(t[t.length-1]?.cE||cIni):(t[5]?.cE||t[4]?.nC||t[t.length-1]?.nC||cIni);
+  const info=(r,md,m6)=>({md,anos:r.tab.length,plazo:md==='cuota'&&m6==='cuota'?pA:r.tab.length,ci:cFof(r.tab,m6),int:r.totI,tot:r.totCP+r.totAb,ahI:totIS-r.totI});
+  const iC=esC?info(R,'cuota',modo6):info(R2,'cuota','cuota'), iT=esC?info(R2,'tiempo','tiempo'):info(R,'tiempo',modo6);
+  const nomC=esC&&!es6C?'Baja la cuota (años 1–5)':'Baja la cuota', nomT=!esC&&es6C?'Baja el tiempo (años 1–5)':'Solo baja el tiempo';
+  const difA=(a,b)=>`${a>b?'+':a<b?'−':''}${Math.abs(a-b)} años`;
   const cl=m=>modo===m?' class="on"':'';
   const dif=(a,b)=>(a-b>=0?'+':'−')+F(Math.abs(a-b));
   const cCuotaIni=Math.round(cIni)+SEG;
   document.getElementById('cmp').innerHTML=`<table>
-    <thead><tr><th></th><th${cl('cuota')}>Baja la cuota</th><th${cl('tiempo')}>Solo baja el tiempo</th><th>Diferencia (tiempo − cuota)</th></tr></thead>
+    <thead><tr><th></th><th${cl('cuota')}>${nomC}</th><th${cl('tiempo')}>${nomT}</th><th>Diferencia (tiempo − cuota)</th></tr></thead>
     <tbody>
       <tr><td>Cuota mensual inicial (con seguro)</td><td${cl('cuota')}>${F(cCuotaIni)}</td><td${cl('tiempo')}>${F(cCuotaIni)}</td><td>—</td></tr>
-      <tr><td>Cuota mensual después de los abonos (con seguro)</td><td${cl('cuota')}>${F(Math.round(iC.ci)+SEG)}</td><td${cl('tiempo')}>${F(Math.round(iT.ci)+SEG)}</td><td>${dif(Math.round(iT.ci),Math.round(iC.ci))}/mes</td></tr>
-      <tr><td>Plazo final</td><td${cl('cuota')}>${iC.anos} años</td><td${cl('tiempo')}>${iT.anos} años</td><td>${iT.anos-iC.anos>0?'+':iT.anos-iC.anos<0?'−':''}${Math.abs(iT.anos-iC.anos)} años</td></tr>
+      <tr><td>Cuota mensual al final (con seguro)</td><td${cl('cuota')}>${F(Math.round(iC.ci)+SEG)}</td><td${cl('tiempo')}>${F(Math.round(iT.ci)+SEG)}</td><td>${dif(Math.round(iT.ci),Math.round(iC.ci))}/mes</td></tr>
+      <tr><td>Plazo del préstamo</td><td${cl('cuota')}>${iC.plazo} años</td><td${cl('tiempo')}>${iT.plazo} años</td><td>${difA(iT.plazo,iC.plazo)}</td></tr>
+      <tr><td>Deuda saldada, si haces todos los abonos</td><td${cl('cuota')}>Año ${iC.anos}</td><td${cl('tiempo')}>Año ${iT.anos}</td><td>${difA(iT.anos,iC.anos)}</td></tr>
       <tr><td>Intereses pagados</td><td${cl('cuota')}>${F(iC.int)}</td><td${cl('tiempo')}>${F(iT.int)}</td><td>${dif(iT.int,iC.int)}</td></tr>
       <tr><td>Ahorro en intereses vs. sin abonos</td><td${cl('cuota')}>${F(iC.ahI)}</td><td${cl('tiempo')}>${F(iT.ahI)}</td><td>${dif(iT.ahI,iC.ahI)}</td></tr>
       <tr><td>Total pagado (C+I + abonos)</td><td${cl('cuota')}>${F(iC.tot)}</td><td${cl('tiempo')}>${F(iT.tot)}</td><td>${dif(iT.tot,iC.tot)}</td></tr>
     </tbody></table>
     <div class="ins">${iT.int<iC.int
-      ?`<strong>Solo bajar el tiempo</strong> te ahorra <strong>${F(iC.int-iT.int)}</strong> más en intereses y termina ${iC.anos-iT.anos>0?`${iC.anos-iT.anos} año(s) antes`:'en el mismo plazo'}, a cambio de mantener una cuota ${F(Math.round(iT.ci)-Math.round(iC.ci))}/mes más alta.`
+      ?`<strong>${nomT}</strong>: te ahorra <strong>${F(iC.int-iT.int)}</strong> más en intereses y termina ${iC.anos-iT.anos>0?`${iC.anos-iT.anos} año(s) antes`:'en el mismo plazo'}, ${iT.ci>iC.ci+1?`a cambio de una cuota que al final es ${F(Math.round(iT.ci)-Math.round(iC.ci))}/mes más alta`:'con una cuota más alta en los primeros años'}.`
       :`Con estos datos ambas estrategias dan resultados similares.`}
     Bajar la cuota alivia el flujo mensual; solo bajar el tiempo minimiza intereses.</div>`;
 
