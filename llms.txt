@@ -4,7 +4,7 @@
 
 Sitio: https://franmen05.github.io/calculadora-hipoteca-RD/ · Código: https://github.com/franmen05/calculadora-hipoteca-RD · Actualizado: 2027-01-01.
 
-Son páginas HTML autocontenidas (sin backend) y necesitan JavaScript para calcular. Las tasas y los seguros son editables. Los datos precargados son referenciales: el seguro de BHD y Cibao, el seguro de APAP a 12.5% y 13%, y la penalidad de Cibao son estimados y no están confirmados por los bancos. No es una oferta ni asesoría financiera.
+Son páginas HTML estáticas (sin backend) y necesitan JavaScript para calcular. Las tasas y los seguros son editables. Los datos precargados son referenciales: el seguro de BHD y Cibao, el seguro de APAP a 12.5% y 13%, y la penalidad de Cibao son estimados y no están confirmados por los bancos. No es una oferta ni asesoría financiera.
 
 ## Simuladores
 

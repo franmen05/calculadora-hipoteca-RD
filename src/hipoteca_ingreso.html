@@ -447,7 +447,7 @@ td.seg{color:var(--or);}td.tot{font-weight:700;color:var(--gn);}td.ab{color:var(
   <h3>Datos del Estado</h3>
   <p>Proyección del <a href="https://www.hacienda.gob.do/wp-content/uploads/2026/06/MFMP-2026-2030-Abril-2026-vf.pdf">Marco Fiscal de Mediano Plazo 2026–2030</a> (Ministerio de Hacienda y Economía, abril de 2026): deuda del sector público no financiero, e ingresos e intereses del marco financiero. No hay proyección después de 2030. El <a href="https://digepres.gob.do/wp-content/uploads/2026/07/Informe-Avance-2027-VF-Cartas-y-Portada-2.pdf">informe de avance de julio de 2026</a> es más optimista: ubica la deuda en torno a 44.5% del PIB en 2030.</p>
   <h3>Tus datos</h3>
-  <p>Todo se calcula en tu navegador y no se envía a ningún servidor. «Copiar enlace con mis datos» guarda las cifras dentro del enlace: quien lo reciba podrá verlas.</p>
+  <p>Todo se calcula en tu navegador y no se envía a ningún servidor. Lo que escribes se guarda solo en este navegador, para que no tengas que repetirlo en las otras calculadoras; lo borras con «Volver a los valores por defecto». «Copiar enlace con mis datos» guarda las cifras dentro del enlace: quien lo reciba podrá verlas.</p>
   <p style="margin-top:10px">Simulación orientativa. No es una oferta ni asesoría financiera.</p>
 </div>
 </section>
@@ -473,6 +473,7 @@ td.seg{color:var(--or);}td.tot{font-weight:700;color:var(--gn);}td.ab{color:var(
 </section>
 </div>
 
+<script src="datos.js"></script>
 <script>
 let CS=null,CC=null,CI=null;
 const num=v=>{const n=parseFloat(String(v==null?'':v).replace(/,/g,''));return isNaN(n)?0:n;};
@@ -830,6 +831,31 @@ function sim(){
   Ingreso.pinta({P0,SEG,cIni,tab,iSA,sS});
 }
 
+/* Aplica al formulario los datos del préstamo (enlace o datos guardados) */
+const HIP={hm:'m',hp:'p',hf:'af',ht2:'tasa2',a1:'a1',a2:'a2',a3:'a3',a4:'a4',a5:'a5',ao:'ao',ap:'ap'};
+const limpio=v=>v.replace(/,/g,''),esNum=v=>/^[0-9]*\.?[0-9]*$/.test(v);
+function ponerCampo(id,v){
+  const el=document.getElementById(id);
+  if(el.tagName!=='SELECT'){if(esNum(v))el.value=v;return;}
+  if(id==='p'&&/^[1-9][0-9]?$/.test(v)&&![...el.options].some(o=>o.value===v))el.add(new Option(v+' años',v),[...el.options].find(o=>+o.value>+v)||null);
+  if([...el.options].some(o=>o.value===v))el.value=v;
+}
+function ponerPrestamo(q){
+  const t=q.has('ti')?+q.get('ti'):TASAS.findIndex(x=>x.anosFija===+q.get('hf'));
+  if(TASAS[t])ti=t;
+  if(+q.get('ht')>0)TASAS[ti].tasa=+q.get('ht');
+  if(q.has('hs')&&esNum(q.get('hs')))TASAS[ti].segFijo=+q.get('hs');
+  if(q.has('modo'))modo=modo6=q.get('modo')==='t'?'tiempo':'cuota';
+  if(q.has('m6'))modo6=q.get('m6')==='c'?'cuota':'tiempo';
+  document.getElementById('af').value=TASAS[ti].anosFija;
+  for(const k in HIP)if(q.has(k))ponerCampo(HIP[k],q.get(k));
+  document.getElementById('tasa-selector').innerHTML='';
+}
+function tomarPrestamo(){
+  const d={};for(const k in HIP)d[k]=limpio(document.getElementById(HIP[k]).value);
+  return Object.assign(d,{ti,ht:TASAS[ti].tasa,hs:TASAS[ti].segFijo,modo:modo==='tiempo'?'t':'c',m6:modo6==='cuota'?'c':'t'});
+}
+
 /* ===== Tu préstamo contra tu ingreso ===== */
 const Ingreso=(()=>{
 const $=id=>document.getElementById(id);
@@ -963,38 +989,21 @@ function pinta(h){
 
 
 /* Enlace con los datos: préstamo + ingreso */
-const HIP={hm:'m',hp:'p',hf:'af',ht2:'tasa2',a1:'a1',a2:'a2',a3:'a3',a4:'a4',a5:'a5',ao:'ao',ap:'ap'};
-const limpio=v=>v.replace(/,/g,''),esNum=v=>/^[0-9]*\.?[0-9]*$/.test(v);
-function poner(id,v){const el=$(id);if(el.tagName==='SELECT'){if([...el.options].some(o=>o.value===v))el.value=v;}else if(esNum(v))el.value=v;}
+function poner(q){ponerPrestamo(q);CAMPOS.forEach(k=>{if(q.has(k))ponerCampo(k,q.get(k));});}
+function tomar(){const d=tomarPrestamo();CAMPOS.forEach(k=>d[k]=limpio($(k).value));return d;}
 function deEnlace(){
-  if(!location.hash.includes('='))return false;
-  const q=new URLSearchParams(location.hash.slice(1));
-  const t=q.has('ti')?+q.get('ti'):TASAS.findIndex(x=>x.anosFija===+q.get('hf'));
-  ti=TASAS[t]?t:0;
-  if(+q.get('ht')>0)TASAS[ti].tasa=+q.get('ht');
-  if(q.has('hs')&&esNum(q.get('hs')))TASAS[ti].segFijo=+q.get('hs');
-  if(q.has('modo'))modo=modo6=q.get('modo')==='t'?'tiempo':'cuota';
-  if(q.has('m6'))modo6=q.get('m6')==='c'?'cuota':'tiempo';
-  $('af').value=TASAS[ti].anosFija;
-  for(const k in HIP)if(q.has(k))poner(HIP[k],q.get(k));
-  CAMPOS.forEach(k=>{if(q.has(k))poner(k,q.get(k));});
-  $('tasa-selector').innerHTML='';
+  if(!Datos.hayEnlace())return false;
+  poner(new URLSearchParams(location.hash.slice(1)));
   return true;
 }
-function enlace(){
-  const q=new URLSearchParams();
-  CAMPOS.forEach(k=>q.set(k,limpio($(k).value)));
-  for(const k in HIP)q.set(k,limpio($(HIP[k]).value));
-  q.set('ti',ti);q.set('ht',TASAS[ti].tasa);q.set('hs',TASAS[ti].segFijo);q.set('modo',modo==='tiempo'?'t':'c');q.set('m6',modo6==='cuota'?'c':'t');
-  return location.href.split('#')[0]+'#'+q;
-}
+function enlace(){return location.href.split('#')[0]+'#'+new URLSearchParams(tomar());}
 $('df').addEventListener('input',()=>pinta());
 $('copiar').addEventListener('click',async()=>{
   const b=$('copiar'),u=enlace();let ok=true;
   try{await navigator.clipboard.writeText(u);}catch(e){ok=false;history.replaceState(null,'',u);}
   b.textContent=ok?'Enlace copiado':'Copia el enlace de la barra';setTimeout(()=>b.textContent='Copiar enlace con mis datos',2500);
 });
-return {pinta,deEnlace,enlace};
+return {pinta,deEnlace,enlace,poner,tomar};
 })();
 function iniciar(){
   if(!Ingreso.deEnlace()&&!document.getElementById('af').dataset.listo)document.getElementById('af').value=TASAS[ti].anosFija;
@@ -1002,7 +1011,10 @@ function iniciar(){
   renderSelector();fmtAll();sim();
 }
 window.addEventListener('hashchange',()=>{if(location.hash.includes('='))iniciar();});
-window.onload=iniciar;
+window.onload=()=>{
+  iniciar();
+  Datos.conectar({tomar:Ingreso.tomar,poner:q=>{Ingreso.poner(q);renderSelector();fmtAll();sim();}});
+};
 </script>
 </body>
 </html>

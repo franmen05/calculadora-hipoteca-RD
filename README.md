@@ -20,7 +20,7 @@ Si no necesitas la parte del ingreso, usa [`src/analizador_cuotas.html`](src/ana
 
 Simuladores interactivos para comparar préstamos hipotecarios en la República Dominicana y medir el efecto de los **abonos extraordinarios al capital** (amortización francesa, recálculo de cuota, seguros y penalidades).
 
-Son páginas HTML autocontenidas: no requieren instalación ni servidor. Basta con abrir el archivo en el navegador (usan Chart.js y Google Fonts por CDN, así que necesitan conexión a internet para los gráficos).
+Son páginas HTML estáticas: no requieren instalación ni servidor. Basta con abrir el archivo en el navegador (usan Chart.js y Google Fonts por CDN, así que necesitan conexión a internet para los gráficos).
 
 > Valores por defecto: préstamo de **RD$4,000,000** a **20 años**, tasa de **12.5%** fija 5 años, seguro de **RD$5,700** al mes y abonos alternados de **RD$200,000** (años impares) y **RD$300,000** (años pares).
 
@@ -92,7 +92,7 @@ Pon tu salario, descuentos, otros ingresos, salario 13, bono, deudas y abonos. L
 - **Deuda e intereses a 5 años:** como porcentaje del ingreso anual, con y sin abonos.
 - **Comparación con el Estado:** su deuda y sus intereses contra lo que recauda, y su deuda contra el PIB. Fuente: Marco Fiscal de Mediano Plazo 2026–2030, abril de 2026; no hay proyección después de 2030.
 
-Los datos precargados son un ejemplo. Todo se calcula en el navegador. «Copiar enlace con mis datos» guarda las cifras en el enlace, así que quien lo reciba puede verlas.
+Los datos precargados son un ejemplo. Todo se calcula en el navegador. Lo que escribes se guarda en el navegador (`src/datos.js`) y lo comparten el analizador de cuotas, la hipoteca con tu ingreso y esta página, así que no hay que repetirlo. «Copiar enlace con mis datos» guarda las cifras en el enlace, así que quien lo reciba puede verlas.
 
 ![Deuda contra ingreso](docs/img/deuda_ingreso.png)
 

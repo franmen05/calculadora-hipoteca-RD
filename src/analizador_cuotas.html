@@ -359,6 +359,7 @@ td.seg{color:var(--or);}td.tot{font-weight:700;color:var(--gn);}td.ab{color:var(
 </section>
 </div>
 
+<script src="datos.js"></script>
 <script>
 let CS=null,CC=null,CI=null;
 const num=v=>{const n=parseFloat(String(v==null?'':v).replace(/,/g,''));return isNaN(n)?0:n;};
@@ -714,7 +715,34 @@ function sim(){
     <span style="color:var(--pu)">■</span> Seguros
   `;
 }
-window.onload=()=>{renderSelector();document.getElementById('af').value=TASAS[ti].anosFija;fmtAll();sim();};
+/* Aplica al formulario los datos del préstamo (enlace o datos guardados) */
+const HIP={hm:'m',hp:'p',hf:'af',ht2:'tasa2',a1:'a1',a2:'a2',a3:'a3',a4:'a4',a5:'a5',ao:'ao',ap:'ap'};
+const limpio=v=>v.replace(/,/g,''),esNum=v=>/^[0-9]*\.?[0-9]*$/.test(v);
+function ponerCampo(id,v){
+  const el=document.getElementById(id);
+  if(el.tagName!=='SELECT'){if(esNum(v))el.value=v;return;}
+  if(id==='p'&&/^[1-9][0-9]?$/.test(v)&&![...el.options].some(o=>o.value===v))el.add(new Option(v+' años',v),[...el.options].find(o=>+o.value>+v)||null);
+  if([...el.options].some(o=>o.value===v))el.value=v;
+}
+function ponerPrestamo(q){
+  const t=q.has('ti')?+q.get('ti'):TASAS.findIndex(x=>x.anosFija===+q.get('hf'));
+  if(TASAS[t])ti=t;
+  if(+q.get('ht')>0)TASAS[ti].tasa=+q.get('ht');
+  if(q.has('hs')&&esNum(q.get('hs')))TASAS[ti].segFijo=+q.get('hs');
+  if(q.has('modo'))modo=modo6=q.get('modo')==='t'?'tiempo':'cuota';
+  if(q.has('m6'))modo6=q.get('m6')==='c'?'cuota':'tiempo';
+  document.getElementById('af').value=TASAS[ti].anosFija;
+  for(const k in HIP)if(q.has(k))ponerCampo(HIP[k],q.get(k));
+  document.getElementById('tasa-selector').innerHTML='';
+}
+function tomarPrestamo(){
+  const d={};for(const k in HIP)d[k]=limpio(document.getElementById(HIP[k]).value);
+  return Object.assign(d,{ti,ht:TASAS[ti].tasa,hs:TASAS[ti].segFijo,modo:modo==='tiempo'?'t':'c',m6:modo6==='cuota'?'c':'t'});
+}
+window.onload=()=>{
+  renderSelector();document.getElementById('af').value=TASAS[ti].anosFija;fmtAll();sim();
+  Datos.conectar({tomar:tomarPrestamo,poner:q=>{ponerPrestamo(q);renderSelector();fmtAll();sim();}});
+};
 </script>
 </body>
 </html>

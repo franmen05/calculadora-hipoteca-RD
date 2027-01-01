@@ -154,7 +154,7 @@ tr.t td{font-weight:700;border-top:1px solid var(--br2);}
       <div class="ctrl"><label for="a3">Año 3 (RD$)</label><input class="fmt" id="a3" inputmode="decimal" autocomplete="off" value="200000"/></div>
       <div class="ctrl"><label for="a4">Año 4 (RD$)</label><input class="fmt" id="a4" inputmode="decimal" autocomplete="off" value="300000"/></div>
       <div class="ctrl"><label for="a5">Año 5 (RD$)</label><input class="fmt" id="a5" inputmode="decimal" autocomplete="off" value="200000"/></div>
-      <div class="ctrl"><label for="modo">Cada abono</label><select id="modo"><option value="t">Acorta el plazo</option><option value="c">Baja la cuota</option></select></div>
+      <div class="ctrl"><label for="modo">Cada abono</label><select id="modo"><option value="t">Acorta el plazo</option><option value="c" selected>Baja la cuota</option></select></div>
     </div>
   </section>
 
@@ -191,11 +191,12 @@ tr.t td{font-weight:700;border-top:1px solid var(--br2);}
   <h3>Datos del Estado</h3>
   <p>Proyección del <a href="https://www.hacienda.gob.do/wp-content/uploads/2026/06/MFMP-2026-2030-Abril-2026-vf.pdf">Marco Fiscal de Mediano Plazo 2026–2030</a> (Ministerio de Hacienda y Economía, abril de 2026): deuda del sector público no financiero, e ingresos e intereses del marco financiero. No hay proyección después de 2030. El <a href="https://digepres.gob.do/wp-content/uploads/2026/07/Informe-Avance-2027-VF-Cartas-y-Portada-2.pdf">informe de avance de julio de 2026</a> es más optimista: ubica la deuda en torno a 44.5% del PIB en 2030.</p>
   <h3>Tus datos</h3>
-  <p>Todo se calcula en tu navegador y no se envía a ningún servidor. «Copiar enlace con mis datos» guarda las cifras dentro del enlace: quien lo reciba podrá verlas.</p>
+  <p>Todo se calcula en tu navegador y no se envía a ningún servidor. Lo que escribes se guarda solo en este navegador, para que no tengas que repetirlo en las otras calculadoras; lo borras con «Volver a los valores por defecto». «Copiar enlace con mis datos» guarda las cifras dentro del enlace: quien lo reciba podrá verlas.</p>
   <p style="margin-top:10px">Simulación orientativa. No es una oferta ni asesoría financiera.</p>
 </section>
 </main>
 
+<script src="datos.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const num=v=>{const n=parseFloat(String(v==null?'':v).replace(/,/g,''));return isNaN(n)?0:n;};
@@ -335,16 +336,14 @@ function fmtInput(el){
   const out=ent.replace(/\B(?=(\d{3})+(?!\d))/g,',')+(dec!==null?'.'+dec:'');
   if(out!==raw){el.value=out;let c=0,n=0;while(n<out.length&&c<antes){if(/[0-9.]/.test(out[n]))c++;n++;}try{el.setSelectionRange(n,n);}catch(e){}}
 }
-function deEnlace(){
-  const q=new URLSearchParams(location.hash.slice(1));
+function poner(q){
   CAMPOS.forEach(c=>{if(!q.has(c))return;const el=$(c),v=q.get(c);
     if(el.tagName==='SELECT'){if([...el.options].some(o=>o.value===v))el.value=v;}
     else if(/^[0-9.]*$/.test(v))el.value=v;});
+  document.querySelectorAll('input.fmt').forEach(fmtInput);sim();
 }
-function enlace(){
-  const q=new URLSearchParams();CAMPOS.forEach(c=>q.set(c,$(c).value.replace(/,/g,'')));
-  return location.href.split('#')[0]+'#'+q;
-}
+function tomar(){const d={};CAMPOS.forEach(c=>d[c]=$(c).value.replace(/,/g,''));return d;}
+function enlace(){return location.href.split('#')[0]+'#'+new URLSearchParams(tomar());}
 $('f').addEventListener('input',e=>{if(e.target.classList.contains('fmt'))fmtInput(e.target);sim();});
 $('tema').addEventListener('click',()=>{
   const n=document.documentElement.getAttribute('data-theme')==='light'?'dark':'light';
@@ -355,9 +354,10 @@ $('copiar').addEventListener('click',async()=>{
   try{await navigator.clipboard.writeText(u);}catch(e){ok=false;history.replaceState(null,'',u);}
   b.textContent=ok?'Enlace copiado':'Copia el enlace de la barra';setTimeout(()=>b.textContent='Copiar enlace con mis datos',2500);
 });
-function iniciar(){deEnlace();document.querySelectorAll('input.fmt').forEach(fmtInput);sim();}
+const iniciar=()=>poner(new URLSearchParams(location.hash.slice(1)));
 window.addEventListener('hashchange',iniciar);
 iniciar();
+Datos.conectar({tomar,poner});
 </script>
 </body>
 </html>
