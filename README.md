@@ -2,19 +2,19 @@
 
 🌐 **Sitio:** https://franmen05.github.io/calculadora-hipoteca-RD/
 
-## ⭐ Empieza aquí: [`src/apap.html`](src/apap.html)
+## ⭐ Empieza aquí: [`src/hipoteca_ingreso.html`](src/hipoteca_ingreso.html)
 
-**Es la versión más completa de todas.** Úsala como simulador principal:
+**Es la versión más completa.** Úsala como simulador principal:
 
-- Tasa y seguro **editables** por plan.
-- Abonos individuales en los años 1–5, con **recálculo de cuota**.
-- Patrón de abonos impar/par desde el año 6, con cuota fija.
+- Tasa y seguro **editables** por plan: viene con las tasas de APAP, pero puedes simular cualquier banco.
+- Abonos individuales en los años 1–5 y patrón impar/par desde el año 6.
+- Eliges si los abonos **bajan la cuota** (el plazo no cambia) o **solo bajan el tiempo** (cuota fija), con una tabla que compara ambas.
 - Gráficos (saldo, composición del pago, intereses) y **tabla detallada** año por año.
-- Aunque viene con las tasas de APAP, puedes cambiar la tasa y el seguro para simular otros bancos.
+- Comparación del préstamo contra tu ingreso y contra la deuda del Estado.
 
-[![Versión recomendada: apap.html](docs/img/apap.png)](src/apap.html)
+Si no necesitas la parte del ingreso, usa [`src/analizador_cuotas.html`](src/analizador_cuotas.html): es la misma calculadora sin esa sección.
 
-> 🆕 **Nuevo: [`src/analizador_cuotas.html`](src/analizador_cuotas.html).** Es `apap.html` más una opción para elegir la estrategia de abonos: **bajar la cuota** (el plazo no cambia) o **solo bajar el tiempo** (cuota fija), con una tabla que compara ambas.
+[![Hipoteca con tu ingreso](docs/img/hipoteca_ingreso.png)](src/hipoteca_ingreso.html)
 
 ---
 
@@ -33,29 +33,14 @@ Calculadora de hipotecas para República Dominicana: simula la cuota mensual (am
 | Archivo | Descripción |
 |---|---|
 | [`src/comparador_bancos.html`](src/comparador_bancos.html) | Comparador de bancos: tasas, tiempo de tasa fija, penalidad por abono, financiamiento máximo (LTV), vivienda nueva vs. usada |
-| [`src/scotiabank.html`](src/scotiabank.html) | Simulador Scotiabank con abonos |
-| [`src/apap.html`](src/apap.html) | ⭐ **Recomendado, el más completo.** Simulador APAP con tasa y seguro editables |
-| [`src/analizador_cuotas.html`](src/analizador_cuotas.html) | 🆕 **Analizador de cuotas.** Como `apap.html`, pero con selector de estrategia: baja la cuota (el plazo no cambia) o solo baja el tiempo, y comparación lado a lado |
-| [`src/hipoteca_ingreso.html`](src/hipoteca_ingreso.html) | 🆕 **Hipoteca con tu ingreso.** Todo lo de `analizador_cuotas.html` más la comparación contra tu ingreso y contra el Estado |
+| [`src/analizador_cuotas.html`](src/analizador_cuotas.html) | **Analizador de cuotas.** Tasa, seguro y abonos editables, con selector de estrategia: baja la cuota (el plazo no cambia) o solo baja el tiempo, y comparación lado a lado |
+| [`src/hipoteca_ingreso.html`](src/hipoteca_ingreso.html) | ⭐ **Recomendada, la más completa.** Todo lo de `analizador_cuotas.html` más la comparación contra tu ingreso y contra el Estado |
 | [`src/deuda_ingreso.html`](src/deuda_ingreso.html) | **Deuda contra ingreso.** Ingreso neto, cuotas, intereses y deuda a 5 años, comparados con los del Estado dominicano |
-| [`src/bhd.html`](src/bhd.html) | Simulador BHD |
-| [`src/bhd_tabla_amortizacion.html`](src/bhd_tabla_amortizacion.html) | Tabla de amortización BHD con seguro de vida y de propiedad desglosados |
-| [`src/cibao.html`](src/cibao.html) | Simulador Asociación Cibao |
 
 ## Capturas
 
 ### Comparador de bancos
 ![Comparador de bancos](docs/img/comparador_bancos.png)
-
-### Scotiabank
-Tasa 12.95% fija 5 años (cotización oficial: cuota RD$51,854/mes con seguro).
-
-![Scotiabank](docs/img/scotiabank.png)
-
-### APAP ⭐ (versión recomendada)
-Tasas 12.50% (3 años), 13.00% (5 años) y 13.50% (6 años). Sin penalidad por abonos.
-
-![APAP](docs/img/apap.png)
 
 ### Analizador de cuotas
 Se abre en **tema claro** (botón 🌙/☀️ para cambiar al oscuro), ocupa todo el ancho de la pantalla y se adapta a celular, tablet y monitores grandes. Los campos numéricos se formatean al escribir con separador de miles (`4,100,000`) y punto decimal (`12.5`).
@@ -109,26 +94,12 @@ Los datos precargados son un ejemplo. Todo se calcula en el navegador. «Copiar 
 
 ![Deuda contra ingreso](docs/img/deuda_ingreso.png)
 
-### BHD
-Tasas 13.45% (3 años) y 13.95% (5 años).
-
-![BHD](docs/img/bhd.png)
-
-### BHD: tabla de amortización con seguros
-![BHD tabla](docs/img/bhd_tabla_amortizacion.png)
-
-### Asociación Cibao
-Tasas 11.75% (1 año), 12.25% (3 años), 13.15% (5 años) y 14.25% (15 años).
-
-![Cibao](docs/img/cibao.png)
-
 ## Cómo se calcula
 
 1. **Cuota (sistema francés):** `C = P · i / (1 − (1 + i)^−n)`, con `i` = tasa anual / 12 y `n` = plazo en **meses**.
 2. **Abonos extraordinarios:** al final de cada año se resta el abono del saldo.
    - **Bajar la cuota:** se **recalcula** sobre el saldo y el plazo restante; el plazo original se mantiene.
    - **Bajar el tiempo:** la **cuota se mantiene fija** y el abono acorta el plazo.
-   - En `apap.html` los años 1–5 bajan la cuota y desde el año 6 los abonos acortan el plazo. En el analizador y en `hipoteca_ingreso.html` lo eliges tú.
    - Patrón de abonos: impares RD$200,000 / pares RD$300,000 (todos los montos son editables).
 3. **Seguros:** se suman a la cuota de capital e intereses (cuota "con seguro"). El monto es un campo editable.
 4. **Resultados:** ahorro en intereses vs. no abonar, plazo final, total pagado, saldo por año y composición del pago anual.
@@ -159,7 +130,7 @@ Tasas 11.75% (1 año), 12.25% (3 años), 13.15% (5 años) y 14.25% (15 años).
 git clone https://github.com/franmen05/calculadora-hipoteca-RD.git
 cd calculadora-hipoteca-RD
 # abre cualquier archivo de src/ en el navegador, por ejemplo:
-xdg-open src/scotiabank.html
+xdg-open src/hipoteca_ingreso.html
 ```
 
 ## Licencia
