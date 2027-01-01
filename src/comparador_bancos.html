@@ -170,15 +170,15 @@
     </div>
     <div class="ctrl-group">
       <label>Préstamo deseado (RD$)</label>
-      <input type="number" id="monto" value="4100000" step="100000" oninput="recalcular()" />
+      <input type="number" id="monto" value="4000000" step="100000" oninput="recalcular()" />
     </div>
     <div class="ctrl-group">
       <label>Plazo</label>
       <select id="plazo" onchange="recalcular()">
         <option value="10">10 años</option>
         <option value="15">15 años</option>
-        <option value="20">20 años</option>
-        <option value="25" selected>25 años</option>
+        <option value="20" selected>20 años</option>
+        <option value="25">25 años</option>
         <option value="30">30 años</option>
       </select>
     </div>
@@ -246,7 +246,7 @@ function tfBadge(tf){
 
 function recalcular(){
   const vApto  = parseFloat(document.getElementById('valor_apto').value)||6000000;
-  const mDeseo = parseFloat(document.getElementById('monto').value)||4700000;
+  const mDeseo = parseFloat(document.getElementById('monto').value)||4000000;
   const plazo  = parseInt(document.getElementById('plazo').value)||20;
   const inicial= vApto-mDeseo;
   const pctIni = (inicial/vApto)*100;
@@ -326,7 +326,7 @@ function recalcular(){
       <h3>${tipo==='usado'?'🏠':'🏗'} Análisis · ${tipo==='usado'?'Apto usado':'Apto nuevo'} ${fmt(vApto)} · Préstamo ${fmt(mDeseo)} · ${plazo} años</h3>
       <p>
         ${aprobados.length>0
-          ?`<strong>${aprobados.length} institución${aprobados.length>1?'es aprueban':' aprueba'} tu solicitud:</strong> ${aprobNombres}.
+          ?`<strong>${aprobados.length} instituci${aprobados.length>1?'ones aprueban':'ón aprueba'} tu solicitud:</strong> ${aprobNombres}.
             La mejor opción es <strong>${mejor.nombre}</strong> con tasa del <strong>${pct(mejor.tasa)}</strong>,
             resultando en <strong>${fmt(mejor.c)}/mes</strong>.
             Tu inicial sería <strong>${fmt(Math.max(0,inicial))} (${Math.max(0,pctIni).toFixed(1)}%)</strong>.`

@@ -237,7 +237,7 @@ td.seg{color:var(--or);}td.tot{font-weight:700;color:var(--gn);}td.ab{color:var(
 
 <div class="hdr">
   <div class="hdr-l">
-    <div class="tag">// Analizador de cuotas · Tasas APAP (editables) · Abril 2026</div>
+    <div class="tag">// Analizador de cuotas · Tasas y seguros editables</div>
     <h1>Analizador de <span>cuotas</span></h1>
     <p id="hsub"></p>
   </div>
@@ -277,10 +277,10 @@ td.seg{color:var(--or);}td.tot{font-weight:700;color:var(--gn);}td.ab{color:var(
 <div class="slbl">Datos del préstamo y seguros</div>
 <div class="panel" style="margin-bottom:1.25rem;">
   <div class="pgrid">
-    <div class="ctrl"><label>Monto préstamo (RD$)</label><input type="text" inputmode="decimal" autocomplete="off" class="fmt" id="m" value="4100000" oninput="sim()"/></div>
+    <div class="ctrl"><label>Monto préstamo (RD$)</label><input type="text" inputmode="decimal" autocomplete="off" class="fmt" id="m" value="4000000" oninput="sim()"/></div>
     <div class="ctrl"><label>Plazo original</label>
       <select id="p" onchange="sim()">
-        <option value="20">20 años</option><option value="25" selected>25 años</option>
+        <option value="20" selected>20 años</option><option value="25">25 años</option>
         <option value="30">30 años</option><option value="40">40 años</option>
       </select>
     </div>
@@ -291,7 +291,7 @@ td.seg{color:var(--or);}td.tot{font-weight:700;color:var(--gn);}td.ab{color:var(
 <div class="slbl">Tasa después del período de tasa fija (opcional)</div>
 <div class="panel" style="margin-bottom:1.25rem;">
   <div class="pgrid">
-    <div class="ctrl"><label>Años de tasa fija</label><input type="text" inputmode="numeric" autocomplete="off" class="fmt" id="af" value="3" oninput="sim()"/><div class="cn" id="af-n">Según el plan seleccionado (editable)</div></div>
+    <div class="ctrl"><label>Años de tasa fija</label><input type="text" inputmode="numeric" autocomplete="off" class="fmt" id="af" value="5" oninput="sim()"/><div class="cn" id="af-n">Según el plan seleccionado (editable)</div></div>
     <div class="ctrl"><label>Nueva tasa anual (%)</label><input type="text" inputmode="decimal" autocomplete="off" class="fmt" id="tasa2" value="" placeholder="Igual a la tasa fija" oninput="sim()"/><div class="cn" id="t2-n">Vacío = la tasa no cambia</div></div>
   </div>
 </div>
@@ -392,10 +392,10 @@ const cuotaFn=(S,n,tm)=>n<=0||S<=0.5?S:S*(tm*Math.pow(1+tm,n))/(Math.pow(1+tm,n)
 
 const TASAS=[
   {tasa:12.50,anosFija:3, label:'Fija 3 años', badge:'Menor cuota',        color:'#22d397', segFijo:4300, segConfirmado:false},
-  {tasa:13.00,anosFija:5, label:'Fija 5 años', badge:'Equilibrada',         color:'#f5a623', segFijo:4450, segConfirmado:false},
+  {tasa:12.50,anosFija:5, label:'Fija 5 años', badge:'Equilibrada',         color:'#f5a623', segFijo:5700, segConfirmado:false},
   {tasa:13.50,anosFija:6, label:'Fija 6 años', badge:'Mayor estabilidad',   color:'#fb923c', segFijo:4609, segConfirmado:true},
 ];
-let ti=0;
+let ti=1;
 
 function setTasaFocus(i,e){
   if(e&&e.target&&e.target.tagName==='INPUT') return;
@@ -410,8 +410,8 @@ function setTasaFocus(i,e){
 }
 
 function updateCardCuota(i){
-  const P0=num(document.getElementById('m')?.value)||4100000;
-  const pA=num(document.getElementById('p')?.value)||25;
+  const P0=num(document.getElementById('m')?.value)||4000000;
+  const pA=num(document.getElementById('p')?.value)||20;
   const pM=pA*12;
   const t=TASAS[i];
   const ci=Math.round(cuotaFn(P0,pM,t.tasa/100/12));
@@ -420,8 +420,8 @@ function updateCardCuota(i){
 }
 
 function renderSelector(){
-  const P0=num(document.getElementById('m')?.value)||4100000;
-  const pA=num(document.getElementById('p')?.value)||25;
+  const P0=num(document.getElementById('m')?.value)||4000000;
+  const pA=num(document.getElementById('p')?.value)||20;
   const pM=pA*12;
   // Solo crear las cards la primera vez; luego solo actualizar cuotas
   const container=document.getElementById('tasa-selector');
@@ -471,11 +471,11 @@ function sim(){
   document.querySelectorAll('#lbl6 + .panel .cn').forEach(e=>e.textContent=es6C?'Recalcula la cuota':'Cuota fija sin recalcular');
   document.getElementById('hsub').textContent='Estrategia: '+(esC
     ?(es6C?'los abonos bajan la cuota · El plazo no cambia':'baja la cuota en los años 1–5 · Cuota fija año 6+')
-    :(es6C?'baja el tiempo en los años 1–5 · Desde el año 6 los abonos bajan la cuota':'solo baja el tiempo · Cuota fija todo el préstamo'))+' · Abonos alternados RD$200k/RD$300k · Con seguros desglosados';
+    :(es6C?'baja el tiempo en los años 1–5 · Desde el año 6 los abonos bajan la cuota':'solo baja el tiempo · Cuota fija todo el préstamo'))+' · Con seguros desglosados';
   document.getElementById('lbl15').textContent=esC?'Abonos años 1–5 (recálculo de cuota en cada uno)':'Abonos años 1–5 (la cuota no cambia, solo baja el plazo)';
   document.querySelectorAll('.ac2 .rt').forEach(e=>e.textContent=esC?'↓ Recalcula cuota':'↓ Acorta el plazo');
-  const P0  = num(document.getElementById('m')?.value)  ||4100000;
-  const pA  = num(document.getElementById('p')?.value)  ||25;
+  const P0  = num(document.getElementById('m')?.value)  ||4000000;
+  const pA  = num(document.getElementById('p')?.value)  ||20;
   const SEG = TASAS[ti].segFijo;
   const A1  = num(document.getElementById('a1')?.value);
   const A2  = num(document.getElementById('a2')?.value);
@@ -695,16 +695,15 @@ function sim(){
   document.getElementById('tbl').innerHTML=thead+tbody;
 
   document.getElementById('nt').innerHTML=`
-    <strong>APAP — condiciones confirmadas (tasas de referencia):</strong>
-    Tasa activa: <strong>${tasa.tasa}% (${tasa.label})</strong> · Financiamiento hasta 80% · Plazos hasta 40 años.
-    <strong>Sin penalidad</strong> por abono a capital ni cancelación anticipada.
-    Seguro mensual: <strong>${F(SEG)}/mes</strong> (${tasa.segConfirmado?'✓ confirmado por APAP':'estimado — confirmar con APAP'}).
+    Tasa activa: <strong>${tasa.tasa}% (${tasa.label})</strong>, editable.
+    <strong>APAP — condiciones confirmadas:</strong> financiamiento hasta 80% · plazos hasta 40 años · <strong>sin penalidad</strong> por abono a capital ni cancelación anticipada.
+    Seguro mensual: <strong>${F(SEG)}/mes</strong> (${tasa.segConfirmado?'✓ confirmado por APAP':'estimado — confirmar con tu banco'}).
     ${es6C?`Abonos que bajan la cuota <strong>${esC?'en todos los años':'desde el año 6'}</strong> · Cuota final C+I ${F(cLast)}/mes + Seg ${F(SEG)} = <strong>${F(Math.round(cLast)+SEG)}/mes</strong>.`:''}
     ${useT2?`<strong>Tasa variable:</strong> ${tasa.tasa}% durante ${nF} año(s) y <strong>${t2}%</strong> desde el año ${nF+1} (la cuota se recalcula al cambiar la tasa). `:''}
     ${es6C?'':esC?`Recálculo de cuota: <strong>años 1–5</strong> tras cada abono · Año 6+ cuota fija C+I ${F(cF)}/mes + Seg ${F(SEG)} = <strong>${F(Math.round(cF)+SEG)}/mes</strong>.`:`Cuota <strong>fija todo el préstamo</strong>: C+I ${F(cF)}/mes + Seg ${F(SEG)} = <strong>${F(Math.round(cF)+SEG)}/mes</strong>; los abonos solo acortan el plazo.`}
     <br><br>
-    <strong>Comparativa rápida (mismo patrón de abonos, 25 años):</strong>
-    12.50% (3 años): cuota total ini. ${F(Math.round(cuotaFn(P0,pM,12.50/100/12))+TASAS[0].segFijo)} · 13.00% (5 años): ${F(Math.round(cuotaFn(P0,pM,13.00/100/12))+TASAS[1].segFijo)} · 13.50% (6 años): ${F(Math.round(cuotaFn(P0,pM,13.50/100/12))+TASAS[2].segFijo)}.
+    <strong>Comparativa rápida (mismo monto y plazo, ${pA} años):</strong>
+    ${TASAS.map(t=>`${t.tasa}% (${t.anosFija} años): cuota total ini. ${F(Math.round(cuotaFn(P0,pM,t.tasa/100/12))+t.segFijo)}`).join(' · ')}.
     <br><br>
     <strong>Leyendas:</strong>
     <span style="color:var(--or)">■</span> Con abonos &nbsp;

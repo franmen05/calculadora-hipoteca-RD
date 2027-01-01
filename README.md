@@ -6,7 +6,7 @@
 
 **Es la versión más completa.** Úsala como simulador principal:
 
-- Tasa y seguro **editables** por plan: viene con las tasas de APAP, pero puedes simular cualquier banco.
+- Tasa y seguro **editables** por plan: puedes simular cualquier banco.
 - Abonos individuales en los años 1–5 y patrón impar/par desde el año 6.
 - Eliges si los abonos **bajan la cuota** (el plazo no cambia) o **solo bajan el tiempo** (cuota fija), con una tabla que compara ambas.
 - Gráficos (saldo, composición del pago, intereses) y **tabla detallada** año por año.
@@ -22,7 +22,7 @@ Simuladores interactivos para comparar préstamos hipotecarios en la República 
 
 Son páginas HTML autocontenidas: no requieren instalación ni servidor. Basta con abrir el archivo en el navegador (usan Chart.js y Google Fonts por CDN, así que necesitan conexión a internet para los gráficos).
 
-> Escenario base: préstamo de **RD$4,100,000** a **25 años**, con abonos alternados de **RD$200,000** (años impares) y **RD$300,000** (años pares).
+> Valores por defecto: préstamo de **RD$4,000,000** a **20 años**, tasa de **12.5%** fija 5 años, seguro de **RD$5,700** al mes y abonos alternados de **RD$200,000** (años impares) y **RD$300,000** (años pares).
 
 ## Resumen
 
@@ -39,6 +39,8 @@ Calculadora de hipotecas para República Dominicana: simula la cuota mensual (am
 
 ## Capturas
 
+Las capturas pueden mostrar valores por defecto anteriores.
+
 ### Comparador de bancos
 ![Comparador de bancos](docs/img/comparador_bancos.png)
 
@@ -47,20 +49,20 @@ Se abre en **tema claro** (botón 🌙/☀️ para cambiar al oscuro), ocupa tod
 
 ![Analizador, tema claro](docs/img/analizador_cuotas_claro.png)
 
-**Tasa después del período fijo (opcional):** indica los años de tasa fija (se toman del plan elegido, editables) y una nueva tasa anual. Desde el año siguiente la cuota se recalcula con la nueva tasa, y los intereses, el plazo, los gráficos y la comparación "sin abonos" la usan. Si lo dejas vacío, la tasa no cambia. Ejemplo (12.5% fija 3 años, luego 15%, con los abonos desde el año 6 acortando el plazo): intereses RD$4,031,640 y 12 años de plazo, frente a RD$3,604,601 sin cambio de tasa.
+**Tasa después del período fijo (opcional):** indica los años de tasa fija (se toman del plan elegido, editables) y una nueva tasa anual. Desde el año siguiente la cuota se recalcula con la nueva tasa, y los intereses, el plazo, los gráficos y la comparación "sin abonos" la usan. Si lo dejas vacío, la tasa no cambia. Ejemplo (12.5% fija 5 años, luego 15%, con los abonos bajando la cuota): intereses RD$3,868,148, frente a RD$3,533,097 sin cambio de tasa.
 
 ![Analizador con tasa distinta después del período fijo](docs/img/analizador_cuotas_tasa_variable.png)
 
-Elige entre **bajar la cuota** (cada abono la recalcula y el plazo no cambia) o **solo bajar el tiempo** (cuota fija). Con 4.1MM, 12.5% y 25 años, el resultado es:
+Elige entre **bajar la cuota** (cada abono la recalcula y el plazo no cambia) o **solo bajar el tiempo** (cuota fija). Con los valores por defecto, el resultado es:
 
 | | Baja la cuota | Solo baja el tiempo |
 |---|---|---|
-| Cuota mensual al final (con seguro) | RD$6,870 | RD$49,005 |
-| Plazo del préstamo | 25 años | 9 años |
-| Deuda saldada, si haces todos los abonos | Año 15 | Año 9 |
-| Intereses pagados | RD$4,030,879 | RD$2,834,441 |
+| Cuota mensual al final (con seguro) | RD$7,650 | RD$51,146 |
+| Plazo del préstamo | 20 años | 9 años |
+| Deuda saldada, si haces todos los abonos | Año 14 | Año 9 |
+| Intereses pagados | RD$3,533,097 | RD$2,572,919 |
 
-Si solo abonas en los años 1–5, con «baja la cuota» pagas hasta el año 25.
+Si solo abonas en los años 1–5, con «baja la cuota» pagas hasta el año 20.
 
 ![Analizador, baja la cuota en los años 1–5 y luego acorta el plazo](docs/img/analizador_cuotas_baja_cuota.png)
 
@@ -70,10 +72,10 @@ Si solo abonas en los años 1–5, con «baja la cuota» pagas hasta el año 25.
 
 | Años 1–5 | Año 6 en adelante | Deuda saldada en | Intereses pagados |
 |---|---|---|---|
-| Baja la cuota | Acorta el plazo | 12 años | RD$3,604,601 |
-| Baja la cuota | Baja la cuota | 15 años | RD$4,030,879 |
-| Solo baja el tiempo | Acorta el plazo | 9 años | RD$2,834,441 |
-| Solo baja el tiempo | Baja la cuota | 13 años | RD$3,325,939 |
+| Baja la cuota | Acorta el plazo | 11 años | RD$3,233,299 |
+| Baja la cuota | Baja la cuota | 14 años | RD$3,533,097 |
+| Solo baja el tiempo | Acorta el plazo | 9 años | RD$2,572,919 |
+| Solo baja el tiempo | Baja la cuota | 12 años | RD$2,917,673 |
 
 ![Analizador, todos los abonos bajan la cuota](docs/img/analizador_cuotas_baja_cuota_desde_6.png)
 
